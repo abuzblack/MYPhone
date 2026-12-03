@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 
   <!-- PWA Meta Tags & Inline SVG App Icon -->
-  <meta name="theme-color" content="#0c0b13" />
+  <meta name="theme-color" content="#0b0a12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MYPhone" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%236d28d9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='118' fill='%230c0b13'/%3E%3Crect x='36' y='36' width='440' height='440' rx='92' fill='url(%23g)'/%3E%3Crect x='172' y='112' width='168' height='288' rx='28' fill='none' stroke='%23ffffff' stroke-width='26'/%3E%3Ccircle cx='256' cy='348' r='14' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%236d28d9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='118' fill='url(%23g)'/%3E%3Crect x='172' y='112' width='168' height='288' rx='28' fill='none' stroke='%23ffffff' stroke-width='26'/%3E%3Ccircle cx='256' cy='348' r='14' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='118' fill='%230b0a12'/%3E%3Crect x='36' y='36' width='440' height='440' rx='92' fill='url(%23g)'/%3E%3Crect x='172' y='112' width='168' height='288' rx='28' fill='none' stroke='%23ffffff' stroke-width='26'/%3E%3Ccircle cx='256' cy='348' r='14' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='118' fill='url(%23g)'/%3E%3Crect x='172' y='112' width='168' height='288' rx='28' fill='none' stroke='%23ffffff' stroke-width='26'/%3E%3Ccircle cx='256' cy='348' r='14' fill='%23ffffff'/%3E%3C/svg%3E" />
   <title>MYPhone WorkBook</title>
 
   <!-- Google Font: Inter -->
@@ -30,11 +30,11 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
           },
           colors: {
-            bgBase: '#0c0b13',
-            cardSurface: '#161423',
-            inputSurface: '#1e1b2e',
+            bgBase: '#0b0a12',
+            surface: '#141220',
+            surfaceAlt: '#1b182b',
             brand: '#8b5cf6',
-            brandLight: '#a78bfa'
+            brandDeep: '#7c3aed'
           }
         }
       }
@@ -59,14 +59,15 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: #07060b;
+      background-color: #0b0a12;
       color: #f4f3ff;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
     }
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.3); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.5); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -87,11 +88,11 @@
     }
 
     .glass-card {
-      background-color: #161423;
-      border: 1px solid rgba(139, 92, 246, 0.18);
+      background-color: #141220;
+      border: 1px solid rgba(139, 92, 246, 0.16);
     }
     .dark-field {
-      background-color: #1e1b2e;
+      background-color: #1b182b;
       border: 1px solid rgba(139, 92, 246, 0.18);
     }
     .dark-field:focus {
@@ -101,467 +102,646 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-violet-500/30">
+<body class="antialiased selection:bg-violet-500/30 bg-[#0b0a12] text-[#f4f3ff] min-h-screen w-full">
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast" role="status" aria-live="polite"
-    class="fixed top-4 left-1/2 -translate-x-1/2 -translate-y-24 opacity-0 pointer-events-none z-[90] w-[calc(100%-32px)] max-w-[440px] bg-[#1e1b2e]/95 backdrop-blur-md border border-violet-400/35 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3 text-xs font-medium text-white transition-all duration-300">
+    class="fixed top-4 left-1/2 -translate-x-1/2 -translate-y-24 opacity-0 pointer-events-none z-[100] w-[calc(100%-32px)] max-w-md bg-[#1b182b]/95 backdrop-blur-md border border-violet-400/35 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3 text-xs font-medium text-white transition-all duration-300">
     <span id="toast-icon" class="shrink-0 flex items-center justify-center"></span>
     <span id="toast-msg" class="flex-1 leading-snug"></span>
   </div>
 
-  <!-- ==================== MOBILE-FIRST APP CONTAINER ==================== -->
-  <div class="w-full max-w-[480px] min-h-[100dvh] mx-auto bg-[#0c0b13] relative flex flex-col sm:border-x sm:border-white/[0.08] shadow-[0_0_70px_rgba(139,92,246,0.14)]">
+  <!-- ==================== PIN-ONLY LOGIN SCREEN ==================== -->
+  <section id="login-screen" class="min-h-[100dvh] w-full flex flex-col items-center justify-center p-6 bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.16),transparent_60%)]">
+    <div class="w-full max-w-sm">
+      <div class="flex flex-col items-center text-center mb-8">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-400 via-violet-500 to-purple-700 flex items-center justify-center shadow-[0_10px_32px_rgba(139,92,246,0.48)] mb-4">
+          <i data-lucide="smartphone" class="w-8 h-8 text-white"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-white">MYPhone</h1>
+        <p class="text-sm text-slate-400 mt-1">Mobile Service &amp; Spares</p>
+      </div>
 
-    <!-- ==================== PIN-ONLY LOGIN SCREEN ==================== -->
-    <section id="login-screen" class="flex-1 flex flex-col items-center justify-center p-6">
-      <div class="w-full max-w-sm">
-        <div class="flex flex-col items-center text-center mb-8">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-400 via-violet-500 to-purple-700 flex items-center justify-center shadow-[0_10px_32px_rgba(139,92,246,0.48)] mb-4">
-            <i data-lucide="smartphone" class="w-8 h-8 text-white"></i>
+      <form id="login-form" class="glass-card rounded-3xl p-6 space-y-5 shadow-2xl">
+        <div>
+          <label for="login-pin" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">PIN</label>
+          <div class="relative">
+            <input
+              id="login-pin"
+              type="password"
+              inputmode="numeric"
+              autocomplete="current-password"
+              required
+              placeholder="Enter PIN"
+              class="dark-field w-full rounded-2xl pl-4 pr-12 py-3.5 text-base text-white tracking-[0.25em] placeholder:tracking-normal placeholder:text-slate-500 transition"
+            />
+            <button
+              type="button"
+              id="toggle-pin-vis"
+              aria-label="Show or hide PIN"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-white rounded-xl transition">
+              <span id="eye-show"><i data-lucide="eye" class="w-5 h-5"></i></span>
+              <span id="eye-hide" class="hidden"><i data-lucide="eye-off" class="w-5 h-5"></i></span>
+            </button>
           </div>
-          <h1 class="text-2xl font-extrabold tracking-tight text-white">MYPhone WorkBook</h1>
-          <p class="text-sm text-slate-400 mt-1">Mobile Service &amp; Spares</p>
         </div>
 
-        <form id="login-form" class="glass-card rounded-3xl p-6 space-y-5 shadow-2xl">
-          <div>
-            <label for="login-pin" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">PIN</label>
-            <div class="relative">
-              <input
-                id="login-pin"
-                type="password"
-                inputmode="numeric"
-                autocomplete="current-password"
-                required
-                placeholder="Enter PIN"
-                class="dark-field w-full rounded-2xl pl-4 pr-12 py-3.5 text-base text-white tracking-[0.25em] placeholder:tracking-normal placeholder:text-slate-500 transition"
-              />
-              <button
-                type="button"
-                id="toggle-pin-vis"
-                aria-label="Show or hide PIN"
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-white rounded-xl transition">
-                <span id="eye-show"><i data-lucide="eye" class="w-5 h-5"></i></span>
-                <span id="eye-hide" class="hidden"><i data-lucide="eye-off" class="w-5 h-5"></i></span>
-              </button>
-            </div>
+        <div id="login-error" class="hidden rounded-xl bg-rose-500/10 border border-rose-500/30 px-3.5 py-2.5 text-xs text-rose-300 leading-relaxed"></div>
+
+        <button
+          id="btn-login"
+          type="submit"
+          class="w-full py-3.5 rounded-full bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-sm font-bold shadow-[0_8px_28px_rgba(139,92,246,0.5)] active:scale-[0.98] disabled:opacity-60 transition flex items-center justify-center gap-2">
+          <span id="login-spinner" class="hidden spin-fast flex items-center justify-center">
+            <i data-lucide="loader-2" class="w-4 h-4"></i>
+          </span>
+          <span id="login-btn-text">Login</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN RESPONSIVE APP SHELL ==================== -->
+  <div id="main-app" class="hidden min-h-screen w-full flex flex-col md:flex-row">
+
+    <!-- ==================== SIDEBAR (TABLET RAIL md:w-20 | DESKTOP FULL lg:w-64) ==================== -->
+    <aside class="hidden md:flex md:flex-col md:w-20 lg:w-64 shrink-0 sticky top-0 h-screen bg-[#110f1b] border-r border-violet-500/15 z-30">
+      <!-- Brand Header -->
+      <div class="px-3 lg:px-5 py-5 flex items-center justify-center lg:justify-start gap-3 border-b border-white/[0.06]">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-400 to-purple-700 flex items-center justify-center shadow-lg shadow-violet-600/35 shrink-0">
+          <i data-lucide="smartphone" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="hidden lg:block min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-base font-extrabold text-white tracking-tight truncate">MYPhone</span>
+            <span class="admin-badge hidden text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/35">ADMIN</span>
           </div>
-
-          <div id="login-error" class="hidden rounded-xl bg-rose-500/10 border border-rose-500/30 px-3.5 py-2.5 text-xs text-rose-300 leading-relaxed"></div>
-
-          <button
-            id="btn-login"
-            type="submit"
-            class="w-full py-3.5 rounded-full bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-sm font-bold shadow-[0_8px_28px_rgba(139,92,246,0.5)] active:scale-[0.98] disabled:opacity-60 transition flex items-center justify-center gap-2">
-            <span id="login-spinner" class="hidden spin-fast flex items-center justify-center">
-              <i data-lucide="loader-2" class="w-4 h-4"></i>
-            </span>
-            <span id="login-btn-text">Login</span>
-          </button>
-        </form>
+          <p class="text-[11px] text-slate-400 truncate mt-0.5">WorkBook • OMR</p>
+        </div>
       </div>
-    </section>
 
-    <!-- ==================== MAIN APP SHELL ==================== -->
-    <div id="main-app" class="hidden flex-1 flex flex-col">
+      <!-- Primary New Service CTA -->
+      <div class="p-3 lg:px-4 lg:pt-5 lg:pb-2">
+        <button type="button" data-action="new-service"
+          class="w-full py-3 lg:px-4 rounded-2xl bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-400 hover:to-purple-500 text-white text-sm font-bold shadow-[0_6px_22px_rgba(124,58,237,0.45)] active:scale-[0.98] transition flex items-center justify-center gap-2"
+          title="New Service">
+          <i data-lucide="plus" class="w-5 h-5 stroke-[2.5]"></i>
+          <span class="hidden lg:inline">New Service</span>
+        </button>
+      </div>
 
-      <!-- Sticky Top Header -->
-      <header class="sticky top-0 z-30 bg-[#0c0b13]/90 backdrop-blur-md border-b border-white/[0.08] px-4 pt-[max(14px,env(safe-area-inset-top))] pb-3.5 flex items-center justify-between">
-        <div class="flex items-center gap-3 min-w-0">
+      <!-- Vertical Navigation Links -->
+      <nav aria-label="Sidebar Navigation" class="flex-1 px-2.5 lg:px-3.5 py-3 space-y-1.5 overflow-y-auto">
+        <button type="button" data-tab="home"
+          class="side-nav-btn w-full flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3 px-2 lg:px-4 py-2.5 lg:py-3 rounded-2xl text-[10px] lg:text-sm font-semibold transition">
+          <i data-lucide="home" class="w-5 h-5 shrink-0"></i>
+          <span>Home</span>
+        </button>
+
+        <button type="button" data-tab="services"
+          class="side-nav-btn w-full flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3 px-2 lg:px-4 py-2.5 lg:py-3 rounded-2xl text-[10px] lg:text-sm font-semibold transition">
+          <i data-lucide="wrench" class="w-5 h-5 shrink-0"></i>
+          <span>Services</span>
+        </button>
+
+        <button type="button" data-tab="spares"
+          class="side-nav-btn w-full flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3 px-2 lg:px-4 py-2.5 lg:py-3 rounded-2xl text-[10px] lg:text-sm font-semibold transition">
+          <i data-lucide="package" class="w-5 h-5 shrink-0"></i>
+          <span>Spares</span>
+        </button>
+
+        <button type="button" data-tab="reports"
+          class="side-nav-btn nav-reports-el hidden w-full flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3 px-2 lg:px-4 py-2.5 lg:py-3 rounded-2xl text-[10px] lg:text-sm font-semibold transition">
+          <i data-lucide="bar-chart-3" class="w-5 h-5 shrink-0"></i>
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer: Sync & Logout -->
+      <div class="p-3 lg:p-4 border-t border-white/[0.06] space-y-2">
+        <div class="hidden lg:flex items-center justify-between px-2 py-1 text-[11px] text-slate-400">
+          <span class="sync-status-label truncate">Ready</span>
+        </div>
+
+        <button type="button" data-action="sync"
+          class="w-full py-2.5 px-2 lg:px-3.5 rounded-xl bg-[#1b182b] hover:bg-[#242038] border border-violet-500/20 text-violet-300 hover:text-white text-xs font-semibold flex items-center justify-center lg:justify-start gap-2.5 transition"
+          title="Sync Now">
+          <span class="sync-icon-wrap flex items-center justify-center shrink-0">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </span>
+          <span class="hidden lg:inline">Sync Now</span>
+        </button>
+
+        <button type="button" data-action="logout"
+          class="w-full py-2.5 px-2 lg:px-3.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-400 text-xs font-semibold flex items-center justify-center lg:justify-start gap-2.5 transition"
+          title="Logout">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+          <span class="hidden lg:inline">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== CONTENT COLUMN (MOBILE + TABLET + DESKTOP) ==================== -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+
+      <!-- MOBILE STICKY TOP HEADER (< 768px) -->
+      <header class="md:hidden sticky top-0 z-30 bg-[#0b0a12]/92 backdrop-blur-md border-b border-white/[0.08] px-4 pt-[max(14px,env(safe-area-inset-top))] pb-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-400 to-purple-700 flex items-center justify-center shadow shadow-violet-600/40 shrink-0">
             <i data-lucide="smartphone" class="w-[18px] h-[18px] text-white"></i>
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="text-base font-bold text-white leading-none truncate">MYPhone</h1>
-              <!-- Subtle purple ADMIN badge shown ONLY when logged in as admin -->
-              <span id="admin-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/35">ADMIN</span>
+              <span class="admin-badge hidden text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/35">ADMIN</span>
             </div>
-            <p id="sync-status-text" class="text-[11px] text-slate-400 mt-1 truncate">Ready</p>
+            <p class="sync-status-label text-[11px] text-slate-400 mt-1 truncate">Ready</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-sync" type="button" title="Sync Now" aria-label="Sync Now"
+          <button type="button" data-action="sync" title="Sync Now" aria-label="Sync Now"
             class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-violet-300 hover:text-white active:scale-95 transition">
-            <span id="sync-icon-wrap" class="flex items-center justify-center">
+            <span class="sync-icon-wrap flex items-center justify-center">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             </span>
           </button>
-          <button id="btn-logout" type="button" title="Logout" aria-label="Logout"
+          <button type="button" data-action="logout" title="Logout" aria-label="Logout"
             class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-rose-400 hover:text-rose-300 active:scale-95 transition">
             <i data-lucide="log-out" class="w-4 h-4"></i>
           </button>
         </div>
       </header>
 
-      <!-- Scrollable Tab Content -->
-      <main class="flex-1 px-4 pt-4 pb-28 space-y-4">
+      <!-- TABLET & DESKTOP TOP BAR (>= 768px) -->
+      <header class="hidden md:flex sticky top-0 z-20 bg-[#0b0a12]/88 backdrop-blur-md border-b border-white/[0.07] px-6 lg:px-8 py-4 items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <h2 id="desktop-page-title" class="text-xl font-extrabold text-white tracking-tight">Home</h2>
+          <span class="admin-badge md:inline-flex lg:hidden hidden text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/35">ADMIN</span>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-slate-400 shrink-0">
+          <span id="desktop-today-date" class="font-medium text-slate-300"></span>
+          <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="sync-status-label">Ready</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- FULL-WIDTH SCROLLABLE MAIN AREA -->
+      <main class="flex-1 w-full px-4 pt-4 pb-24 md:px-6 md:py-6 lg:px-8 lg:py-6">
 
         <!-- ==================== TAB 1: HOME ==================== -->
-        <section id="tab-home" class="space-y-4">
-          <!-- Compact 2x2 KPI Grid -->
-          <div class="grid grid-cols-2 gap-3">
-            <div class="glass-card rounded-2xl p-3.5">
-              <p class="text-[11px] font-medium text-slate-400">Today's Services</p>
-              <p id="kpi-today-count" class="text-2xl font-extrabold text-white mt-1">0</p>
+        <section id="tab-home" class="space-y-5 lg:space-y-6">
+          <!-- KPI Grid: 2 cols mobile/tablet, 4 cols desktop -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
+            <div class="glass-card rounded-2xl p-4 lg:p-5">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] lg:text-xs font-medium text-slate-400">Today Services</p>
+                <span class="w-7 h-7 rounded-lg bg-violet-500/15 text-violet-300 flex items-center justify-center">
+                  <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+              <p id="kpi-today-count" class="text-2xl lg:text-3xl font-extrabold text-white mt-2">0</p>
             </div>
-            <div class="glass-card rounded-2xl p-3.5">
-              <p class="text-[11px] font-medium text-slate-400">Today's Revenue</p>
-              <p class="text-lg font-extrabold text-violet-300 mt-1 leading-tight">
-                <span id="kpi-today-revenue">0.000</span>
-                <span class="text-[10px] font-semibold text-slate-400">OMR</span>
+
+            <div class="glass-card rounded-2xl p-4 lg:p-5">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] lg:text-xs font-medium text-slate-400">Today Amount</p>
+                <span class="w-7 h-7 rounded-lg bg-violet-500/15 text-violet-300 flex items-center justify-center">
+                  <i data-lucide="banknote" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+              <p class="text-xl lg:text-2xl font-extrabold text-violet-300 mt-2 leading-tight">
+                <span id="kpi-today-amount">0.000</span>
+                <span class="text-[11px] font-semibold text-slate-400">OMR</span>
               </p>
             </div>
-            <div class="glass-card rounded-2xl p-3.5">
-              <p class="text-[11px] font-medium text-slate-400">This Month's Revenue</p>
-              <p class="text-lg font-extrabold text-white mt-1 leading-tight">
-                <span id="kpi-month-revenue">0.000</span>
-                <span class="text-[10px] font-semibold text-slate-400">OMR</span>
+
+            <div class="glass-card rounded-2xl p-4 lg:p-5">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] lg:text-xs font-medium text-slate-400">This Month</p>
+                <span class="w-7 h-7 rounded-lg bg-violet-500/15 text-violet-300 flex items-center justify-center">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+              <p class="text-xl lg:text-2xl font-extrabold text-white mt-2 leading-tight">
+                <span id="kpi-month-amount">0.000</span>
+                <span class="text-[11px] font-semibold text-slate-400">OMR</span>
               </p>
+              <p id="kpi-month-count" class="text-[11px] text-slate-400 mt-1">0 services</p>
             </div>
-            <div class="glass-card rounded-2xl p-3.5">
-              <p class="text-[11px] font-medium text-slate-400">Total Services</p>
-              <p id="kpi-total-services" class="text-2xl font-extrabold text-violet-300 mt-1">0</p>
+
+            <div class="glass-card rounded-2xl p-4 lg:p-5">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] lg:text-xs font-medium text-slate-400">Total Services</p>
+                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+              <p id="kpi-total-services" class="text-2xl lg:text-3xl font-extrabold text-white mt-2">0</p>
+              <p id="kpi-active-warranties" class="text-[11px] text-emerald-400 mt-1">0 active warranties</p>
             </div>
           </div>
 
-          <!-- Monthly Revenue Graph (Last 6 Months) -->
-          <div class="glass-card rounded-2xl p-4">
-            <div class="flex items-center justify-between mb-2">
-              <div>
-                <h2 class="text-sm font-bold text-white">Monthly Revenue</h2>
-                <p id="monthly-chart-info" class="text-[11px] text-slate-400">Last 6 months • OMR</p>
+          <!-- Main Dashboard Section: Monthly Revenue Chart + Strictly Read-Only Today Report -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Monthly Revenue Bar Chart -->
+            <div class="lg:col-span-7 glass-card rounded-2xl p-4 lg:p-6 flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-sm lg:text-base font-bold text-white">Monthly Revenue</h3>
+                  <p id="monthly-chart-subtitle" class="text-[11px] lg:text-xs text-slate-400 mt-0.5">OMR per month</p>
+                </div>
+                <span id="monthly-chart-total" class="text-xs font-bold text-violet-300 bg-violet-500/15 border border-violet-500/25 px-3 py-1 rounded-full">0.000 OMR</span>
               </div>
-              <span id="monthly-chart-total" class="text-[11px] font-bold text-violet-300 bg-violet-500/15 border border-violet-500/25 px-2.5 py-1 rounded-full">0.000 OMR</span>
-            </div>
-            <div id="monthly-bars" class="grid grid-cols-6 gap-2 items-end h-44 pt-5"></div>
-          </div>
-
-          <!-- Today Report (Strictly Read-Only Compact Table) -->
-          <div class="glass-card rounded-2xl overflow-hidden">
-            <div class="px-3.5 py-2.5 border-b border-white/[0.08] flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <h2 class="text-xs font-bold text-white uppercase tracking-wider">Today Report</h2>
-                <span id="today-report-date" class="text-[11px] text-slate-400"></span>
-              </div>
-              <span id="today-report-badge" class="text-[10px] font-bold text-violet-300 bg-violet-500/15 border border-violet-500/25 px-2 py-0.5 rounded-full whitespace-nowrap">0 • 0.000 OMR</span>
+              <div id="monthly-bars" class="grid grid-cols-6 lg:grid-cols-8 gap-2 lg:gap-3 items-end h-52 lg:h-64 pt-6"></div>
             </div>
 
-            <div class="pointer-events-none select-none">
-              <table class="w-full table-fixed text-left border-collapse">
-                <thead class="bg-[#1e1b2e] text-[10px] uppercase text-slate-400">
-                  <tr>
-                    <th class="w-[18%] px-2 py-2 font-semibold">Date</th>
-                    <th class="w-[29%] px-2 py-2 font-semibold">Model</th>
-                    <th class="w-[33%] px-2 py-2 font-semibold">Complaint</th>
-                    <th class="w-[20%] px-2 py-2 font-semibold text-right">Amount</th>
-                  </tr>
-                </thead>
-                <tbody id="today-report-body" class="text-[11px] sm:text-xs divide-y divide-white/[0.06]"></tbody>
-              </table>
+            <!-- Today Report (Strictly Read-Only, Zero Click Actions) -->
+            <div class="lg:col-span-5 glass-card rounded-2xl overflow-hidden flex flex-col">
+              <div class="px-4 py-3 border-b border-white/[0.08] flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <h3 class="text-xs lg:text-sm font-bold text-white uppercase tracking-wider">Today Report</h3>
+                  <span id="today-report-date" class="text-[11px] text-slate-400"></span>
+                </div>
+                <span id="today-report-badge" class="text-[10px] lg:text-xs font-bold text-violet-300 bg-violet-500/15 border border-violet-500/25 px-2.5 py-0.5 rounded-full whitespace-nowrap">0 • 0.000 OMR</span>
+              </div>
+
+              <div class="cursor-default select-none pointer-events-none flex-1">
+                <table class="w-full table-fixed text-left border-collapse">
+                  <thead class="bg-[#1b182b] text-[10px] uppercase text-slate-400">
+                    <tr>
+                      <th class="w-[21%] px-2.5 py-2 font-semibold">Date</th>
+                      <th class="w-[28%] px-2.5 py-2 font-semibold">Model</th>
+                      <th class="w-[31%] px-2.5 py-2 font-semibold">Complaint</th>
+                      <th class="w-[20%] px-2.5 py-2 font-semibold text-right">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="today-report-body" class="text-[11px] lg:text-xs divide-y divide-white/[0.06]"></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== TAB 2: SERVICES (SEARCH-ONLY VIEW) ==================== -->
-        <section id="tab-services" class="hidden space-y-4">
-          <form id="service-search-form" class="flex items-center gap-2">
-            <div class="relative flex-1">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <!-- ==================== TAB 2: SERVICES (SEARCH-ONLY) ==================== -->
+        <section id="tab-services" class="hidden space-y-5">
+          <!-- Single Search Bar -->
+          <div class="w-full max-w-2xl">
+            <div class="relative flex items-center">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 pointer-events-none"></i>
               <input
                 id="service-search-input"
                 type="text"
-                placeholder="Model, complaint, phone, IMEI, warranty, #..."
-                class="dark-field w-full rounded-2xl pl-10 pr-9 py-3 text-sm text-white placeholder:text-slate-500 transition"
+                placeholder="Search by phone model, complaint, customer phone, IMEI, warranty, date, or #..."
+                class="dark-field w-full rounded-2xl pl-11 pr-11 py-3.5 text-sm text-white placeholder:text-slate-500 transition"
               />
               <button
                 type="button"
                 id="btn-clear-search"
                 aria-label="Clear search"
-                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition">
-                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                class="hidden absolute right-3 w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
-            <button
-              type="submit"
-              class="px-4 py-3 rounded-2xl bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-xs font-bold shadow-[0_6px_18px_rgba(139,92,246,0.4)] active:scale-95 transition shrink-0">
-              Search
-            </button>
-          </form>
+          </div>
 
-          <!-- Empty Prompt (Shown when no search query is active) -->
-          <div id="services-empty-prompt" class="glass-card rounded-3xl px-6 py-12 text-center space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-300 mx-auto">
-              <i data-lucide="search" class="w-5 h-5"></i>
+          <!-- Empty State Prompt -->
+          <div id="services-empty-prompt" class="glass-card rounded-3xl px-6 py-16 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-300 mx-auto">
+              <i data-lucide="search" class="w-6 h-6"></i>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed max-w-[260px] mx-auto">
-              Search services, models, complaints, customer phone, IMEI, or warranty
+            <p class="text-sm text-slate-300 leading-relaxed max-w-md mx-auto">
+              Search by phone model, complaint, customer phone, IMEI, warranty, date, or #
             </p>
           </div>
 
-          <!-- Search Results Container -->
+          <!-- Search Results -->
           <div id="services-results-wrap" class="hidden space-y-3">
             <div class="flex items-center justify-between px-1">
-              <span id="services-result-count" class="text-[11px] font-semibold text-slate-400">0 results</span>
+              <span id="services-result-count" class="text-xs font-semibold text-slate-400">0 results</span>
             </div>
-            <div id="services-list" class="space-y-3"></div>
+
+            <!-- Mobile Cards (< 768px) -->
+            <div id="services-list-mobile" class="md:hidden space-y-3"></div>
+
+            <!-- Tablet & Desktop Full-Width Table (>= 768px) -->
+            <div id="services-table-wrap" class="hidden md:block glass-card rounded-2xl overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-[#1b182b] text-[11px] uppercase text-slate-400">
+                    <tr>
+                      <th class="px-4 py-3 font-semibold">#</th>
+                      <th class="px-4 py-3 font-semibold">Date</th>
+                      <th class="px-4 py-3 font-semibold">Model</th>
+                      <th class="px-4 py-3 font-semibold">Complaint</th>
+                      <th class="px-4 py-3 font-semibold">Warranty</th>
+                      <th class="px-4 py-3 font-semibold text-right">Amount (OMR)</th>
+                      <th class="px-4 py-3 font-semibold text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="services-table-body" class="text-sm divide-y divide-white/[0.06]"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </section>
 
         <!-- ==================== TAB 3: SPARES (DEALER DAY BOOK) ==================== -->
-        <section id="tab-spares" class="hidden space-y-4">
-          <!-- Dealer Day Book Balance Card -->
-          <div class="bg-gradient-to-br from-[#1d1734] to-[#161423] border border-violet-500/25 rounded-2xl p-4 space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <p class="text-[11px] font-semibold text-violet-300 uppercase tracking-wider">Dealer Day Book Balance</p>
-                <p class="text-3xl font-extrabold text-white mt-1">
-                  <span id="spares-balance">0.000</span>
-                  <span class="text-xs font-semibold text-slate-400">OMR</span>
-                </p>
+        <section id="tab-spares" class="hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+
+            <!-- Left Column: Balance + Quick Entry + Spares PDF Report -->
+            <div class="lg:col-span-5 space-y-4">
+              <!-- Dealer Day Book Balance Card -->
+              <div class="bg-gradient-to-br from-[#1d1734] to-[#141220] border border-violet-500/25 rounded-2xl p-5 space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="text-[11px] font-semibold text-violet-300 uppercase tracking-wider">Dealer Day Book Balance</p>
+                    <p class="text-3xl font-extrabold text-white mt-1">
+                      <span id="spares-balance">0.000</span>
+                      <span class="text-xs font-semibold text-slate-400">OMR</span>
+                    </p>
+                  </div>
+                  <select id="spares-dealer-filter" aria-label="Filter by dealer"
+                    class="dark-select dark-field rounded-xl pl-3 py-1.5 text-xs text-white font-medium max-w-[160px]">
+                    <option value="all">All Dealers</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/[0.08]">
+                  <div>
+                    <p class="text-[11px] text-slate-400">Total Purchased</p>
+                    <p class="text-sm font-bold text-amber-300 mt-0.5"><span id="spares-purchased">0.000</span> OMR</p>
+                  </div>
+                  <div>
+                    <p class="text-[11px] text-slate-400">Total Paid</p>
+                    <p class="text-sm font-bold text-emerald-400 mt-0.5"><span id="spares-paid">0.000</span> OMR</p>
+                  </div>
+                </div>
               </div>
-              <select id="spares-dealer-filter" aria-label="Filter by dealer"
-                class="dark-select dark-field rounded-xl pl-3 py-1.5 text-xs text-white font-medium max-w-[148px]">
-                <option value="all">All Dealers</option>
-              </select>
+
+              <!-- Quick Entry Form -->
+              <form id="spare-form" class="glass-card rounded-2xl p-4 lg:p-5 space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <h3 id="spare-form-title" class="text-sm font-bold text-white">Quick Entry</h3>
+                  <button type="button" id="btn-cancel-spare-edit" class="hidden text-xs text-rose-400 font-semibold">Cancel Edit</button>
+                </div>
+                <input type="hidden" id="spare-edit-id" value="" />
+
+                <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#0b0a12] rounded-xl border border-white/[0.08]">
+                  <button type="button" id="seg-purchase" class="py-2 rounded-lg text-xs font-bold bg-violet-600 text-white transition">Purchase (Bought)</button>
+                  <button type="button" id="seg-payment" class="py-2 rounded-lg text-xs font-bold text-slate-400 transition">Payment (Paid)</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="spare-date" class="block text-[11px] text-slate-400 mb-1">Date</label>
+                    <input id="spare-date" type="date" required class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white" />
+                  </div>
+                  <div>
+                    <label for="spare-amount" class="block text-[11px] text-slate-400 mb-1">Amount (OMR)</label>
+                    <input id="spare-amount" type="number" step="0.001" min="0" required placeholder="0.000"
+                      class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="spare-dealer" class="block text-[11px] text-slate-400 mb-1">Dealer Name</label>
+                    <input id="spare-dealer" type="text" list="dealer-datalist" required placeholder="Spare Zone Ruwi"
+                      class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500" />
+                    <datalist id="dealer-datalist"></datalist>
+                  </div>
+                  <div>
+                    <label for="spare-notes" class="block text-[11px] text-slate-400 mb-1">Note (Optional)</label>
+                    <input id="spare-notes" type="text" placeholder="e.g. Cash / Bill #12"
+                      class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500" />
+                  </div>
+                </div>
+
+                <button type="submit" id="btn-save-spare"
+                  class="w-full py-3 rounded-full bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-xs font-bold shadow-[0_6px_22px_rgba(139,92,246,0.42)] active:scale-[0.98] disabled:opacity-60 transition flex items-center justify-center gap-2">
+                  <span id="spare-spinner" class="hidden spin-fast flex items-center justify-center">
+                    <i data-lucide="loader-2" class="w-4 h-4"></i>
+                  </span>
+                  <span id="spare-btn-text">Add Entry</span>
+                </button>
+              </form>
+
+              <!-- Spares PDF Report Card (Accessible to ALL Logged-In Users) -->
+              <div class="glass-card rounded-2xl p-4 lg:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4 text-violet-400"></i>
+                    <h3 class="text-xs font-bold text-white uppercase tracking-wider">Spares PDF Report</h3>
+                  </div>
+                  <span id="spares-exp-count" class="text-[11px] font-semibold text-violet-300">0 entries</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="sp-exp-from" class="block text-[11px] text-slate-400 mb-1">From Date</label>
+                    <input id="sp-exp-from" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
+                  </div>
+                  <div>
+                    <label for="sp-exp-to" class="block text-[11px] text-slate-400 mb-1">To Date</label>
+                    <input id="sp-exp-to" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="sp-exp-dealer" class="block text-[11px] text-slate-400 mb-1">Dealer</label>
+                  <select id="sp-exp-dealer" class="dark-select dark-field w-full rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="all">All Dealers</option>
+                  </select>
+                </div>
+
+                <button type="button" id="btn-sp-export-pdf"
+                  class="w-full py-2.5 rounded-full bg-gradient-to-r from-violet-400 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  Download Spares PDF
+                </button>
+              </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/[0.08]">
-              <div>
-                <p class="text-[11px] text-slate-400">Total Purchased</p>
-                <p class="text-sm font-bold text-amber-300 mt-0.5"><span id="spares-purchased">0.000</span> OMR</p>
+            <!-- Right Column: Filter Pills + Ledger Entries -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                  <button type="button" data-spfilter="all" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white">All</button>
+                  <button type="button" data-spfilter="PURCHASE" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-slate-300">Purchases</button>
+                  <button type="button" data-spfilter="PAYMENT" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-slate-300">Payments</button>
+                </div>
+                <span id="spares-list-count" class="text-xs text-slate-400 font-medium">0 entries</span>
               </div>
-              <div>
-                <p class="text-[11px] text-slate-400">Total Paid</p>
-                <p class="text-sm font-bold text-emerald-400 mt-0.5"><span id="spares-paid">0.000</span> OMR</p>
+
+              <!-- Mobile Cards (< 768px) -->
+              <div id="spares-list-mobile" class="md:hidden space-y-2.5"></div>
+
+              <!-- Tablet & Desktop Table (>= 768px) -->
+              <div class="hidden md:block glass-card rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="bg-[#1b182b] text-[11px] uppercase text-slate-400">
+                      <tr>
+                        <th class="px-4 py-3 font-semibold">Date</th>
+                        <th class="px-4 py-3 font-semibold">Dealer</th>
+                        <th class="px-4 py-3 font-semibold">Type</th>
+                        <th class="px-4 py-3 font-semibold">Note</th>
+                        <th class="px-4 py-3 font-semibold text-right">Amount (OMR)</th>
+                        <th class="px-4 py-3 font-semibold text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="spares-table-body" class="text-sm divide-y divide-white/[0.06]"></tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </div>
-
-          <!-- Quick Entry Card -->
-          <form id="spare-form" class="glass-card rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 id="spare-form-title" class="text-sm font-bold text-white">Quick Entry</h3>
-              <button type="button" id="btn-cancel-spare-edit" class="hidden text-xs text-rose-400 font-semibold">Cancel Edit</button>
-            </div>
-            <input type="hidden" id="spare-edit-id" value="" />
-
-            <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#0c0b13] rounded-xl border border-white/[0.08]">
-              <button type="button" id="seg-purchase" class="py-2 rounded-lg text-xs font-bold bg-violet-600 text-white transition">Purchase (Bought)</button>
-              <button type="button" id="seg-payment" class="py-2 rounded-lg text-xs font-bold text-slate-400 transition">Payment (Paid)</button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="spare-date" class="block text-[11px] text-slate-400 mb-1">Date</label>
-                <input id="spare-date" type="date" required class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white" />
-              </div>
-              <div>
-                <label for="spare-amount" class="block text-[11px] text-slate-400 mb-1">Amount (OMR)</label>
-                <input id="spare-amount" type="number" step="0.001" min="0" required placeholder="0.000"
-                  class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="spare-dealer" class="block text-[11px] text-slate-400 mb-1">Dealer Name</label>
-                <input id="spare-dealer" type="text" list="dealer-datalist" required placeholder="Spare Zone Ruwi"
-                  class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500" />
-                <datalist id="dealer-datalist"></datalist>
-              </div>
-              <div>
-                <label for="spare-notes" class="block text-[11px] text-slate-400 mb-1">Note (Optional)</label>
-                <input id="spare-notes" type="text" placeholder="e.g. Cash / Bill #12"
-                  class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500" />
-              </div>
-            </div>
-
-            <button type="submit" id="btn-save-spare"
-              class="w-full py-3 rounded-full bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-xs font-bold shadow-[0_6px_22px_rgba(139,92,246,0.42)] active:scale-[0.98] disabled:opacity-60 transition flex items-center justify-center gap-2">
-              <span id="spare-spinner" class="hidden spin-fast flex items-center justify-center">
-                <i data-lucide="loader-2" class="w-4 h-4"></i>
-              </span>
-              <span id="spare-btn-text">Add Entry</span>
-            </button>
-          </form>
-
-          <!-- Export Spares Report (PDF Only — Accessible to All Users) -->
-          <div class="glass-card rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <i data-lucide="file-down" class="w-4 h-4 text-violet-400"></i>
-                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Export Spares Report</h3>
-              </div>
-              <span id="spares-exp-count" class="text-[11px] font-semibold text-violet-300">0 entries</span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="sp-exp-from" class="block text-[11px] text-slate-400 mb-1">From Date</label>
-                <input id="sp-exp-from" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
-              </div>
-              <div>
-                <label for="sp-exp-to" class="block text-[11px] text-slate-400 mb-1">To Date</label>
-                <input id="sp-exp-to" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
-              </div>
-            </div>
-
-            <div>
-              <label for="sp-exp-dealer" class="block text-[11px] text-slate-400 mb-1">Dealer</label>
-              <select id="sp-exp-dealer" class="dark-select dark-field w-full rounded-xl px-3 py-2 text-xs text-white">
-                <option value="all">All Dealers</option>
-              </select>
-            </div>
-
-            <button type="button" id="btn-sp-export-pdf"
-              class="w-full py-2.5 rounded-full bg-gradient-to-r from-violet-400 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-1.5">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              Download PDF
-            </button>
-          </div>
-
-          <!-- Spares Filter Chips -->
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-            <button type="button" data-spfilter="all" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white">All</button>
-            <button type="button" data-spfilter="PURCHASE" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-slate-300">Purchases</button>
-            <button type="button" data-spfilter="PAYMENT" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-slate-300">Payments</button>
-          </div>
-
-          <!-- Spares Ledger List -->
-          <div id="spares-list" class="space-y-2.5"></div>
         </section>
 
         <!-- ==================== TAB 4: REPORTS (ADMIN ONLY — PDF ONLY) ==================== -->
-        <section id="tab-reports" class="hidden space-y-4">
-          <!-- Services Report (PDF Only) -->
-          <div class="glass-card rounded-2xl p-4 space-y-3.5">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-sm font-bold text-white">Services Report</h3>
-                <p class="text-[11px] text-slate-400 mt-0.5">#, Date, Phone Model, Complaint, Amount (OMR)</p>
+        <section id="tab-reports" class="hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
+
+            <!-- Services PDF Report Card -->
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-base font-bold text-white">Services PDF Report</h3>
+                  <p class="text-xs text-slate-400 mt-0.5">#, Date, Phone Model, Complaint, Amount (OMR)</p>
+                </div>
+                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/25">PDF</span>
               </div>
-              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-300">PDF</span>
+
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button type="button" data-svcrange="today" class="svc-range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1b182b] text-slate-300 whitespace-nowrap">Today</button>
+                <button type="button" data-svcrange="this_month" class="svc-range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white whitespace-nowrap">This Month</button>
+                <button type="button" data-svcrange="last_month" class="svc-range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1b182b] text-slate-300 whitespace-nowrap">Last Month</button>
+                <button type="button" data-svcrange="all" class="svc-range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1b182b] text-slate-300 whitespace-nowrap">All Time</button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="rep-svc-from" class="block text-[11px] text-slate-400 mb-1">From Date</label>
+                  <input id="rep-svc-from" type="date" class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white" />
+                </div>
+                <div>
+                  <label for="rep-svc-to" class="block text-[11px] text-slate-400 mb-1">To Date</label>
+                  <input id="rep-svc-to" type="date" class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 bg-[#0b0a12]/70 rounded-xl p-3.5 border border-white/[0.06]">
+                <div>
+                  <p class="text-[11px] text-slate-400">Matched Services</p>
+                  <p id="rep-svc-count" class="text-lg font-extrabold text-white mt-0.5">0</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[11px] text-violet-300">Total Amount</p>
+                  <p class="text-lg font-extrabold text-violet-300 mt-0.5"><span id="rep-svc-revenue">0.000</span> <span class="text-[11px] font-semibold text-slate-400">OMR</span></p>
+                </div>
+              </div>
+
+              <button type="button" id="btn-rep-svc-pdf"
+                class="w-full py-3 rounded-full bg-gradient-to-r from-violet-400 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Download Services PDF
+              </button>
             </div>
 
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <button type="button" data-range="today" class="range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1e1b2e] text-slate-300 whitespace-nowrap">Today</button>
-              <button type="button" data-range="this_month" class="range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white whitespace-nowrap">This Month</button>
-              <button type="button" data-range="last_month" class="range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1e1b2e] text-slate-300 whitespace-nowrap">Last Month</button>
+            <!-- Spares PDF Report Card -->
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-base font-bold text-white">Spares PDF Report</h3>
+                  <p id="rep-sp-summary" class="text-xs text-slate-400 mt-0.5">0 entries</p>
+                </div>
+                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25">PDF</span>
+              </div>
+
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button type="button" data-sprange="today" class="sp-range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1b182b] text-slate-300 whitespace-nowrap">Today</button>
+                <button type="button" data-sprange="this_month" class="sp-range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white whitespace-nowrap">This Month</button>
+                <button type="button" data-sprange="last_month" class="sp-range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1b182b] text-slate-300 whitespace-nowrap">Last Month</button>
+                <button type="button" data-sprange="all" class="sp-range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1b182b] text-slate-300 whitespace-nowrap">All Time</button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="rep-sp-from" class="block text-[11px] text-slate-400 mb-1">From Date</label>
+                  <input id="rep-sp-from" type="date" class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white" />
+                </div>
+                <div>
+                  <label for="rep-sp-to" class="block text-[11px] text-slate-400 mb-1">To Date</label>
+                  <input id="rep-sp-to" type="date" class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white" />
+                </div>
+              </div>
+
+              <div>
+                <label for="rep-sp-dealer" class="block text-[11px] text-slate-400 mb-1">Dealer Filter</label>
+                <select id="rep-sp-dealer" class="dark-select dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white">
+                  <option value="all">All Dealers</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center bg-[#0b0a12]/70 rounded-xl p-3 border border-white/[0.06]">
+                <div>
+                  <p class="text-[10px] text-slate-400">Purchased</p>
+                  <p id="rep-sp-purch" class="text-xs lg:text-sm font-bold text-amber-300 mt-0.5">0.000</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-slate-400">Paid</p>
+                  <p id="rep-sp-paid" class="text-xs lg:text-sm font-bold text-emerald-400 mt-0.5">0.000</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-slate-400">Balance</p>
+                  <p id="rep-sp-bal" class="text-xs lg:text-sm font-bold text-white mt-0.5">0.000</p>
+                </div>
+              </div>
+
+              <button type="button" id="btn-rep-sp-pdf"
+                class="w-full py-3 rounded-full bg-gradient-to-r from-violet-400 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Download Spares PDF
+              </button>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="rep-svc-from" class="block text-[11px] text-slate-400 mb-1">From Date</label>
-                <input id="rep-svc-from" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
-              </div>
-              <div>
-                <label for="rep-svc-to" class="block text-[11px] text-slate-400 mb-1">To Date</label>
-                <input id="rep-svc-to" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5 bg-[#0c0b13]/70 rounded-xl p-3 border border-white/[0.06]">
-              <div>
-                <p class="text-[10px] text-slate-400">Matched Services</p>
-                <p id="rep-svc-count" class="text-base font-extrabold text-white mt-0.5">0</p>
-              </div>
-              <div class="text-right">
-                <p class="text-[10px] text-violet-300">Total Revenue</p>
-                <p class="text-base font-extrabold text-violet-300 mt-0.5"><span id="rep-svc-revenue">0.000</span> <span class="text-[10px] font-semibold text-slate-400">OMR</span></p>
-              </div>
-            </div>
-
-            <button type="button" id="btn-rep-svc-pdf"
-              class="w-full py-3 rounded-full bg-gradient-to-r from-violet-400 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-2">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              Download Services PDF
-            </button>
-          </div>
-
-          <!-- Spares Report (PDF Only) -->
-          <div class="glass-card rounded-2xl p-4 space-y-3.5">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-sm font-bold text-white">Spares Report</h3>
-                <p id="rep-sp-summary" class="text-[11px] text-slate-400 mt-0.5">0 entries</p>
-              </div>
-              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300">PDF</span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="rep-sp-from" class="block text-[11px] text-slate-400 mb-1">From Date</label>
-                <input id="rep-sp-from" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
-              </div>
-              <div>
-                <label for="rep-sp-to" class="block text-[11px] text-slate-400 mb-1">To Date</label>
-                <input id="rep-sp-to" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
-              </div>
-            </div>
-
-            <div>
-              <label for="rep-sp-dealer" class="block text-[11px] text-slate-400 mb-1">Dealer Filter</label>
-              <select id="rep-sp-dealer" class="dark-select dark-field w-full rounded-xl px-3 py-2 text-xs text-white">
-                <option value="all">All Dealers</option>
-              </select>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2 text-center bg-[#0c0b13]/70 rounded-xl p-2.5 border border-white/[0.06]">
-              <div>
-                <p class="text-[10px] text-slate-400">Purchased</p>
-                <p id="rep-sp-purch" class="text-xs font-bold text-amber-300 mt-0.5">0.000</p>
-              </div>
-              <div>
-                <p class="text-[10px] text-slate-400">Paid</p>
-                <p id="rep-sp-paid" class="text-xs font-bold text-emerald-400 mt-0.5">0.000</p>
-              </div>
-              <div>
-                <p class="text-[10px] text-slate-400">Balance</p>
-                <p id="rep-sp-bal" class="text-xs font-bold text-white mt-0.5">0.000</p>
-              </div>
-            </div>
-
-            <button type="button" id="btn-rep-sp-pdf"
-              class="w-full py-3 rounded-full bg-gradient-to-r from-violet-400 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-2">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              Download Spares PDF
-            </button>
           </div>
         </section>
 
       </main>
 
-      <!-- ==================== FLOATING FROSTED BOTTOM NAVIGATION ==================== -->
-      <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] px-3.5 pb-[calc(12px+env(safe-area-inset-bottom))] z-40 pointer-events-none">
-        <nav aria-label="Primary Navigation"
-          class="pointer-events-auto bg-[#161423]/88 backdrop-blur-xl border border-white/10 rounded-full h-16 px-2 shadow-[0_14px_38px_rgba(0,0,0,0.68)] flex items-center justify-between">
+      <!-- ==================== MOBILE BOTTOM NAVIGATION (< 768px) ==================== -->
+      <div class="md:hidden fixed bottom-0 left-0 right-0 px-3.5 pb-[calc(12px+env(safe-area-inset-bottom))] z-40 pointer-events-none">
+        <nav aria-label="Mobile Navigation"
+          class="pointer-events-auto max-w-md mx-auto bg-[#141220]/90 backdrop-blur-xl border border-white/10 rounded-full h-16 px-2 shadow-[0_14px_38px_rgba(0,0,0,0.68)] flex items-center justify-between">
 
           <div class="flex-1 flex items-center justify-around">
-            <button type="button" data-tab="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[11px] font-medium text-violet-400 active:scale-90 transition">
+            <button type="button" data-tab="home" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[11px] font-medium text-violet-400 active:scale-90 transition">
               <i data-lucide="home" class="w-5 h-5"></i>
               <span>Home</span>
             </button>
-            <button type="button" data-tab="services" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[11px] font-medium text-slate-400 active:scale-90 transition">
+            <button type="button" data-tab="services" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[11px] font-medium text-slate-400 active:scale-90 transition">
               <i data-lucide="wrench" class="w-5 h-5"></i>
               <span>Services</span>
             </button>
           </div>
 
-          <button type="button" id="btn-fab-add" aria-label="New Service"
-            class="w-14 h-14 -mt-5 mx-1 rounded-full bg-gradient-to-br from-violet-400 via-violet-500 to-purple-700 text-white flex items-center justify-center border-[3px] border-[#0c0b13] shadow-[0_0_28px_rgba(139,92,246,0.75),0_8px_18px_rgba(0,0,0,0.5)] active:scale-90 transition shrink-0">
+          <button type="button" data-action="new-service" aria-label="New Service"
+            class="w-14 h-14 -mt-5 mx-1 rounded-full bg-gradient-to-br from-violet-400 via-violet-500 to-purple-700 text-white flex items-center justify-center border-[3px] border-[#0b0a12] shadow-[0_0_28px_rgba(139,92,246,0.75),0_8px_18px_rgba(0,0,0,0.5)] active:scale-90 transition shrink-0">
             <i data-lucide="plus" class="w-7 h-7 stroke-[2.6]"></i>
           </button>
 
           <div class="flex-1 flex items-center justify-around">
-            <button type="button" data-tab="spares" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[11px] font-medium text-slate-400 active:scale-90 transition">
+            <button type="button" data-tab="spares" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[11px] font-medium text-slate-400 active:scale-90 transition">
               <i data-lucide="package" class="w-5 h-5"></i>
               <span>Spares</span>
             </button>
-            <!-- Reports tab visible ONLY to Admin -->
-            <button type="button" data-tab="reports" id="nav-reports-btn" class="nav-btn hidden flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[11px] font-medium text-slate-400 active:scale-90 transition">
+            <button type="button" data-tab="reports" class="mob-nav-btn nav-reports-el hidden flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[11px] font-medium text-slate-400 active:scale-90 transition">
               <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
               <span>Reports</span>
             </button>
@@ -571,9 +751,9 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: NEW / EDIT SERVICE (NO BENEFIT FIELD) ==================== -->
-  <div id="service-modal" class="fixed inset-0 z-[60] bg-[#05040a]/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full max-w-[480px] max-h-[92dvh] overflow-y-auto bg-[#12101d] border-t sm:border border-white/10 rounded-t-[28px] sm:rounded-[28px] px-5 pt-5 pb-[calc(24px+env(safe-area-inset-bottom))] shadow-2xl">
+  <!-- ==================== MODAL: NEW / EDIT SERVICE (RESPONSIVE SHEET -> DIALOG) ==================== -->
+  <div id="service-modal" class="fixed inset-0 z-[60] bg-[#05040a]/80 backdrop-blur-sm hidden items-end md:items-center justify-center p-0 md:p-6">
+    <div class="w-full max-w-xl max-h-[92dvh] overflow-y-auto bg-[#141220] border-t md:border border-violet-500/20 rounded-t-[28px] md:rounded-[28px] px-5 md:px-6 pt-5 pb-[calc(24px+env(safe-area-inset-bottom))] md:pb-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h2 id="svc-modal-title" class="text-lg font-bold text-white">New Service</h2>
         <button type="button" id="close-svc-modal" aria-label="Close modal"
@@ -582,30 +762,32 @@
         </button>
       </div>
 
-      <form id="service-form" class="space-y-3.5">
+      <form id="service-form" class="space-y-4">
         <input type="hidden" id="svc-edit-no" value="" />
 
-        <div>
-          <label for="svc-date" class="block text-xs text-slate-400 mb-1.5">Date</label>
-          <input id="svc-date" type="date" required class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div>
+            <label for="svc-date" class="block text-xs text-slate-400 mb-1.5">Date</label>
+            <input id="svc-date" type="date" required class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white" />
+          </div>
+          <div>
+            <label for="svc-amount" class="block text-xs text-slate-400 mb-1.5">Amount (OMR)</label>
+            <input id="svc-amount" type="number" step="0.001" min="0" required placeholder="0.000"
+              class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
+          </div>
         </div>
 
-        <div>
-          <label for="svc-model" class="block text-xs text-slate-400 mb-1.5">Phone model</label>
-          <input id="svc-model" type="text" required placeholder="e.g. Samsung A14"
-            class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
-        </div>
-
-        <div>
-          <label for="svc-complaint" class="block text-xs text-slate-400 mb-1.5">Complaint</label>
-          <input id="svc-complaint" type="text" required placeholder="e.g. Display broken"
-            class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
-        </div>
-
-        <div>
-          <label for="svc-amount" class="block text-xs text-slate-400 mb-1.5">Amount (OMR)</label>
-          <input id="svc-amount" type="number" step="0.001" min="0" required placeholder="0.000"
-            class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div>
+            <label for="svc-model" class="block text-xs text-slate-400 mb-1.5">Phone model</label>
+            <input id="svc-model" type="text" required placeholder="e.g. Samsung A14"
+              class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
+          </div>
+          <div>
+            <label for="svc-complaint" class="block text-xs text-slate-400 mb-1.5">Complaint</label>
+            <input id="svc-complaint" type="text" required placeholder="e.g. Display broken"
+              class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
+          </div>
         </div>
 
         <!-- Included Warranty Sliding Toggle Switch -->
@@ -620,31 +802,33 @@
         <!-- Conditional Warranty Fields -->
         <div id="warranty-expand-wrap" class="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out">
           <div class="overflow-hidden">
-            <div class="space-y-3 pt-1 pb-1">
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="svc-w-duration" class="block text-xs text-slate-400 mb-1.5">Warranty duration</label>
-                  <select id="svc-w-duration" class="dark-select dark-field w-full rounded-2xl pl-3.5 py-3 text-xs text-white">
-                    <option value="1 Month">1 Month</option>
-                    <option value="3 Months" selected>3 Months</option>
-                    <option value="6 Months">6 Months</option>
-                    <option value="12 Months">12 Months</option>
-                    <option value="Custom">Custom</option>
-                  </select>
+            <div class="space-y-3.5 pt-1 pb-1">
+              <!-- Quick Duration Chips -->
+              <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Warranty Duration</label>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-wdur="1 Month" class="wdur-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1b182b] text-slate-300 border border-white/10">1 Month</button>
+                  <button type="button" data-wdur="3 Months" class="wdur-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white border border-violet-500">3 Months</button>
+                  <button type="button" data-wdur="6 Months" class="wdur-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1b182b] text-slate-300 border border-white/10">6 Months</button>
+                  <button type="button" data-wdur="12 Months" class="wdur-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1b182b] text-slate-300 border border-white/10">12 Months</button>
+                  <button type="button" data-wdur="Custom" class="wdur-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1b182b] text-slate-300 border border-white/10">Custom</button>
                 </div>
+                <input type="hidden" id="svc-w-duration" value="3 Months" />
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 <div>
                   <label for="svc-w-expiry" class="block text-xs text-slate-400 mb-1.5">Warranty expiry</label>
-                  <input id="svc-w-expiry" type="date" class="dark-field w-full rounded-2xl px-3 py-3 text-xs text-white" />
+                  <input id="svc-w-expiry" type="date" class="dark-field w-full rounded-2xl px-3.5 py-3 text-xs text-white" />
+                </div>
+                <div>
+                  <label for="svc-cust-name" class="block text-xs text-slate-400 mb-1.5">Customer name</label>
+                  <input id="svc-cust-name" type="text" placeholder="e.g. Mohammed Al Balushi"
+                    class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
                 </div>
               </div>
 
-              <div>
-                <label for="svc-cust-name" class="block text-xs text-slate-400 mb-1.5">Customer name</label>
-                <input id="svc-cust-name" type="text" placeholder="e.g. Mohammed Al Balushi"
-                  class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
+              <div class="grid grid-cols-2 gap-3.5">
                 <div>
                   <label for="svc-cust-phone" class="block text-xs text-slate-400 mb-1.5">Customer phone</label>
                   <input id="svc-cust-phone" type="tel" placeholder="+968 9XXX XXXX"
@@ -660,7 +844,7 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-3 pt-3">
+        <div class="flex items-center gap-3 pt-2">
           <button type="submit" id="btn-svc-save"
             class="flex-1 py-3.5 rounded-full bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-sm font-bold shadow-[0_6px_22px_rgba(139,92,246,0.45)] active:scale-[0.98] disabled:opacity-60 transition flex items-center justify-center gap-2">
             <span id="svc-spinner" class="hidden spin-fast flex items-center justify-center">
@@ -678,8 +862,8 @@
   </div>
 
   <!-- ==================== MODAL: CONFIRM DELETE ==================== -->
-  <div id="confirm-modal" class="fixed inset-0 z-[70] bg-[#05040a]/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full max-w-[440px] bg-[#12101d] border-t sm:border border-white/10 rounded-t-[28px] sm:rounded-[28px] px-5 pt-5 pb-[calc(24px+env(safe-area-inset-bottom))] space-y-4 shadow-2xl">
+  <div id="confirm-modal" class="fixed inset-0 z-[70] bg-[#05040a]/80 backdrop-blur-sm hidden items-end md:items-center justify-center p-0 md:p-4">
+    <div class="w-full max-w-md bg-[#141220] border-t md:border border-violet-500/20 rounded-t-[28px] md:rounded-[28px] px-5 pt-5 pb-[calc(24px+env(safe-area-inset-bottom))] md:pb-5 space-y-4 shadow-2xl">
       <h3 id="confirm-title" class="text-base font-bold text-white">Confirm Delete</h3>
       <p id="confirm-desc" class="text-xs text-slate-300 leading-relaxed">Are you sure you want to permanently delete this entry?</p>
       <div class="flex items-center gap-3 pt-1">
@@ -715,7 +899,6 @@
         spareFormType: 'PURCHASE',
         spareFilter: 'all',
         spareDealerFilter: 'all',
-        reportRange: 'this_month',
         editingExistingBenefit: '',
         confirmCallback: null
       };
@@ -778,14 +961,6 @@
         return `${parts[2]}/${parts[1]}/${parts[0]}`;
       }
 
-      function formatDDMMYY(raw) {
-        const iso = normalizeISO(raw);
-        if (!iso) return '-';
-        const parts = iso.split('-');
-        if (parts.length !== 3) return iso;
-        return `${parts[2]}/${parts[1]}/${parts[0].slice(-2)}`;
-      }
-
       function calcExpiryDate(startISO, durationStr) {
         if (!startISO || durationStr === 'Custom') return '';
         const parts = startISO.split('-');
@@ -822,6 +997,18 @@
         return String(str ?? '').replace(/[&<>"']/g, (m) => ({
           '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[m]));
+      }
+
+      function setSyncLabels(text) {
+        document.querySelectorAll('.sync-status-label').forEach((el) => {
+          el.textContent = text;
+        });
+      }
+
+      function setSyncSpinning(spinning) {
+        document.querySelectorAll('.sync-icon-wrap').forEach((el) => {
+          el.classList.toggle('spin-fast', spinning);
+        });
       }
 
       // ==================== TOAST & MODALS ====================
@@ -892,7 +1079,7 @@
         lsSet(STORAGE.CACHE, JSON.stringify({ services: state.services, spares: state.spares }));
         const timeStr = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
         lsSet(STORAGE.SYNC_AT, timeStr);
-        $('sync-status-text').textContent = `Synced at ${timeStr}`;
+        setSyncLabels(`Synced at ${timeStr}`);
       }
 
       function loadCache() {
@@ -904,13 +1091,13 @@
             state.spares = Array.isArray(parsed.spares) ? parsed.spares : [];
           }
           const lastSync = lsGet(STORAGE.SYNC_AT);
-          if (lastSync) $('sync-status-text').textContent = `Synced at ${lastSync}`;
+          if (lastSync) setSyncLabels(`Synced at ${lastSync}`);
         } catch (_) {}
       }
 
       async function syncData(silent = false) {
-        $('sync-icon-wrap').classList.add('spin-fast');
-        $('sync-status-text').textContent = 'Syncing...';
+        setSyncSpinning(true);
+        setSyncLabels('Syncing...');
         try {
           const res = await apiCall({ action: 'getData' });
           state.role = res.role;
@@ -933,7 +1120,7 @@
           if (!silent) showToast('Synced successfully', 'success');
         } catch (err) {
           const lastSync = lsGet(STORAGE.SYNC_AT);
-          $('sync-status-text').textContent = lastSync ? `Cached • ${lastSync}` : 'Offline';
+          setSyncLabels(lastSync ? `Cached • ${lastSync}` : 'Offline');
           if (String(err.message).toLowerCase().includes('invalid pin')) {
             logout(false);
             showLoginError('Invalid PIN or session expired. Please sign in again.');
@@ -941,7 +1128,7 @@
           }
           showToast(err.message || 'Sync failed', 'error');
         } finally {
-          $('sync-icon-wrap').classList.remove('spin-fast');
+          setSyncSpinning(false);
         }
       }
 
@@ -959,8 +1146,12 @@
 
       function applyRolePermissions() {
         const admin = isAdmin();
-        $('admin-badge').classList.toggle('hidden', !admin);
-        $('nav-reports-btn').classList.toggle('hidden', !admin);
+        document.querySelectorAll('.admin-badge').forEach((el) => {
+          el.classList.toggle('hidden', !admin);
+        });
+        document.querySelectorAll('.nav-reports-el').forEach((el) => {
+          el.classList.toggle('hidden', !admin);
+        });
         if (!admin && state.activeTab === 'reports') {
           switchTab('home');
         }
@@ -970,6 +1161,7 @@
         $('login-screen').classList.add('hidden');
         $('main-app').classList.remove('hidden');
         applyRolePermissions();
+        switchTab(state.activeTab);
         renderAll();
       }
 
@@ -993,17 +1185,40 @@
       }
 
       // ==================== NAVIGATION ====================
+      const TAB_TITLES = {
+        home: 'Home Dashboard',
+        services: 'Services Search',
+        spares: 'Spares Day Book',
+        reports: 'PDF Reports'
+      };
+
       function switchTab(tabName) {
         if (tabName === 'reports' && !isAdmin()) return;
         state.activeTab = tabName;
+
         ['home', 'services', 'spares', 'reports'].forEach((t) => {
           $(`tab-${t}`).classList.toggle('hidden', t !== tabName);
         });
-        document.querySelectorAll('.nav-btn').forEach((btn) => {
+
+        $('desktop-page-title').textContent = TAB_TITLES[tabName] || 'MYPhone';
+
+        // Mobile Bottom Nav active styling
+        document.querySelectorAll('.mob-nav-btn').forEach((btn) => {
           const active = btn.dataset.tab === tabName;
           btn.classList.toggle('text-violet-400', active);
           btn.classList.toggle('text-slate-400', !active);
         });
+
+        // Tablet/Desktop Sidebar active styling
+        document.querySelectorAll('.side-nav-btn').forEach((btn) => {
+          const active = btn.dataset.tab === tabName;
+          if (active) {
+            btn.className = `side-nav-btn ${btn.classList.contains('nav-reports-el') ? 'nav-reports-el' : ''} ${btn.classList.contains('hidden') ? 'hidden' : ''} w-full flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3 px-2 lg:px-4 py-2.5 lg:py-3 rounded-2xl text-[10px] lg:text-sm font-semibold transition bg-violet-500/15 text-violet-300 border border-violet-500/30`;
+          } else {
+            btn.className = `side-nav-btn ${btn.classList.contains('nav-reports-el') ? 'nav-reports-el' : ''} ${btn.classList.contains('hidden') ? 'hidden' : ''} w-full flex flex-col lg:flex-row items-center justify-center lg:justify-start gap-1 lg:gap-3 px-2 lg:px-4 py-2.5 lg:py-3 rounded-2xl text-[10px] lg:text-sm font-semibold transition text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent`;
+          }
+        });
+
         if (tabName === 'reports') renderReports();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -1013,98 +1228,107 @@
         const today = todayISO();
         const curMonth = today.slice(0, 7);
 
+        $('desktop-today-date').textContent = formatDDMMYYYY(today);
+
         const todayServices = state.services
           .filter((s) => s.date === today)
           .sort((a, b) => Number(b.no) - Number(a.no));
-        const todayRev = todayServices.reduce((sum, s) => sum + (parseFloat(s.amount) || 0), 0);
+        const todayAmt = todayServices.reduce((sum, s) => sum + (parseFloat(s.amount) || 0), 0);
 
-        const monthRev = state.services
-          .filter((s) => String(s.date || '').startsWith(curMonth))
-          .reduce((sum, s) => sum + (parseFloat(s.amount) || 0), 0);
+        const monthServices = state.services.filter((s) => String(s.date || '').startsWith(curMonth));
+        const monthAmt = monthServices.reduce((sum, s) => sum + (parseFloat(s.amount) || 0), 0);
+        const activeWarranties = state.services.filter((s) => getWarrantyStatus(s).active).length;
 
         $('kpi-today-count').textContent = todayServices.length;
-        $('kpi-today-revenue').textContent = formatOMR(todayRev);
-        $('kpi-month-revenue').textContent = formatOMR(monthRev);
+        $('kpi-today-amount').textContent = formatOMR(todayAmt);
+        $('kpi-month-amount').textContent = formatOMR(monthAmt);
+        $('kpi-month-count').textContent = `${monthServices.length} ${monthServices.length === 1 ? 'service' : 'services'}`;
         $('kpi-total-services').textContent = state.services.length;
+        $('kpi-active-warranties').textContent = `${activeWarranties} active ${activeWarranties === 1 ? 'warranty' : 'warranties'}`;
 
         renderMonthlyBars();
-        renderTodayReport(today, todayServices, todayRev);
+        renderTodayReport(today, todayServices, todayAmt);
       }
 
       function renderMonthlyBars() {
+        const isDesktop = window.innerWidth >= 1024;
+        const countMonths = isDesktop ? 8 : 6;
         const now = new Date();
         const months = [];
         let maxVal = 0;
-        let sixMonthTotal = 0;
+        let totalSum = 0;
 
-        for (let i = 5; i >= 0; i--) {
+        for (let i = countMonths - 1; i >= 0; i--) {
           const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
           const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-          const label = d.toLocaleDateString('en-GB', { month: 'short' });
+          const shortMonth = d.toLocaleDateString('en-GB', { month: 'short' });
+          const shortYear = String(d.getFullYear()).slice(-2);
+          const label = `${shortMonth} ${shortYear}`;
           const fullLabel = d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
           const matched = state.services.filter((s) => String(s.date || '').startsWith(ym));
           const sum = matched.reduce((acc, s) => acc + (parseFloat(s.amount) || 0), 0);
           if (sum > maxVal) maxVal = sum;
-          sixMonthTotal += sum;
-          months.push({ ym, label, fullLabel, sum, count: matched.length, isCurrent: i === 0 });
+          totalSum += sum;
+          months.push({ label, fullLabel, sum, count: matched.length, isCurrent: i === 0 });
         }
 
-        $('monthly-chart-total').textContent = `${formatOMR(sixMonthTotal)} OMR`;
+        $('monthly-chart-subtitle').textContent = `Last ${countMonths} months • OMR`;
+        $('monthly-chart-total').textContent = `${formatOMR(totalSum)} OMR`;
         const safeMax = maxVal > 0 ? maxVal : 1;
 
         $('monthly-bars').innerHTML = months.map((m) => {
           const pct = m.sum > 0 ? Math.max(14, Math.round((m.sum / safeMax) * 100)) : 5;
-          const topLabel = m.sum > 0 ? (m.sum >= 100 ? m.sum.toFixed(0) : m.sum.toFixed(1)) : '0';
           const barCls = m.isCurrent
-            ? 'bg-gradient-to-t from-violet-600 via-violet-400 to-fuchsia-300 shadow-[0_0_16px_rgba(167,139,250,0.48)]'
+            ? 'bg-gradient-to-t from-violet-600 via-violet-400 to-fuchsia-300 shadow-[0_0_18px_rgba(167,139,250,0.48)]'
             : (m.sum > 0 ? 'bg-gradient-to-t from-violet-700/80 to-violet-400/90' : 'bg-white/[0.07]');
 
           return `
             <button type="button"
               onclick="window.__selectMonthBar('${escHtml(m.fullLabel)}', ${m.count}, '${formatOMR(m.sum)}')"
               class="flex flex-col items-center justify-end h-full gap-1.5 group focus:outline-none">
-              <span class="text-[9px] font-semibold ${m.sum > 0 ? 'text-violet-200' : 'text-slate-600'} leading-none">${topLabel}</span>
+              <span class="text-[9px] lg:text-[10px] font-semibold ${m.sum > 0 ? 'text-violet-200' : 'text-slate-600'} leading-none">${formatOMR(m.sum)}</span>
               <div class="w-full flex-1 flex items-end justify-center px-0.5">
-                <div class="w-full max-w-[30px] rounded-t-lg rounded-b-sm transition-all duration-300 group-active:scale-95 ${barCls}" style="height: ${pct}%"></div>
+                <div class="w-full max-w-[34px] rounded-t-lg rounded-b-sm transition-all duration-300 group-hover:brightness-110 group-active:scale-95 ${barCls}" style="height: ${pct}%"></div>
               </div>
-              <span class="text-[10px] font-semibold ${m.isCurrent ? 'text-violet-300' : 'text-slate-400'}">${m.label}</span>
+              <span class="text-[9px] lg:text-[10px] font-semibold whitespace-nowrap ${m.isCurrent ? 'text-violet-300' : 'text-slate-400'}">${m.label}</span>
             </button>
           `;
         }).join('');
       }
 
       window.__selectMonthBar = (fullLabel, count, omr) => {
-        $('monthly-chart-info').textContent = `${fullLabel} • ${count} ${count === 1 ? 'service' : 'services'} • ${omr} OMR`;
+        $('monthly-chart-subtitle').textContent = `${fullLabel} • ${count} ${count === 1 ? 'service' : 'services'} • ${omr} OMR`;
       };
 
-      function renderTodayReport(today, todayServices, todayRev) {
+      function renderTodayReport(today, todayServices, todayAmt) {
         $('today-report-date').textContent = formatDDMMYYYY(today);
-        $('today-report-badge').textContent = `${todayServices.length} • ${formatOMR(todayRev)} OMR`;
+        $('today-report-badge').textContent = `${todayServices.length} • ${formatOMR(todayAmt)} OMR`;
 
         const tbody = $('today-report-body');
         if (!todayServices.length) {
-          tbody.innerHTML = `<tr><td colspan="4" class="px-3 py-5 text-center text-xs text-slate-400">No services recorded today.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="4" class="px-3 py-8 text-center text-xs text-slate-400">No services recorded today.</td></tr>`;
           return;
         }
 
         tbody.innerHTML = todayServices.map((s) => `
           <tr>
-            <td class="px-2 py-2 text-slate-400 whitespace-nowrap">${formatDDMMYY(s.date)}</td>
-            <td class="px-2 py-2 text-white font-medium truncate">${escHtml(s.model)}</td>
-            <td class="px-2 py-2 text-slate-300 truncate">${escHtml(s.complaint)}</td>
-            <td class="px-2 py-2 text-right font-bold text-violet-300 whitespace-nowrap">${formatOMR(s.amount)}</td>
+            <td class="px-2.5 py-2 text-slate-400 whitespace-nowrap">${formatDDMMYYYY(s.date)}</td>
+            <td class="px-2.5 py-2 text-white font-medium truncate">${escHtml(s.model)}</td>
+            <td class="px-2.5 py-2 text-slate-300 truncate">${escHtml(s.complaint)}</td>
+            <td class="px-2.5 py-2 text-right font-bold text-violet-300 whitespace-nowrap">${formatOMR(s.amount)}</td>
           </tr>
         `).join('');
       }
 
-      // ==================== RENDER: SERVICES (SEARCH-ONLY VIEW) ====================
+      // ==================== RENDER: SERVICES (SEARCH-ONLY) ====================
       function renderServicesSearch() {
         const q = state.activeSearchQuery.trim().toLowerCase();
 
         if (!q) {
           $('services-empty-prompt').classList.remove('hidden');
           $('services-results-wrap').classList.add('hidden');
-          $('services-list').innerHTML = '';
+          $('services-list-mobile').innerHTML = '';
+          $('services-table-body').innerHTML = '';
           return;
         }
 
@@ -1118,12 +1342,13 @@
             return (
               String(s.no).includes(q) ||
               (`#${s.no}`).includes(q) ||
+              (s.date || '').toLowerCase().includes(q) ||
+              dateStr.includes(q) ||
               (s.model || '').toLowerCase().includes(q) ||
               (s.complaint || '').toLowerCase().includes(q) ||
               (s.customerName || '').toLowerCase().includes(q) ||
               (s.phone || '').toLowerCase().includes(q) ||
               (s.imeiLast4 || '').toLowerCase().includes(q) ||
-              dateStr.includes(q) ||
               (q === 'warranty' && hasWarranty) ||
               (q === 'yes' && hasWarranty)
             );
@@ -1132,14 +1357,19 @@
 
         $('services-result-count').textContent = `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`;
 
-        const wrap = $('services-list');
+        const mobWrap = $('services-list-mobile');
+        const tblBody = $('services-table-body');
+
         if (!matches.length) {
-          wrap.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-xs text-slate-400">No matching services found for "${escHtml(state.activeSearchQuery)}".</div>`;
+          mobWrap.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-xs text-slate-400">No matching services found for "${escHtml(state.activeSearchQuery)}".</div>`;
+          tblBody.innerHTML = `<tr><td colspan="7" class="px-4 py-10 text-center text-sm text-slate-400">No matching services found for "${escHtml(state.activeSearchQuery)}".</td></tr>`;
           return;
         }
 
         const admin = isAdmin();
-        wrap.innerHTML = matches.map((s) => {
+
+        // Mobile Cards
+        mobWrap.innerHTML = matches.map((s) => {
           const ws = getWarrantyStatus(s);
           let wBlock = '';
           if (ws.has) {
@@ -1149,9 +1379,8 @@
             const wLabel = ws.active
               ? `Warranty Active${ws.daysLeft > 0 ? ' • ' + ws.daysLeft + 'd left' : ''}`
               : 'Warranty Expired';
-
             wBlock = `
-              <div class="mt-3 p-3 rounded-xl bg-[#1e1b2e]/85 border border-white/[0.06] space-y-1.5">
+              <div class="mt-3 p-3 rounded-xl bg-[#1b182b]/90 border border-white/[0.06] space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${wCls}">${wLabel}</span>
                   <span class="text-[11px] text-slate-300 font-medium">Exp: ${formatDDMMYYYY(s.warrantyExpiry)}</span>
@@ -1183,9 +1412,7 @@
                   <p class="text-[10px] font-semibold text-slate-400">OMR</p>
                 </div>
               </div>
-
               ${wBlock}
-
               <div class="flex items-center gap-2 mt-3 pt-2.5 border-t border-white/[0.06]">
                 <button type="button" onclick="window.__editService(${s.no})"
                   class="flex-1 py-2 px-3 rounded-xl dark-field text-violet-300 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition">
@@ -1210,6 +1437,36 @@
             </div>
           `;
         }).join('');
+
+        // Desktop / Tablet Full-Width Table
+        tblBody.innerHTML = matches.map((s) => {
+          const ws = getWarrantyStatus(s);
+          const wCell = ws.has
+            ? `<div class="flex flex-col gap-0.5">
+                 <span class="inline-flex w-fit text-[10px] font-bold px-2 py-0.5 rounded-full border ${ws.active ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25' : 'bg-rose-500/15 text-rose-300 border-rose-500/25'}">${ws.active ? 'Active' : 'Expired'} • ${formatDDMMYYYY(s.warrantyExpiry)}</span>
+                 <span class="text-[11px] text-slate-400 truncate max-w-[180px]">${escHtml(s.customerName || '')} ${s.phone ? '• ' + escHtml(s.phone) : ''}</span>
+               </div>`
+            : `<span class="text-xs text-slate-500">—</span>`;
+
+          return `
+            <tr class="hover:bg-white/[0.02] transition">
+              <td class="px-4 py-3 font-bold text-violet-400 whitespace-nowrap">#${s.no}</td>
+              <td class="px-4 py-3 text-slate-300 whitespace-nowrap">${formatDDMMYYYY(s.date)}</td>
+              <td class="px-4 py-3 font-semibold text-white">${escHtml(s.model)}</td>
+              <td class="px-4 py-3 text-slate-300">${escHtml(s.complaint)}</td>
+              <td class="px-4 py-3">${wCell}</td>
+              <td class="px-4 py-3 text-right font-bold text-white whitespace-nowrap">${formatOMR(s.amount)}</td>
+              <td class="px-4 py-3 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  ${ws.has ? `<button type="button" onclick="window.__shareWhatsApp(${s.no})" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/25 transition" title="Share Warranty on WhatsApp">WhatsApp</button>` : ''}
+                  <button type="button" onclick="window.__editService(${s.no})" class="px-2.5 py-1.5 rounded-lg dark-field text-violet-300 text-xs font-semibold hover:text-white transition">Edit</button>
+                  ${admin ? `<button type="button" onclick="window.__deleteService(${s.no})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/25 text-rose-400 text-xs font-semibold hover:bg-rose-500/25 transition">Delete</button>` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
         refreshIcons();
       }
 
@@ -1225,11 +1482,24 @@
         }
       }
 
+      function setWarrantyDurationChip(dur) {
+        $('svc-w-duration').value = dur;
+        document.querySelectorAll('.wdur-chip').forEach((chip) => {
+          const active = chip.dataset.wdur === dur;
+          chip.className = active
+            ? 'wdur-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white border border-violet-500'
+            : 'wdur-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1b182b] text-slate-300 border border-white/10';
+        });
+        if (dur !== 'Custom') {
+          $('svc-w-expiry').value = calcExpiryDate($('svc-date').value, dur);
+        }
+      }
+
       function openServiceModal(editSvc = null) {
         if (editSvc) {
           $('svc-modal-title').textContent = `Edit Service #${editSvc.no}`;
           $('svc-edit-no').value = editSvc.no;
-          // Silently preserve existing benefit value so Admin edits never overwrite it in Sheets
+          // Silently preserve existing benefit value so Admin edits never erase it in Google Sheets
           state.editingExistingBenefit = editSvc.benefit !== undefined ? editSvc.benefit : '';
           $('svc-date').value = editSvc.date || todayISO();
           $('svc-model').value = editSvc.model || '';
@@ -1241,8 +1511,9 @@
           setWarrantyExpanded(hasW);
 
           const validOpts = ['1 Month', '3 Months', '6 Months', '12 Months', 'Custom'];
-          $('svc-w-duration').value = validOpts.includes(editSvc.warrantyMonths) ? editSvc.warrantyMonths : 'Custom';
-          $('svc-w-expiry').value = editSvc.warrantyExpiry || calcExpiryDate($('svc-date').value, $('svc-w-duration').value);
+          const dur = validOpts.includes(editSvc.warrantyMonths) ? editSvc.warrantyMonths : 'Custom';
+          setWarrantyDurationChip(dur);
+          $('svc-w-expiry').value = editSvc.warrantyExpiry || calcExpiryDate($('svc-date').value, dur);
           $('svc-cust-name').value = editSvc.customerName || '';
           $('svc-cust-phone').value = editSvc.phone || '';
           $('svc-imei').value = editSvc.imeiLast4 || '';
@@ -1254,8 +1525,7 @@
           $('svc-date').value = todayISO();
           $('svc-warranty-toggle').checked = false;
           setWarrantyExpanded(false);
-          $('svc-w-duration').value = '3 Months';
-          $('svc-w-expiry').value = calcExpiryDate(todayISO(), '3 Months');
+          setWarrantyDurationChip('3 Months');
         }
         showModal('service-modal');
       }
@@ -1369,14 +1639,21 @@
           displayList = displayList.filter((x) => x.type === state.spareFilter);
         }
 
-        const wrap = $('spares-list');
+        $('spares-list-count').textContent = `${displayList.length} ${displayList.length === 1 ? 'entry' : 'entries'}`;
+
+        const mobWrap = $('spares-list-mobile');
+        const tblBody = $('spares-table-body');
+
         if (!displayList.length) {
-          wrap.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-400">No spares day book entries found.</div>`;
+          mobWrap.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-400">No spares day book entries found.</div>`;
+          tblBody.innerHTML = `<tr><td colspan="6" class="px-4 py-10 text-center text-sm text-slate-400">No spares day book entries found.</td></tr>`;
           return;
         }
 
         const admin = isAdmin();
-        wrap.innerHTML = displayList.map((x) => {
+
+        // Mobile Cards
+        mobWrap.innerHTML = displayList.map((x) => {
           const isPurch = x.type === 'PURCHASE';
           const badgeCls = isPurch
             ? 'bg-amber-500/15 text-amber-300 border-amber-500/25'
@@ -1403,6 +1680,32 @@
                 </div>
               </div>
             </div>
+          `;
+        }).join('');
+
+        // Desktop / Tablet Table
+        tblBody.innerHTML = displayList.map((x) => {
+          const isPurch = x.type === 'PURCHASE';
+          const badgeCls = isPurch
+            ? 'bg-amber-500/15 text-amber-300 border-amber-500/25'
+            : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25';
+          const amtCls = isPurch ? 'text-amber-300' : 'text-emerald-400';
+          const sign = isPurch ? '+' : '-';
+
+          return `
+            <tr class="hover:bg-white/[0.02] transition">
+              <td class="px-4 py-3 text-slate-300 whitespace-nowrap">${formatDDMMYYYY(x.date)}</td>
+              <td class="px-4 py-3 font-semibold text-white">${escHtml(x.dealer)}</td>
+              <td class="px-4 py-3"><span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badgeCls}">${isPurch ? 'PURCHASE' : 'PAYMENT'}</span></td>
+              <td class="px-4 py-3 text-slate-400">${escHtml(x.notes || '-')}</td>
+              <td class="px-4 py-3 text-right font-bold ${amtCls} whitespace-nowrap">${sign}${formatOMR(x.amount)}</td>
+              <td class="px-4 py-3 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" onclick="window.__editSpare(${x.id})" class="px-2.5 py-1.5 rounded-lg dark-field text-violet-300 text-xs font-semibold hover:text-white transition">Edit</button>
+                  ${admin ? `<button type="button" onclick="window.__deleteSpare(${x.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/25 text-rose-400 text-xs font-semibold hover:bg-rose-500/25 transition">Delete</button>` : ''}
+                </div>
+              </td>
+            </tr>
           `;
         }).join('');
       }
@@ -1461,7 +1764,7 @@
         });
       };
 
-      // ==================== REPORT FILTERING & PDF EXPORTS ====================
+      // ==================== REPORT FILTERING & STRICT PDF EXPORTS ====================
       function filterServicesList(from, to) {
         return [...state.services]
           .filter((s) => (!from || (s.date || '') >= from) && (!to || (s.date || '') <= to))
@@ -1478,7 +1781,7 @@
           .sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.id) - Number(a.id));
       }
 
-      // SERVICES PDF — EXACT 5 COLUMNS, TOTAL STRICTLY ON LAST PAGE ONLY
+      // SERVICES PDF — STRICTLY 5 COLUMNS, TOTAL ONLY ONCE ON THE LAST PAGE
       function exportServicesPDF(from, to) {
         if (!isAdmin()) return;
         if (!window.jspdf || !window.jspdf.jsPDF) {
@@ -1497,7 +1800,7 @@
         const periodTo = to ? formatDDMMYYYY(to) : formatDDMMYYYY(todayISO());
         const totalRevenue = rows.reduce((sum, r) => sum + (parseFloat(r.amount) || 0), 0);
 
-        // Dark Branded Header Banner
+        // Dark Branded Banner on Page 1 ONLY
         doc.setFillColor(18, 16, 29);
         doc.rect(0, 0, 210, 28, 'F');
         doc.setTextColor(255, 255, 255);
@@ -1512,7 +1815,7 @@
         doc.text(`Period: ${periodFrom} to ${periodTo}`, 196, 13, { align: 'right' });
         doc.text(`Generated: ${formatDDMMYYYY(todayISO())}`, 196, 20, { align: 'right' });
 
-        // Exact 5 Columns — NO Warranty, NO Benefit, NO repeating foot
+        // Strictly 5 columns — NO Warranty, NO Benefit, NO repeating foot
         const head = [['#', 'Date', 'Phone Model', 'Complaint', 'Amount (OMR)']];
         const body = rows.map((r) => [
           r.no,
@@ -1522,23 +1825,13 @@
           formatOMR(r.amount)
         ]);
 
-        // Append Total row strictly as FINAL row of body (appears ONLY ONCE on last page)
-        const totalRowIdx = body.length;
-        body.push([
-          '',
-          '',
-          `Services: ${rows.length}`,
-          'Total Amount',
-          `${formatOMR(totalRevenue)} OMR`
-        ]);
-
         doc.autoTable({
           startY: 34,
           head,
           body,
           theme: 'striped',
           headStyles: {
-            fillColor: [109, 40, 217], // #6d28d9
+            fillColor: [109, 40, 217],
             textColor: [255, 255, 255],
             fontStyle: 'bold',
             fontSize: 9
@@ -1560,25 +1853,33 @@
             if (data.section === 'head' && data.column.index === 4) {
               data.cell.styles.halign = 'right';
             }
-            if (data.section === 'body' && data.row.index === totalRowIdx) {
-              data.cell.styles.fillColor = [237, 233, 254]; // #ede9fe
-              data.cell.styles.textColor = [24, 20, 44];
-              data.cell.styles.fontStyle = 'bold';
-              data.cell.styles.fontSize = 9.5;
-              data.cell.styles.lineWidth = { top: 0.4, bottom: 0.4, left: 0, right: 0 };
-              data.cell.styles.lineColor = [109, 40, 217];
-              if (data.column.index === 3 || data.column.index === 4) {
-                data.cell.styles.halign = 'right';
-              }
-            }
           }
         });
+
+        // Draw Final Summary Box STRICTLY ONCE on the LAST PAGE after table finishes
+        let finalY = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 8 : 44;
+        if (finalY > 268) {
+          doc.addPage();
+          finalY = 20;
+        }
+
+        doc.setFillColor(237, 233, 254);
+        doc.setDrawColor(109, 40, 217);
+        doc.setLineWidth(0.35);
+        doc.roundedRect(14, finalY, 182, 16, 2.5, 2.5, 'FD');
+
+        doc.setTextColor(24, 20, 44);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.text(`Total Services: ${rows.length}`, 20, finalY + 10);
+        doc.setTextColor(109, 40, 217);
+        doc.text(`Total Amount: ${formatOMR(totalRevenue)} OMR`, 190, finalY + 10, { align: 'right' });
 
         doc.save(`MYPhone_Services_${todayISO()}.pdf`);
         showToast('Services PDF downloaded', 'success');
       }
 
-      // SPARES PDF — SUMMARY/TOTALS STRICTLY AT THE END ON THE LAST PAGE ONLY
+      // SPARES PDF — TOTALS STRICTLY ONCE ON THE LAST PAGE
       function exportSparesPDF(from, to, dealer = 'all') {
         if (!window.jspdf || !window.jspdf.jsPDF) {
           showToast('PDF library still loading, please try again', 'error');
@@ -1600,7 +1901,7 @@
         const totalPaid = rows.filter((x) => x.type === 'PAYMENT').reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
         const netBalance = totalPurch - totalPaid;
 
-        // Dark Branded Header Banner
+        // Dark Branded Banner on Page 1 ONLY
         doc.setFillColor(18, 16, 29);
         doc.rect(0, 0, 210, 28, 'F');
         doc.setTextColor(255, 255, 255);
@@ -1657,7 +1958,7 @@
           }
         });
 
-        // Summary block strictly on the LAST page after the table
+        // Draw Summary Box STRICTLY ONCE on the LAST PAGE after table finishes
         let finalY = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 8 : 44;
         if (finalY > 262) {
           doc.addPage();
@@ -1672,10 +1973,10 @@
         doc.setTextColor(24, 20, 44);
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(9.5);
-        doc.text(`Total Purchased: ${formatOMR(totalPurch)} OMR`, 20, finalY + 9);
-        doc.text(`Total Paid: ${formatOMR(totalPaid)} OMR`, 105, finalY + 9, { align: 'center' });
+        doc.text(`Purchased: ${formatOMR(totalPurch)} OMR`, 20, finalY + 9);
+        doc.text(`Paid: ${formatOMR(totalPaid)} OMR`, 105, finalY + 9, { align: 'center' });
         doc.setTextColor(109, 40, 217);
-        doc.text(`Net Balance: ${formatOMR(netBalance)} OMR`, 190, finalY + 9, { align: 'right' });
+        doc.text(`Balance: ${formatOMR(netBalance)} OMR`, 190, finalY + 9, { align: 'right' });
 
         doc.setTextColor(80, 76, 102);
         doc.setFont('helvetica', 'normal');
@@ -1687,8 +1988,7 @@
       }
 
       // ==================== RENDER: ADMIN REPORTS TAB ====================
-      function setReportRangePreset(preset) {
-        state.reportRange = preset;
+      function applyRangeToInputs(preset, fromId, toId, chipSelector, dataAttr) {
         const today = todayISO();
         let from = '';
         let to = today;
@@ -1703,15 +2003,19 @@
           const lm = lastMonthBounds();
           from = lm.from;
           to = lm.to;
+        } else if (preset === 'all') {
+          from = '';
+          to = '';
         }
 
-        $('rep-svc-from').value = from;
-        $('rep-svc-to').value = to;
+        $(fromId).value = from;
+        $(toId).value = to;
 
-        document.querySelectorAll('.range-chip').forEach((c) => {
-          c.className = c.dataset.range === preset
-            ? 'range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white whitespace-nowrap'
-            : 'range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1e1b2e] text-slate-300 whitespace-nowrap';
+        document.querySelectorAll(chipSelector).forEach((c) => {
+          const active = c.dataset[dataAttr] === preset;
+          c.className = active
+            ? `${chipSelector.slice(1)} px-3.5 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white whitespace-nowrap`
+            : `${chipSelector.slice(1)} px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1b182b] text-slate-300 whitespace-nowrap`;
         });
         renderReports();
       }
@@ -1784,22 +2088,25 @@
         }
       });
 
-      // Header & Navigation
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
+      // Unified Nav & Action Delegates (Mobile + Tablet + Desktop)
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
-      $('btn-fab-add').addEventListener('click', () => openServiceModal(null));
-      $('btn-sync').addEventListener('click', () => syncData(false));
-      $('btn-logout').addEventListener('click', () => logout(true));
+      document.querySelectorAll('[data-action="new-service"]').forEach((btn) => {
+        btn.addEventListener('click', () => openServiceModal(null));
+      });
+      document.querySelectorAll('[data-action="sync"]').forEach((btn) => {
+        btn.addEventListener('click', () => syncData(false));
+      });
+      document.querySelectorAll('[data-action="logout"]').forEach((btn) => {
+        btn.addEventListener('click', () => logout(true));
+      });
 
-      // Services Search-Only Controls
+      // Live Search in Services Tab
       $('service-search-input').addEventListener('input', (e) => {
-        const hasVal = e.target.value.trim().length > 0;
-        $('btn-clear-search').classList.toggle('hidden', !hasVal);
-        if (!hasVal) {
-          state.activeSearchQuery = '';
-          renderServicesSearch();
-        }
+        state.activeSearchQuery = e.target.value;
+        $('btn-clear-search').classList.toggle('hidden', !e.target.value.trim());
+        renderServicesSearch();
       });
       $('btn-clear-search').addEventListener('click', () => {
         $('service-search-input').value = '';
@@ -1807,11 +2114,6 @@
         state.activeSearchQuery = '';
         renderServicesSearch();
         $('service-search-input').focus();
-      });
-      $('service-search-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        state.activeSearchQuery = $('service-search-input').value.trim();
-        renderServicesSearch();
       });
 
       // Service Modal Controls
@@ -1823,13 +2125,14 @@
           $('svc-w-expiry').value = calcExpiryDate($('svc-date').value, $('svc-w-duration').value);
         }
       });
-      const autoUpdateExpiry = () => {
+      document.querySelectorAll('.wdur-chip').forEach((chip) => {
+        chip.addEventListener('click', () => setWarrantyDurationChip(chip.dataset.wdur));
+      });
+      $('svc-date').addEventListener('change', () => {
         if ($('svc-w-duration').value !== 'Custom') {
           $('svc-w-expiry').value = calcExpiryDate($('svc-date').value, $('svc-w-duration').value);
         }
-      };
-      $('svc-date').addEventListener('change', autoUpdateExpiry);
-      $('svc-w-duration').addEventListener('change', autoUpdateExpiry);
+      });
 
       $('service-form').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -1840,6 +2143,7 @@
           model: $('svc-model').value.trim(),
           complaint: $('svc-complaint').value.trim(),
           amount: parseFloat($('svc-amount').value) || 0,
+          benefit: editNo ? state.editingExistingBenefit : '',
           warranty: hasW ? 'YES' : 'NO',
           customerName: hasW ? $('svc-cust-name').value.trim() : '',
           phone: hasW ? $('svc-cust-phone').value.trim() : '',
@@ -1854,8 +2158,6 @@
 
         try {
           if (editNo) {
-            // Silently preserve existing benefit value in Google Sheets
-            data.benefit = state.editingExistingBenefit;
             await apiCall({ action: 'updateService', data: { ...data, no: Number(editNo) } });
             showToast('Service updated', 'success');
           } else {
@@ -1941,8 +2243,11 @@
       });
 
       // Admin Reports Controls (PDF Only)
-      document.querySelectorAll('.range-chip').forEach((chip) => {
-        chip.addEventListener('click', () => setReportRangePreset(chip.dataset.range));
+      document.querySelectorAll('.svc-range-chip').forEach((chip) => {
+        chip.addEventListener('click', () => applyRangeToInputs(chip.dataset.svcrange, 'rep-svc-from', 'rep-svc-to', '.svc-range-chip', 'svcrange'));
+      });
+      document.querySelectorAll('.sp-range-chip').forEach((chip) => {
+        chip.addEventListener('click', () => applyRangeToInputs(chip.dataset.sprange, 'rep-sp-from', 'rep-sp-to', '.sp-range-chip', 'sprange'));
       });
       $('rep-svc-from').addEventListener('change', renderReports);
       $('rep-svc-to').addEventListener('change', renderReports);
@@ -1957,16 +2262,24 @@
         exportSparesPDF($('rep-sp-from').value, $('rep-sp-to').value, $('rep-sp-dealer').value);
       });
 
-      // Confirm Modal
+      // Confirm Modal & Backdrop Close
       $('btn-confirm-no').addEventListener('click', closeConfirm);
       $('btn-confirm-yes').addEventListener('click', () => {
         if (state.confirmCallback) state.confirmCallback();
       });
-
       ['service-modal', 'confirm-modal'].forEach((id) => {
         $(id).addEventListener('click', (e) => {
           if (e.target === $(id)) hideModal(id);
         });
+      });
+
+      // Re-render responsive monthly bar count on viewport resize
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (state.activeTab === 'home') renderMonthlyBars();
+        }, 150);
       });
 
       // ==================== INITIALIZATION ====================
@@ -1978,9 +2291,8 @@
       $('spare-dealer').value = state.defaultDealer;
       $('sp-exp-from').value = monthStart;
       $('sp-exp-to').value = today;
-      $('rep-sp-from').value = monthStart;
-      $('rep-sp-to').value = today;
-      setReportRangePreset('this_month');
+      applyRangeToInputs('this_month', 'rep-svc-from', 'rep-svc-to', '.svc-range-chip', 'svcrange');
+      applyRangeToInputs('this_month', 'rep-sp-from', 'rep-sp-to', '.sp-range-chip', 'sprange');
 
       const savedPin = lsGet(STORAGE.PIN);
       const savedRole = lsGet(STORAGE.ROLE);
