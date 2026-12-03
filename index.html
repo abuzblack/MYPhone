@@ -865,7 +865,2095 @@
     // ========================================================
     // Paste your Google Apps Script Web App URL inside the quotes below:
     // ========================================================
+    const APPS_SCRIPT_URL = "<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0b13" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MYPhone" />
+  <title>MYPhone WorkBook</title>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            bgDark: '#0c0b13',
+            cardDark: '#161423',
+            inputDark: '#1e1b2e',
+            accent: '#8b5cf6',
+            accentLight: '#a78bfa'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js & jsPDF + AutoTable -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #07060b;
+      color: #f4f3ff;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Mobile-First App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: #0c0b13;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 60px rgba(139, 92, 246, 0.12);
+    }
+    @media (min-width: 481px) {
+      .app-shell {
+        border-left: 1px solid rgba(255, 255, 255, 0.06);
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+      }
+    }
+
+    /* Subtle Scrollbars */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Surfaces & Buttons */
+    .surface-card {
+      background-color: #161423;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+    }
+    .dark-input {
+      width: 100%;
+      background-color: #1e1b2e;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #f8f7ff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dark-input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+    }
+    .dark-input::placeholder {
+      color: #6b6585;
+    }
+    select.dark-input {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a78bfa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #7c3aed 100%);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 999px;
+      box-shadow: 0 6px 24px rgba(139, 92, 246, 0.42);
+      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-secondary {
+      background-color: #1e1b2e;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #e4e1f5;
+      font-weight: 600;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .btn-secondary:active { transform: scale(0.97); }
+
+    /* Floating Glassmorphic Bottom Nav */
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 0 14px calc(12px + env(safe-area-inset-bottom));
+      z-index: 40;
+      pointer-events: none;
+    }
+    .bottom-nav {
+      pointer-events: auto;
+      background: rgba(22, 20, 35, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 8px;
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #8b86a3;
+      font-size: 11px;
+      font-weight: 500;
+      flex: 1;
+      height: 100%;
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+    .nav-btn.active {
+      color: #a78bfa;
+    }
+    .nav-btn:active {
+      transform: scale(0.92);
+    }
+    .fab-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #7c3aed 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 26px rgba(139, 92, 246, 0.68), 0 8px 20px rgba(0, 0, 0, 0.55);
+      transform: translateY(-10px);
+      border: 3px solid #0c0b13;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
+      margin: 0 4px;
+    }
+    .fab-btn:active {
+      transform: translateY(-8px) scale(0.93);
+    }
+
+    /* Smooth Purple Sliding Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #2b2740;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 999px;
+    }
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 2px;
+      bottom: 2px;
+      background-color: #ffffff;
+      transition: 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .toggle-switch input:checked + .toggle-slider {
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      border-color: rgba(167, 139, 250, 0.55);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.55);
+    }
+    .toggle-switch input:checked + .toggle-slider:before {
+      transform: translateX(22px);
+    }
+
+    /* Smooth Expand Container */
+    .expand-box {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, margin 0.25s ease;
+    }
+    .expand-box.open {
+      max-height: 540px;
+      opacity: 1;
+      margin-top: 12px;
+    }
+
+    /* Modal Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 10, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background-color: #12101d;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 26px 26px 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      transform: translateY(28px);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+    @media (min-width: 481px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 26px; border: 1px solid rgba(255, 255, 255, 0.09); max-height: 88dvh; }
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-90px);
+      z-index: 90;
+      max-width: 440px;
+      width: calc(100% - 32px);
+      background: #1e1b2e;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .toast-box.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .spin-anim { animation: spin 0.85s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-box" role="status" aria-live="polite">
+    <span id="toast-icon" class="shrink-0"></span>
+    <span id="toast-msg" class="flex-1 text-white"></span>
+  </div>
+
+  <!-- Main Mobile-First App Shell -->
+  <div class="app-shell">
+
+    <!-- ==================== ULTRA-CLEAN LOGIN SCREEN ==================== -->
+    <section id="login-screen" class="flex-1 flex flex-col items-center justify-center p-6">
+      <div class="w-full max-w-sm">
+        <!-- Brand Header -->
+        <div class="flex flex-col items-center text-center mb-8">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-400 via-violet-500 to-purple-700 flex items-center justify-center shadow-xl shadow-violet-600/35 mb-4">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2.5" ry="2.5"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <h1 class="text-2xl font-extrabold tracking-tight text-white">MYPhone</h1>
+          <p class="text-sm text-slate-400 mt-1">Mobile Service &amp; Spares</p>
+        </div>
+
+        <!-- Minimal PIN Login Form -->
+        <form id="login-form" class="surface-card p-6 space-y-5">
+          <div>
+            <label for="login-pin" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">PIN</label>
+            <div class="relative">
+              <input
+                id="login-pin"
+                type="password"
+                inputmode="numeric"
+                autocomplete="current-password"
+                required
+                class="dark-input pr-12 text-base tracking-[0.25em] py-3.5"
+                placeholder="Enter PIN"
+              />
+              <button
+                type="button"
+                id="toggle-pin-vis"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1.5 rounded-lg transition"
+                aria-label="Show or hide PIN"
+              >
+                <svg id="eye-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Login Error Box -->
+          <div id="login-error" class="hidden rounded-xl bg-rose-500/10 border border-rose-500/30 px-3.5 py-2.5 text-xs text-rose-300 leading-relaxed"></div>
+
+          <button id="btn-login" type="submit" class="btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2">
+            <svg id="login-spinner" class="hidden spin-anim" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+            </svg>
+            <span id="login-btn-text">Login</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN APP CONTAINER ==================== -->
+    <div id="main-app" class="hidden flex-1 flex flex-col">
+
+      <!-- Clean Header (No Role Badges) -->
+      <header class="sticky top-0 z-30 bg-[#0c0b13]/90 backdrop-blur-md border-b border-white/[0.07] px-4 pt-[calc(14px+env(safe-area-inset-top))] pb-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-400 to-purple-700 flex items-center justify-center shadow shadow-violet-600/30 shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2.5" ry="2.5"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-white leading-tight">MYPhone</h1>
+            <p id="sync-status-text" class="text-[11px] text-slate-400">Ready</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-sync" type="button" class="w-9 h-9 rounded-xl bg-[#161423] border border-white/[0.08] flex items-center justify-center text-violet-300 hover:text-white active:scale-95 transition" title="Sync Now" aria-label="Sync Now">
+            <svg id="sync-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </button>
+          <button id="btn-settings" type="button" class="w-9 h-9 rounded-xl bg-[#161423] border border-white/[0.08] flex items-center justify-center text-slate-300 hover:text-white active:scale-95 transition" title="Settings" aria-label="Settings">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Tab Viewport -->
+      <main class="flex-1 px-4 pt-4 pb-28 space-y-5">
+
+        <!-- ==================== TAB 1: HOME (DASHBOARD) ==================== -->
+        <section id="tab-home" class="space-y-4">
+          <!-- 2x2 KPI Grid -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="surface-card p-4">
+              <p class="text-[11px] font-medium text-slate-400">Today's Amount</p>
+              <p class="text-xl font-extrabold text-violet-300 mt-1">
+                <span id="kpi-today-amount">0.000</span>
+                <span class="text-[11px] font-semibold text-slate-400">OMR</span>
+              </p>
+            </div>
+            <div class="surface-card p-4">
+              <p class="text-[11px] font-medium text-slate-400">Today's Services</p>
+              <p id="kpi-today-count" class="text-2xl font-extrabold text-white mt-1">0</p>
+            </div>
+            <div class="surface-card p-4">
+              <p class="text-[11px] font-medium text-slate-400">This Month</p>
+              <p class="text-xl font-extrabold text-white mt-1">
+                <span id="kpi-month-amount">0.000</span>
+                <span class="text-[11px] font-semibold text-slate-400">OMR</span>
+              </p>
+            </div>
+            <div class="surface-card p-4">
+              <p class="text-[11px] font-medium text-slate-400">Total Services</p>
+              <p id="kpi-total-count" class="text-2xl font-extrabold text-white mt-1">0</p>
+            </div>
+          </div>
+
+          <!-- Compact Benefit Card (Silently shown only for full-access PIN) -->
+          <div id="home-benefit-card" class="hidden surface-card p-4 border-violet-500/25 bg-gradient-to-br from-[#1b1631] to-[#161423]">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-violet-300 uppercase tracking-wider">Benefit</span>
+              <span class="text-[10px] font-semibold text-slate-400">OMR</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 divide-x divide-white/[0.08]">
+              <div>
+                <p class="text-[11px] text-slate-400">Today Benefit</p>
+                <p id="kpi-today-benefit" class="text-lg font-extrabold text-white mt-0.5">0.000</p>
+              </div>
+              <div class="pl-3">
+                <p class="text-[11px] text-slate-400">This Month Benefit</p>
+                <p id="kpi-month-benefit" class="text-lg font-extrabold text-emerald-400 mt-0.5">0.000</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Last 7 Days Revenue Bar Chart -->
+          <div class="surface-card p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-white">Last 7 Days Revenue</h2>
+                <p class="text-[11px] text-slate-400">Daily totals in OMR</p>
+              </div>
+              <span class="text-[11px] font-semibold text-violet-300 bg-violet-500/15 px-2.5 py-1 rounded-full">7 Days</span>
+            </div>
+            <div class="h-44 w-full">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Active Warranties Summary Banner -->
+          <button type="button" id="btn-home-warranties" class="surface-card w-full p-4 flex items-center justify-between text-left hover:border-emerald-500/30 active:scale-[0.99] transition">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-white">Active Warranties</p>
+                <p id="home-warranty-sub" class="text-[11px] text-slate-400">0 active devices covered</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="kpi-active-warranties" class="text-xl font-extrabold text-emerald-400">0</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b86a3" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </button>
+
+          <!-- Recent Services (Top 5) -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="text-sm font-bold text-white">Recent Services</h2>
+              <button type="button" id="btn-view-all-services" class="text-xs font-semibold text-violet-400 hover:text-violet-300">View All →</button>
+            </div>
+            <div id="home-recent-list" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: SERVICES ==================== -->
+        <section id="tab-services" class="hidden space-y-3.5">
+          <!-- Search Bar -->
+          <div class="relative">
+            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="service-search" type="search" class="dark-input pl-10" placeholder="Search model, complaint, customer, phone, IMEI, #no..." />
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-sfilter="all" class="sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-violet-600 text-white">All</button>
+            <button type="button" data-sfilter="today" class="sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-[#161423] text-slate-300 border border-white/[0.08]">Today</button>
+            <button type="button" data-sfilter="warranty" class="sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-[#161423] text-slate-300 border border-white/[0.08]">Warranty</button>
+          </div>
+
+          <!-- Services List -->
+          <div id="services-list" class="space-y-3"></div>
+        </section>
+
+        <!-- ==================== TAB 3: SPARES (DEALER DAY BOOK) ==================== -->
+        <section id="tab-spares" class="hidden space-y-4">
+          <!-- Summary Banner -->
+          <div class="surface-card p-4 bg-gradient-to-br from-[#1b1730] to-[#141221] border-violet-500/20">
+            <p class="text-[11px] font-semibold text-violet-300 uppercase tracking-wider">Dealer Day Book Balance</p>
+            <p class="text-3xl font-extrabold text-white mt-1">
+              <span id="spares-balance">0.000</span>
+              <span class="text-xs font-semibold text-slate-400">OMR</span>
+            </p>
+            <div class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-white/[0.08]">
+              <div>
+                <p class="text-[11px] text-slate-400">Total Purchased</p>
+                <p class="text-sm font-bold text-amber-300 mt-0.5"><span id="spares-purchased">0.000</span> OMR</p>
+              </div>
+              <div>
+                <p class="text-[11px] text-slate-400">Total Paid</p>
+                <p class="text-sm font-bold text-emerald-400 mt-0.5"><span id="spares-paid">0.000</span> OMR</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Entry Card -->
+          <form id="spare-form" class="surface-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 id="spare-form-title" class="text-sm font-bold text-white">Quick Entry</h3>
+              <button type="button" id="btn-cancel-spare-edit" class="hidden text-xs text-rose-400 font-semibold">Cancel Edit</button>
+            </div>
+            <input type="hidden" id="spare-edit-id" value="" />
+
+            <!-- Purchase / Payment Toggle -->
+            <div class="grid grid-cols-2 gap-2 p-1 bg-[#0c0b13] rounded-xl border border-white/[0.08]">
+              <button type="button" id="seg-purchase" class="py-2 rounded-lg text-xs font-bold bg-violet-600 text-white transition">Purchase (Bought)</button>
+              <button type="button" id="seg-payment" class="py-2 rounded-lg text-xs font-bold text-slate-400 transition">Payment (Paid)</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="spare-date" class="block text-[11px] text-slate-400 mb-1">Date</label>
+                <input id="spare-date" type="date" required class="dark-input text-xs py-2.5" />
+              </div>
+              <div>
+                <label for="spare-amount" class="block text-[11px] text-slate-400 mb-1">Amount (OMR)</label>
+                <input id="spare-amount" type="number" step="0.001" min="0" required class="dark-input text-xs py-2.5" placeholder="0.000" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="spare-dealer" class="block text-[11px] text-slate-400 mb-1">Dealer Name</label>
+                <input id="spare-dealer" type="text" list="dealer-datalist" required class="dark-input text-xs py-2.5" placeholder="Spare Zone Ruwi" />
+                <datalist id="dealer-datalist"></datalist>
+              </div>
+              <div>
+                <label for="spare-notes" class="block text-[11px] text-slate-400 mb-1">Optional Note</label>
+                <input id="spare-notes" type="text" class="dark-input text-xs py-2.5" placeholder="e.g. Cash / Bill #12" />
+              </div>
+            </div>
+
+            <button type="submit" id="btn-save-spare" class="btn-primary w-full py-3 text-xs flex items-center justify-center gap-2">
+              <svg id="spare-spinner" class="hidden spin-anim" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+              </svg>
+              <span id="spare-btn-text">Add Entry</span>
+            </button>
+          </form>
+
+          <!-- Filter Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-spfilter="all" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white">All</button>
+            <button type="button" data-spfilter="PURCHASE" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-[#161423] text-slate-300 border border-white/[0.08]">Purchases</button>
+            <button type="button" data-spfilter="PAYMENT" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-[#161423] text-slate-300 border border-white/[0.08]">Payments</button>
+          </div>
+
+          <!-- Spares Ledger List -->
+          <div id="spares-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- ==================== TAB 4: REPORTS (SILENT FULL-ACCESS TAB) ==================== -->
+        <section id="tab-reports" class="hidden space-y-4">
+          <!-- Report Type Toggle -->
+          <div class="grid grid-cols-2 gap-2 p-1 bg-[#161423] rounded-2xl border border-white/[0.08]">
+            <button type="button" id="rep-type-services" class="py-2.5 rounded-xl text-xs font-bold bg-violet-600 text-white transition">Services Report</button>
+            <button type="button" id="rep-type-spares" class="py-2.5 rounded-xl text-xs font-bold text-slate-400 transition">Spares Report</button>
+          </div>
+
+          <!-- Date Range & Quick Presets -->
+          <div class="surface-card p-4 space-y-3">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" data-range="today" class="range-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1e1b2e] text-slate-300 whitespace-nowrap">Today</button>
+              <button type="button" data-range="month" class="range-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white whitespace-nowrap">This Month</button>
+              <button type="button" data-range="last_month" class="range-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1e1b2e] text-slate-300 whitespace-nowrap">Last Month</button>
+              <button type="button" data-range="all" class="range-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1e1b2e] text-slate-300 whitespace-nowrap">All</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="rep-from" class="block text-[11px] text-slate-400 mb-1">From</label>
+                <input id="rep-from" type="date" class="dark-input text-xs py-2" />
+              </div>
+              <div>
+                <label for="rep-to" class="block text-[11px] text-slate-400 mb-1">To</label>
+                <input id="rep-to" type="date" class="dark-input text-xs py-2" />
+              </div>
+            </div>
+
+            <!-- Include Benefit Checkbox (Services Report Only) -->
+            <div id="rep-benefit-toggle-wrap" class="flex items-center justify-between pt-2.5 border-t border-white/[0.07]">
+              <label for="rep-include-benefit" class="text-xs font-semibold text-white cursor-pointer">Include Benefit in export</label>
+              <label class="toggle-switch">
+                <input type="checkbox" id="rep-include-benefit" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Summary Stats Box -->
+          <div id="rep-summary-cards" class="grid grid-cols-3 gap-2.5"></div>
+
+          <!-- Export Actions -->
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" id="btn-download-pdf" class="btn-primary py-3 text-xs flex items-center justify-center gap-2">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download PDF
+            </button>
+            <button type="button" id="btn-download-csv" class="btn-secondary py-3 text-xs flex items-center justify-center gap-2">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              Download Excel (CSV)
+            </button>
+          </div>
+
+          <!-- Preview Table -->
+          <div class="surface-card overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-white/[0.07] flex items-center justify-between">
+              <span class="text-xs font-bold text-white">Preview</span>
+              <span id="rep-row-count" class="text-[11px] text-slate-400">0 entries</span>
+            </div>
+            <div class="overflow-x-auto max-h-72">
+              <table class="w-full text-left border-collapse">
+                <thead id="rep-table-head" class="bg-[#1e1b2e] text-[10px] uppercase text-slate-400 sticky top-0"></thead>
+                <tbody id="rep-table-body" class="text-xs divide-y divide-white/[0.05]"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Floating Bottom Navigation Pill -->
+      <div class="bottom-nav-wrap">
+        <nav class="bottom-nav" aria-label="Main Navigation">
+          <button type="button" data-tab="home" class="nav-btn active">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Home</span>
+          </button>
+          <button type="button" data-tab="services" class="nav-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span>Services</span>
+          </button>
+
+          <!-- Centered Glowing Purple + Button -->
+          <button type="button" id="btn-fab-add" class="fab-btn" aria-label="New Service">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+
+          <button type="button" data-tab="spares" class="nav-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            <span>Spares</span>
+          </button>
+          <button type="button" data-tab="reports" id="nav-reports-btn" class="nav-btn hidden">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            <span>Reports</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NEW / EDIT SERVICE ==================== -->
+  <div id="service-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="svc-modal-title" class="text-lg font-bold text-white">New Service</h2>
+        <button type="button" id="close-svc-modal" class="w-9 h-9 rounded-full bg-[#1e1b2e] border border-white/10 flex items-center justify-center text-slate-300" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="service-form" class="space-y-3.5">
+        <input type="hidden" id="svc-edit-no" value="" />
+
+        <div>
+          <label for="svc-date" class="block text-xs text-slate-400 mb-1.5">Date</label>
+          <input id="svc-date" type="date" required class="dark-input" />
+        </div>
+
+        <div>
+          <label for="svc-model" class="block text-xs text-slate-400 mb-1.5">Phone model</label>
+          <input id="svc-model" type="text" required class="dark-input" placeholder="e.g. Samsung A14" />
+        </div>
+
+        <div>
+          <label for="svc-complaint" class="block text-xs text-slate-400 mb-1.5">Complaint</label>
+          <input id="svc-complaint" type="text" required class="dark-input" placeholder="e.g. Display broken" />
+        </div>
+
+        <div id="svc-money-grid" class="grid grid-cols-1 gap-3">
+          <div>
+            <label for="svc-amount" class="block text-xs text-slate-400 mb-1.5">Amount (OMR)</label>
+            <input id="svc-amount" type="number" step="0.001" min="0" required class="dark-input" placeholder="0.000" />
+          </div>
+          <!-- Benefit Field (Silently shown only when permitted) -->
+          <div id="svc-benefit-wrap" class="hidden">
+            <label for="svc-benefit" class="block text-xs text-violet-300 mb-1.5">Benefit (OMR)</label>
+            <input id="svc-benefit" type="number" step="0.001" min="0" class="dark-input border-violet-500/30" placeholder="0.000" />
+          </div>
+        </div>
+
+        <!-- Included Warranty Sliding Switch -->
+        <div class="flex items-center justify-between py-2 px-1">
+          <label for="svc-warranty-toggle" class="text-sm font-semibold text-white cursor-pointer">Included Warranty</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="svc-warranty-toggle" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <!-- Expandable Warranty Section -->
+        <div id="warranty-expand-box" class="expand-box space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="svc-w-duration" class="block text-xs text-slate-400 mb-1.5">Warranty duration</label>
+              <select id="svc-w-duration" class="dark-input text-xs">
+                <option value="7 Days">7 Days</option>
+                <option value="15 Days">15 Days</option>
+                <option value="1 Month">1 Month</option>
+                <option value="2 Months">2 Months</option>
+                <option value="3 Months" selected>3 Months</option>
+                <option value="6 Months">6 Months</option>
+                <option value="1 Year">1 Year</option>
+              </select>
+            </div>
+            <div>
+              <label for="svc-w-expiry" class="block text-xs text-slate-400 mb-1.5">Warranty expiry</label>
+              <input id="svc-w-expiry" type="date" class="dark-input text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label for="svc-cust-name" class="block text-xs text-slate-400 mb-1.5">Customer name</label>
+            <input id="svc-cust-name" type="text" class="dark-input" placeholder="e.g. Mohammed Al Balushi" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="svc-cust-phone" class="block text-xs text-slate-400 mb-1.5">Customer phone</label>
+              <input id="svc-cust-phone" type="tel" class="dark-input" placeholder="+968 9XXX XXXX" />
+            </div>
+            <div>
+              <label for="svc-imei" class="block text-xs text-slate-400 mb-1.5">IMEI Last 4</label>
+              <input id="svc-imei" type="text" maxlength="4" class="dark-input uppercase" placeholder="e.g. 4821" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 pt-3">
+          <button type="submit" id="btn-svc-save" class="btn-primary flex-1 py-3.5 text-sm flex items-center justify-center gap-2">
+            <svg id="svc-spinner" class="hidden spin-anim" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+            </svg>
+            <span id="svc-btn-text">Save</span>
+          </button>
+          <button type="button" id="btn-svc-cancel" class="btn-secondary flex-1 py-3.5 text-sm">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MINIMAL SETTINGS ==================== -->
+  <div id="settings-modal" class="modal-backdrop">
+    <div class="modal-sheet space-y-3.5">
+      <div class="flex items-center justify-between mb-1">
+        <h2 class="text-lg font-bold text-white">Settings</h2>
+        <button type="button" id="close-settings-modal" class="w-8 h-8 rounded-full bg-[#1e1b2e] flex items-center justify-center text-slate-300" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <button type="button" id="btn-set-sync" class="btn-primary w-full py-3.5 text-sm flex items-center justify-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+        Sync Now
+      </button>
+
+      <button type="button" id="btn-logout" class="w-full py-3.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 text-sm font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM DELETE ==================== -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal-sheet space-y-4">
+      <h3 id="confirm-title" class="text-base font-bold text-white">Confirm Delete</h3>
+      <p id="confirm-desc" class="text-xs text-slate-300 leading-relaxed">Are you sure you want to delete this entry?</p>
+      <div class="flex items-center gap-3 pt-1">
+        <button type="button" id="btn-confirm-yes" class="flex-1 py-3 rounded-full bg-rose-600 text-white text-xs font-bold active:scale-95 transition">Delete</button>
+        <button type="button" id="btn-confirm-no" class="btn-secondary flex-1 py-3 text-xs">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========================================================
+    // Paste your Google Apps Script Web App URL inside the quotes below:
+    // ========================================================
     const APPS_SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+
+    (() => {
+      // ==================== STORAGE KEYS & APP STATE ====================
+      const STORAGE = {
+        PIN: 'myphone_wb_pin',
+        ROLE: 'myphone_wb_role',
+        CACHE: 'myphone_wb_cache',
+        SYNC_AT: 'myphone_wb_sync_at',
+        DEALER: 'myphone_wb_default_dealer'
+      };
+
+      const state = {
+        pin: '',
+        role: null, // 'admin' | 'staff' (kept strictly internal, never displayed)
+        defaultDealer: 'Spare Zone Ruwi',
+        services: [],
+        spares: [],
+        activeTab: 'home',
+        serviceFilter: 'all',
+        serviceSearch: '',
+        spareFormType: 'PURCHASE',
+        spareFilter: 'all',
+        reportType: 'services',
+        reportRange: 'month',
+        chartInstance: null,
+        confirmCallback: null
+      };
+
+      // Safe localStorage access
+      function lsGet(key, fallback = '') {
+        try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
+      }
+      function lsSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (_) {}
+      }
+      function lsRemove(key) {
+        try { localStorage.removeItem(key); } catch (_) {}
+      }
+
+      // ==================== UTILITIES ====================
+      const $ = (id) => document.getElementById(id);
+
+      function isUrlConfigured() {
+        const u = String(APPS_SCRIPT_URL || '').trim();
+        return u.length > 0 && u !== 'PASTE_YOUR_APPS_SCRIPT_URL_HERE';
+      }
+
+      function formatOMR(val) {
+        const n = parseFloat(val);
+        return (isNaN(n) ? 0 : n).toFixed(3);
+      }
+
+      function todayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function offsetDaysISO(days) {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function formatDDMMYYYY(iso) {
+        if (!iso) return '-';
+        const parts = String(iso).split('-');
+        if (parts.length !== 3) return iso;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+
+      function calcExpiryDate(startISO, durationStr) {
+        if (!startISO) return '';
+        const parts = startISO.split('-');
+        if (parts.length !== 3) return '';
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (isNaN(d.getTime())) return '';
+        switch (durationStr) {
+          case '7 Days': d.setDate(d.getDate() + 7); break;
+          case '15 Days': d.setDate(d.getDate() + 15); break;
+          case '1 Month': d.setMonth(d.getMonth() + 1); break;
+          case '2 Months': d.setMonth(d.getMonth() + 2); break;
+          case '3 Months': d.setMonth(d.getMonth() + 3); break;
+          case '6 Months': d.setMonth(d.getMonth() + 6); break;
+          case '1 Year': d.setFullYear(d.getFullYear() + 1); break;
+          default: d.setMonth(d.getMonth() + 3);
+        }
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function getWarrantyStatus(svc) {
+        if (String(svc.warranty).toUpperCase() !== 'YES') {
+          return { has: false, active: false, daysLeft: 0 };
+        }
+        if (!svc.warrantyExpiry) {
+          return { has: true, active: true, daysLeft: 0 };
+        }
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const parts = String(svc.warrantyExpiry).split('-');
+        if (parts.length !== 3) return { has: true, active: false, daysLeft: 0 };
+        const exp = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        exp.setHours(0, 0, 0, 0);
+        const diff = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+        return { has: true, active: diff >= 0, daysLeft: diff };
+      }
+
+      function escHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg, type = 'info') {
+        const box = $('toast');
+        const icon = $('toast-icon');
+        $('toast-msg').textContent = msg;
+        if (type === 'error') {
+          box.style.borderColor = 'rgba(244, 63, 94, 0.5)';
+          icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
+        } else if (type === 'success') {
+          box.style.borderColor = 'rgba(16, 185, 129, 0.5)';
+          icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        } else {
+          box.style.borderColor = 'rgba(167, 139, 250, 0.4)';
+          icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+        }
+        box.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+      }
+
+      function showLoginError(msg) {
+        const el = $('login-error');
+        if (!msg) {
+          el.classList.add('hidden');
+          el.textContent = '';
+        } else {
+          el.textContent = msg;
+          el.classList.remove('hidden');
+        }
+      }
+
+      // Confirmation modal
+      function openConfirm(title, desc, onConfirm) {
+        $('confirm-title').textContent = title;
+        $('confirm-desc').textContent = desc;
+        state.confirmCallback = onConfirm;
+        $('confirm-modal').classList.add('open');
+      }
+      function closeConfirm() {
+        $('confirm-modal').classList.remove('open');
+        state.confirmCallback = null;
+      }
+
+      // ==================== 2-WAY APPS SCRIPT API ====================
+      async function apiCall(payload) {
+        if (!isUrlConfigured()) {
+          throw new Error('Please paste your Google Apps Script Web App URL in index.html (APPS_SCRIPT_URL).');
+        }
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ pin: state.pin, ...payload })
+        });
+        if (!res.ok) throw new Error(`Connection error (${res.status})`);
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Request failed');
+        return json;
+      }
+
+      function saveCache() {
+        lsSet(STORAGE.CACHE, JSON.stringify({ services: state.services, spares: state.spares }));
+        const timeStr = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        lsSet(STORAGE.SYNC_AT, timeStr);
+        $('sync-status-text').textContent = `Synced at ${timeStr}`;
+      }
+
+      function loadCache() {
+        try {
+          const raw = lsGet(STORAGE.CACHE);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state.services = Array.isArray(parsed.services) ? parsed.services : [];
+            state.spares = Array.isArray(parsed.spares) ? parsed.spares : [];
+          }
+          const lastSync = lsGet(STORAGE.SYNC_AT);
+          if (lastSync) $('sync-status-text').textContent = `Synced at ${lastSync}`;
+        } catch (_) {}
+      }
+
+      async function syncData(silent = false) {
+        const icon = $('sync-icon');
+        icon.classList.add('spin-anim');
+        $('sync-status-text').textContent = 'Syncing...';
+        try {
+          const res = await apiCall({ action: 'getData' });
+          state.role = res.role;
+          lsSet(STORAGE.ROLE, state.role);
+          state.services = Array.isArray(res.services) ? res.services : [];
+          state.spares = Array.isArray(res.spares) ? res.spares : [];
+          saveCache();
+          applyPermissionsUI();
+          renderAll();
+          if (!silent) showToast('Synced successfully', 'success');
+        } catch (err) {
+          const lastSync = lsGet(STORAGE.SYNC_AT);
+          $('sync-status-text').textContent = lastSync ? `Cached • ${lastSync}` : 'Offline';
+          if (String(err.message).toLowerCase().includes('invalid pin')) {
+            logout(false);
+            showLoginError('Session expired or PIN changed. Please log in again.');
+            return;
+          }
+          showToast(err.message, 'error');
+        } finally {
+          icon.classList.remove('spin-anim');
+        }
+      }
+
+      // ==================== SILENT PERMISSIONS & NAVIGATION ====================
+      function isFullAccess() {
+        return state.role === 'admin';
+      }
+
+      function applyPermissionsUI() {
+        const full = isFullAccess();
+        $('nav-reports-btn').classList.toggle('hidden', !full);
+        $('home-benefit-card').classList.toggle('hidden', !full);
+        if (!full && state.activeTab === 'reports') {
+          switchTab('home');
+        }
+      }
+
+      function enterApp() {
+        $('login-screen').classList.add('hidden');
+        $('main-app').classList.remove('hidden');
+        applyPermissionsUI();
+        renderAll();
+      }
+
+      function logout(notify = true) {
+        lsRemove(STORAGE.PIN);
+        lsRemove(STORAGE.ROLE);
+        lsRemove(STORAGE.CACHE);
+        lsRemove(STORAGE.SYNC_AT);
+        state.pin = '';
+        state.role = null;
+        state.services = [];
+        state.spares = [];
+        $('settings-modal').classList.remove('open');
+        $('main-app').classList.add('hidden');
+        $('login-screen').classList.remove('hidden');
+        $('login-pin').value = '';
+        showLoginError('');
+        if (notify) showToast('Logged out', 'info');
+      }
+
+      function switchTab(tabName) {
+        if (tabName === 'reports' && !isFullAccess()) return;
+        state.activeTab = tabName;
+        ['home', 'services', 'spares', 'reports'].forEach((t) => {
+          $(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        });
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        if (tabName === 'home') renderChart();
+        if (tabName === 'reports') renderReports();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // ==================== RENDER: HOME DASHBOARD ====================
+      function renderHome() {
+        const today = todayISO();
+        const curMonth = today.slice(0, 7);
+
+        const todayServices = state.services.filter((s) => s.date === today);
+        const monthServices = state.services.filter((s) => String(s.date || '').startsWith(curMonth));
+        const todayAmt = todayServices.reduce((sum, s) => sum + (parseFloat(s.amount) || 0), 0);
+        const monthAmt = monthServices.reduce((sum, s) => sum + (parseFloat(s.amount) || 0), 0);
+        const activeW = state.services.filter((s) => getWarrantyStatus(s).active).length;
+
+        $('kpi-today-amount').textContent = formatOMR(todayAmt);
+        $('kpi-today-count').textContent = todayServices.length;
+        $('kpi-month-amount').textContent = formatOMR(monthAmt);
+        $('kpi-total-count').textContent = state.services.length;
+        $('kpi-active-warranties').textContent = activeW;
+        $('home-warranty-sub').textContent = `${activeW} active ${activeW === 1 ? 'device' : 'devices'} covered`;
+
+        if (isFullAccess()) {
+          const todayBen = todayServices.reduce((sum, s) => sum + (parseFloat(s.benefit) || 0), 0);
+          const monthBen = monthServices.reduce((sum, s) => sum + (parseFloat(s.benefit) || 0), 0);
+          $('kpi-today-benefit').textContent = formatOMR(todayBen);
+          $('kpi-month-benefit').textContent = formatOMR(monthBen);
+        }
+
+        // Top 5 Recent Services
+        const sorted = [...state.services].sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.no) - Number(a.no));
+        const recent = sorted.slice(0, 5);
+        const container = $('home-recent-list');
+        if (!recent.length) {
+          container.innerHTML = `<div class="surface-card p-6 text-center text-xs text-slate-400">No services recorded yet. Tap <span class="text-violet-400 font-bold">+</span> to add a service.</div>`;
+        } else {
+          container.innerHTML = recent.map((s) => buildCompactHomeCard(s)).join('');
+        }
+
+        renderChart();
+      }
+
+      function buildCompactHomeCard(s) {
+        const ws = getWarrantyStatus(s);
+        const wPill = ws.has
+          ? (ws.active
+              ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Active</span>`
+              : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/25">Expired</span>`)
+          : '';
+        const benPill = isFullAccess() && s.benefit !== '' && s.benefit !== undefined
+          ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300">+${formatOMR(s.benefit)}</span>`
+          : '';
+
+        return `
+          <div onclick="window.__editService(${s.no})" class="surface-card p-3.5 cursor-pointer hover:border-violet-500/30 active:scale-[0.99] transition">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
+                  <span class="font-bold text-violet-400">#${s.no}</span>
+                  <span>•</span>
+                  <span>${formatDDMMYYYY(s.date)}</span>
+                </div>
+                <h3 class="text-sm font-bold text-white truncate mt-0.5">${escHtml(s.model)}</h3>
+                <p class="text-xs text-slate-400 truncate">${escHtml(s.complaint)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-sm font-extrabold text-white">${formatOMR(s.amount)}</p>
+                <p class="text-[10px] text-slate-500">OMR</p>
+              </div>
+            </div>
+            ${(wPill || benPill) ? `<div class="flex items-center gap-1.5 mt-2 flex-wrap">${wPill}${benPill}</div>` : ''}
+          </div>
+        `;
+      }
+
+      function renderChart() {
+        const canvas = $('revenueChart');
+        if (!canvas || typeof Chart === 'undefined') return;
+        const labels = [];
+        const totals = [];
+
+        for (let i = 6; i >= 0; i--) {
+          const iso = offsetDaysISO(-i);
+          const d = new Date(iso + 'T00:00:00');
+          labels.push(d.toLocaleDateString('en-GB', { weekday: 'short' }));
+          const daySum = state.services
+            .filter((s) => s.date === iso)
+            .reduce((sum, s) => sum + (parseFloat(s.amount) || 0), 0);
+          totals.push(Number(daySum.toFixed(3)));
+        }
+
+        if (state.chartInstance) state.chartInstance.destroy();
+        state.chartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Revenue (OMR)',
+              data: totals,
+              backgroundColor: 'rgba(139, 92, 246, 0.78)',
+              hoverBackgroundColor: '#a78bfa',
+              borderRadius: 8,
+              maxBarThickness: 26
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#1e1b2e',
+                titleColor: '#ffffff',
+                bodyColor: '#d8d4f0',
+                borderColor: 'rgba(167,139,250,0.35)',
+                borderWidth: 1,
+                padding: 10,
+                callbacks: {
+                  label: (ctx) => ` ${formatOMR(ctx.raw)} OMR`
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: '#8b86a3', font: { size: 10, weight: '500' } }
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: 'rgba(255,255,255,0.05)' },
+                ticks: { color: '#8b86a3', font: { size: 10 }, maxTicksLimit: 4 }
+              }
+            }
+          }
+        });
+      }
+
+      // ==================== RENDER: SERVICES LIST ====================
+      function renderServices() {
+        const q = state.serviceSearch.trim().toLowerCase();
+        const today = todayISO();
+        let list = [...state.services].sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.no) - Number(a.no));
+
+        if (state.serviceFilter === 'today') {
+          list = list.filter((s) => s.date === today);
+        } else if (state.serviceFilter === 'warranty') {
+          list = list.filter((s) => getWarrantyStatus(s).has);
+        }
+
+        if (q) {
+          list = list.filter((s) =>
+            String(s.no).includes(q) ||
+            (s.model || '').toLowerCase().includes(q) ||
+            (s.complaint || '').toLowerCase().includes(q) ||
+            (s.customerName || '').toLowerCase().includes(q) ||
+            (s.phone || '').toLowerCase().includes(q) ||
+            (s.imeiLast4 || '').toLowerCase().includes(q)
+          );
+        }
+
+        const container = $('services-list');
+        if (!list.length) {
+          container.innerHTML = `<div class="surface-card p-8 text-center text-xs text-slate-400">No matching services found.</div>`;
+          return;
+        }
+
+        const full = isFullAccess();
+        container.innerHTML = list.map((s) => {
+          const ws = getWarrantyStatus(s);
+          const benTag = full && s.benefit !== '' && s.benefit !== undefined
+            ? `<span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/25">Benefit ${formatOMR(s.benefit)}</span>`
+            : '';
+
+          let warrantyBlock = '';
+          if (ws.has) {
+            const badgeCls = ws.active
+              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25'
+              : 'bg-rose-500/15 text-rose-300 border-rose-500/25';
+            const badgeTxt = ws.active ? `Active${ws.daysLeft > 0 ? ' • ' + ws.daysLeft + 'd' : ''}` : 'Expired';
+
+            warrantyBlock = `
+              <div class="mt-3 p-3 rounded-xl bg-[#1e1b2e]/80 border border-white/[0.06] space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badgeCls}">${badgeTxt}</span>
+                  <span class="text-[11px] text-slate-300 font-medium">Exp: ${formatDDMMYYYY(s.warrantyExpiry)}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] pt-1">
+                  <div class="truncate"><span class="text-slate-500">Name:</span> <span class="text-slate-200">${escHtml(s.customerName || '-')}</span></div>
+                  <div class="truncate"><span class="text-slate-500">Phone:</span> <span class="text-slate-200">${escHtml(s.phone || '-')}</span></div>
+                  <div class="truncate"><span class="text-slate-500">IMEI:</span> <span class="text-slate-200">${escHtml(s.imeiLast4 || '-')}</span></div>
+                  <div class="truncate"><span class="text-slate-500">Term:</span> <span class="text-slate-200">${escHtml(s.warrantyMonths || '-')}</span></div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="surface-card p-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+                    <span class="font-bold text-violet-400">#${s.no}</span>
+                    <span>•</span>
+                    <span>${formatDDMMYYYY(s.date)}</span>
+                  </div>
+                  <h3 class="text-base font-bold text-white truncate mt-0.5">${escHtml(s.model)}</h3>
+                  <p class="text-xs text-slate-300 mt-0.5">${escHtml(s.complaint)}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-base font-extrabold text-white">${formatOMR(s.amount)}</p>
+                  <p class="text-[10px] font-semibold text-slate-400">OMR</p>
+                </div>
+              </div>
+
+              ${benTag ? `<div class="mt-2">${benTag}</div>` : ''}
+              ${warrantyBlock}
+
+              <div class="flex items-center gap-2 mt-3 pt-2.5 border-t border-white/[0.06]">
+                ${ws.has ? `
+                  <button type="button" onclick="window.__shareWhatsApp(${s.no})" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    WhatsApp
+                  </button>
+                ` : ''}
+                <button type="button" onclick="window.__editService(${s.no})" class="flex-1 py-2 px-3 rounded-xl bg-[#1e1b2e] border border-white/[0.08] text-violet-300 text-xs font-semibold active:scale-95 transition">Edit</button>
+                ${full ? `<button type="button" onclick="window.__deleteService(${s.no})" class="py-2 px-3.5 rounded-xl bg-rose-500/15 border border-rose-500/25 text-rose-400 text-xs font-semibold active:scale-95 transition">Delete</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ==================== SERVICE MODAL & ACTIONS ====================
+      function openServiceModal(editSvc = null) {
+        const full = isFullAccess();
+        $('svc-benefit-wrap').classList.toggle('hidden', !full);
+        $('svc-money-grid').className = full ? 'grid grid-cols-2 gap-3' : 'grid grid-cols-1 gap-3';
+
+        if (editSvc) {
+          $('svc-modal-title').textContent = `Edit Service #${editSvc.no}`;
+          $('svc-edit-no').value = editSvc.no;
+          $('svc-date').value = editSvc.date || todayISO();
+          $('svc-model').value = editSvc.model || '';
+          $('svc-complaint').value = editSvc.complaint || '';
+          $('svc-amount').value = editSvc.amount !== undefined ? formatOMR(editSvc.amount) : '';
+          $('svc-benefit').value = full && editSvc.benefit !== '' && editSvc.benefit !== undefined ? formatOMR(editSvc.benefit) : '';
+          const hasW = String(editSvc.warranty).toUpperCase() === 'YES';
+          $('svc-warranty-toggle').checked = hasW;
+          $('warranty-expand-box').classList.toggle('open', hasW);
+          $('svc-w-duration').value = editSvc.warrantyMonths || '3 Months';
+          $('svc-w-expiry').value = editSvc.warrantyExpiry || calcExpiryDate($('svc-date').value, $('svc-w-duration').value);
+          $('svc-cust-name').value = editSvc.customerName || '';
+          $('svc-cust-phone').value = editSvc.phone || '';
+          $('svc-imei').value = editSvc.imeiLast4 || '';
+        } else {
+          $('svc-modal-title').textContent = 'New Service';
+          $('svc-edit-no').value = '';
+          $('service-form').reset();
+          $('svc-date').value = todayISO();
+          $('svc-warranty-toggle').checked = false;
+          $('warranty-expand-box').classList.remove('open');
+          $('svc-w-duration').value = '3 Months';
+          $('svc-w-expiry').value = calcExpiryDate(todayISO(), '3 Months');
+        }
+        $('service-modal').classList.add('open');
+      }
+
+      function closeServiceModal() {
+        $('service-modal').classList.remove('open');
+      }
+
+      window.__editService = (no) => {
+        const svc = state.services.find((x) => Number(x.no) === Number(no));
+        if (svc) openServiceModal(svc);
+      };
+
+      window.__shareWhatsApp = (no) => {
+        const s = state.services.find((x) => Number(x.no) === Number(no));
+        if (!s) return;
+        const msg =
+          `*MYPhone Service Warranty*%0A` +
+          `━━━━━━━━━━━━━━━%0A` +
+          `Service No: #${s.no}%0A` +
+          `Date: ${formatDDMMYYYY(s.date)}%0A` +
+          `Model: ${encodeURIComponent(s.model)}%0A` +
+          `Complaint: ${encodeURIComponent(s.complaint)}%0A` +
+          `Amount: ${formatOMR(s.amount)} OMR%0A` +
+          `Warranty: ${encodeURIComponent(s.warrantyMonths || 'Included')} (Valid till ${formatDDMMYYYY(s.warrantyExpiry)})%0A` +
+          (s.imeiLast4 ? `IMEI Last 4: ${encodeURIComponent(s.imeiLast4)}%0A` : '') +
+          `━━━━━━━━━━━━━━━%0A` +
+          `Thank you for choosing MYPhone!`;
+        const cleanPhone = String(s.phone || '').replace(/[^\d]/g, '');
+        const url = cleanPhone ? `https://wa.me/${cleanPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+        window.open(url, '_blank');
+      };
+
+      window.__deleteService = (no) => {
+        if (!isFullAccess()) return;
+        openConfirm(`Delete Service #${no}?`, 'This entry will be permanently removed from your Google Sheet.', async () => {
+          closeConfirm();
+          try {
+            showToast('Deleting service...', 'info');
+            await apiCall({ action: 'deleteService', no });
+            state.services = state.services.filter((x) => Number(x.no) !== Number(no));
+            saveCache();
+            renderAll();
+            showToast('Service deleted', 'success');
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        });
+      };
+
+      // ==================== RENDER: SPARES (DEALER DAY BOOK) ====================
+      function renderSpares() {
+        // Populate dealer datalist with unique previously entered dealers
+        const dealerSet = new Set([state.defaultDealer, 'Spare Zone Ruwi', ...state.spares.map((x) => x.dealer).filter(Boolean)]);
+        $('dealer-datalist').innerHTML = [...dealerSet].map((d) => `<option value="${escHtml(d)}"></option>`).join('');
+
+        // Chronological running balance
+        const chrono = [...state.spares].sort((a, b) => (a.date || '').localeCompare(b.date || '') || Number(a.id) - Number(b.id));
+        let running = 0;
+        let totalPurchased = 0;
+        let totalPaid = 0;
+        const enriched = chrono.map((x) => {
+          const amt = parseFloat(x.amount) || 0;
+          if (String(x.type).toUpperCase() === 'PURCHASE') {
+            running += amt;
+            totalPurchased += amt;
+          } else {
+            running -= amt;
+            totalPaid += amt;
+          }
+          return { ...x, runningBalance: running };
+        });
+
+        $('spares-purchased').textContent = formatOMR(totalPurchased);
+        $('spares-paid').textContent = formatOMR(totalPaid);
+        $('spares-balance').textContent = formatOMR(totalPurchased - totalPaid);
+
+        let displayList = [...enriched].reverse();
+        if (state.spareFilter !== 'all') {
+          displayList = displayList.filter((x) => String(x.type).toUpperCase() === state.spareFilter);
+        }
+
+        const container = $('spares-list');
+        if (!displayList.length) {
+          container.innerHTML = `<div class="surface-card p-6 text-center text-xs text-slate-400">No spares day book entries yet.</div>`;
+          return;
+        }
+
+        const full = isFullAccess();
+        container.innerHTML = displayList.map((x) => {
+          const isPurchase = String(x.type).toUpperCase() === 'PURCHASE';
+          const badgeCls = isPurchase
+            ? 'bg-amber-500/15 text-amber-300 border-amber-500/25'
+            : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25';
+          const amtCls = isPurchase ? 'text-amber-300' : 'text-emerald-400';
+          const sign = isPurchase ? '+' : '-';
+
+          return `
+            <div class="surface-card p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeCls}">${isPurchase ? 'PURCHASE' : 'PAYMENT'}</span>
+                  <span class="text-[11px] text-slate-400">${formatDDMMYYYY(x.date)}</span>
+                </div>
+                <p class="text-sm font-bold text-white truncate mt-1">${escHtml(x.dealer)}</p>
+                ${x.notes ? `<p class="text-[11px] text-slate-400 truncate">${escHtml(x.notes)}</p>` : ''}
+                <p class="text-[10px] text-slate-500 mt-1">Bal: <span class="text-slate-300 font-semibold">${formatOMR(x.runningBalance)} OMR</span></p>
+              </div>
+              <div class="text-right shrink-0 flex flex-col items-end gap-2">
+                <p class="text-sm font-extrabold ${amtCls}">${sign}${formatOMR(x.amount)} <span class="text-[10px] font-normal text-slate-500">OMR</span></p>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="window.__editSpare(${x.id})" class="px-2.5 py-1 rounded-lg bg-[#1e1b2e] text-[10px] font-semibold text-violet-300 border border-white/[0.08] active:scale-95 transition">Edit</button>
+                  ${full ? `<button type="button" onclick="window.__deleteSpare(${x.id})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-[10px] font-semibold text-rose-400 border border-rose-500/25 active:scale-95 transition">Delete</button>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function setSpareFormType(type) {
+        state.spareFormType = type;
+        const isP = type === 'PURCHASE';
+        $('seg-purchase').className = isP
+          ? 'py-2 rounded-lg text-xs font-bold bg-violet-600 text-white transition'
+          : 'py-2 rounded-lg text-xs font-bold text-slate-400 transition';
+        $('seg-payment').className = !isP
+          ? 'py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white transition'
+          : 'py-2 rounded-lg text-xs font-bold text-slate-400 transition';
+      }
+
+      function resetSpareForm() {
+        $('spare-edit-id').value = '';
+        $('spare-form-title').textContent = 'Quick Entry';
+        $('btn-cancel-spare-edit').classList.add('hidden');
+        $('spare-btn-text').textContent = 'Add Entry';
+        $('spare-form').reset();
+        $('spare-date').value = todayISO();
+        $('spare-dealer').value = state.defaultDealer;
+        setSpareFormType('PURCHASE');
+      }
+
+      window.__editSpare = (id) => {
+        const sp = state.spares.find((x) => Number(x.id) === Number(id));
+        if (!sp) return;
+        $('spare-edit-id').value = sp.id;
+        $('spare-form-title').textContent = `Edit Entry #${sp.id}`;
+        $('btn-cancel-spare-edit').classList.remove('hidden');
+        $('spare-btn-text').textContent = 'Update Entry';
+        setSpareFormType(String(sp.type).toUpperCase() === 'PAYMENT' ? 'PAYMENT' : 'PURCHASE');
+        $('spare-date').value = sp.date || todayISO();
+        $('spare-amount').value = formatOMR(sp.amount);
+        $('spare-dealer').value = sp.dealer || state.defaultDealer;
+        $('spare-notes').value = sp.notes || '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.__deleteSpare = (id) => {
+        if (!isFullAccess()) return;
+        openConfirm('Delete Spares Entry?', 'This transaction will be permanently removed from your Google Sheet.', async () => {
+          closeConfirm();
+          try {
+            showToast('Deleting entry...', 'info');
+            await apiCall({ action: 'deleteSpare', id });
+            state.spares = state.spares.filter((x) => Number(x.id) !== Number(id));
+            saveCache();
+            renderAll();
+            showToast('Entry deleted', 'success');
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        });
+      };
+
+      // ==================== RENDER: REPORTS ====================
+      function setReportRangePreset(preset) {
+        state.reportRange = preset;
+        const now = new Date();
+        const today = todayISO();
+        let from = '';
+        let to = today;
+
+        if (preset === 'today') {
+          from = today;
+          to = today;
+        } else if (preset === 'month') {
+          from = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+          to = today;
+        } else if (preset === 'last_month') {
+          const firstPrev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+          const lastPrev = new Date(now.getFullYear(), now.getMonth(), 0);
+          from = `${firstPrev.getFullYear()}-${String(firstPrev.getMonth() + 1).padStart(2, '0')}-01`;
+          to = `${lastPrev.getFullYear()}-${String(lastPrev.getMonth() + 1).padStart(2, '0')}-${String(lastPrev.getDate()).padStart(2, '0')}`;
+        } else {
+          from = '';
+          to = '';
+        }
+
+        $('rep-from').value = from;
+        $('rep-to').value = to;
+        document.querySelectorAll('.range-chip').forEach((chip) => {
+          chip.className = chip.dataset.range === preset
+            ? 'range-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white whitespace-nowrap'
+            : 'range-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1e1b2e] text-slate-300 whitespace-nowrap';
+        });
+        renderReports();
+      }
+
+      function getFilteredReportRows() {
+        const from = $('rep-from').value;
+        const to = $('rep-to').value;
+        const inRange = (d) => (!from || d >= from) && (!to || d <= to);
+        if (state.reportType === 'services') {
+          return [...state.services]
+            .filter((s) => inRange(s.date || ''))
+            .sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.no) - Number(a.no));
+        }
+        return [...state.spares]
+          .filter((s) => inRange(s.date || ''))
+          .sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.id) - Number(a.id));
+      }
+
+      function renderReports() {
+        if (!isFullAccess()) return;
+        const isSvc = state.reportType === 'services';
+        $('rep-benefit-toggle-wrap').classList.toggle('hidden', !isSvc);
+        const incBenefit = $('rep-include-benefit').checked;
+        const rows = getFilteredReportRows();
+        $('rep-row-count').textContent = `${rows.length} ${rows.length === 1 ? 'entry' : 'entries'}`;
+
+        if (isSvc) {
+          const totalAmt = rows.reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
+          const totalBen = rows.reduce((a, b) => a + (parseFloat(b.benefit) || 0), 0);
+          $('rep-summary-cards').innerHTML = `
+            <div class="surface-card p-3"><p class="text-[10px] text-slate-400">Services</p><p class="text-base font-extrabold text-white mt-0.5">${rows.length}</p></div>
+            <div class="surface-card p-3"><p class="text-[10px] text-slate-400">Amount (OMR)</p><p class="text-sm font-extrabold text-violet-300 mt-0.5">${formatOMR(totalAmt)}</p></div>
+            <div class="surface-card p-3"><p class="text-[10px] text-slate-400">Benefit (OMR)</p><p class="text-sm font-extrabold text-emerald-400 mt-0.5">${formatOMR(totalBen)}</p></div>
+          `;
+          $('rep-table-head').innerHTML = `
+            <tr>
+              <th class="px-3 py-2">Date</th>
+              <th class="px-3 py-2">Model</th>
+              <th class="px-3 py-2 text-right">OMR</th>
+              ${incBenefit ? '<th class="px-3 py-2 text-right">Benefit</th>' : ''}
+            </tr>
+          `;
+          $('rep-table-body').innerHTML = rows.length
+            ? rows.map((r) => `
+                <tr>
+                  <td class="px-3 py-2 text-slate-400 whitespace-nowrap">${formatDDMMYYYY(r.date)}</td>
+                  <td class="px-3 py-2 text-white font-medium">${escHtml(r.model)}<div class="text-[10px] text-slate-400">${escHtml(r.complaint)}</div></td>
+                  <td class="px-3 py-2 text-right font-bold text-white">${formatOMR(r.amount)}</td>
+                  ${incBenefit ? `<td class="px-3 py-2 text-right font-bold text-emerald-400">${formatOMR(r.benefit || 0)}</td>` : ''}
+                </tr>
+              `).join('')
+            : `<tr><td colspan="4" class="p-6 text-center text-slate-400">No services in selected period</td></tr>`;
+        } else {
+          const purch = rows.filter((x) => String(x.type).toUpperCase() === 'PURCHASE').reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
+          const paid = rows.filter((x) => String(x.type).toUpperCase() === 'PAYMENT').reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
+          $('rep-summary-cards').innerHTML = `
+            <div class="surface-card p-3"><p class="text-[10px] text-slate-400">Purchased</p><p class="text-sm font-extrabold text-amber-300 mt-0.5">${formatOMR(purch)}</p></div>
+            <div class="surface-card p-3"><p class="text-[10px] text-slate-400">Paid</p><p class="text-sm font-extrabold text-emerald-400 mt-0.5">${formatOMR(paid)}</p></div>
+            <div class="surface-card p-3"><p class="text-[10px] text-slate-400">Balance</p><p class="text-sm font-extrabold text-white mt-0.5">${formatOMR(purch - paid)}</p></div>
+          `;
+          $('rep-table-head').innerHTML = `
+            <tr>
+              <th class="px-3 py-2">Date</th>
+              <th class="px-3 py-2">Dealer</th>
+              <th class="px-3 py-2">Type</th>
+              <th class="px-3 py-2 text-right">OMR</th>
+            </tr>
+          `;
+          $('rep-table-body').innerHTML = rows.length
+            ? rows.map((r) => `
+                <tr>
+                  <td class="px-3 py-2 text-slate-400 whitespace-nowrap">${formatDDMMYYYY(r.date)}</td>
+                  <td class="px-3 py-2 text-white font-medium">${escHtml(r.dealer)}${r.notes ? `<div class="text-[10px] text-slate-400">${escHtml(r.notes)}</div>` : ''}</td>
+                  <td class="px-3 py-2"><span class="text-[10px] font-bold ${String(r.type).toUpperCase() === 'PURCHASE' ? 'text-amber-300' : 'text-emerald-400'}">${escHtml(r.type)}</span></td>
+                  <td class="px-3 py-2 text-right font-bold text-white">${formatOMR(r.amount)}</td>
+                </tr>
+              `).join('')
+            : `<tr><td colspan="4" class="p-6 text-center text-slate-400">No spares entries in selected period</td></tr>`;
+        }
+      }
+
+      // Export PDF
+      function downloadPDF() {
+        if (!isFullAccess()) return;
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF library still loading, please retry', 'error');
+          return;
+        }
+        const rows = getFilteredReportRows();
+        if (!rows.length) {
+          showToast('No records to export', 'error');
+          return;
+        }
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const from = $('rep-from').value ? formatDDMMYYYY($('rep-from').value) : 'Start';
+        const to = $('rep-to').value ? formatDDMMYYYY($('rep-to').value) : 'Present';
+        const isSvc = state.reportType === 'services';
+        const incBenefit = $('rep-include-benefit').checked;
+
+        // Header banner
+        doc.setFillColor(18, 16, 29);
+        doc.rect(0, 0, 210, 28, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(16);
+        doc.setFont('helvetica', 'bold');
+        doc.text('MYPhone WorkBook', 14, 13);
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(196, 181, 253);
+        doc.text(isSvc ? 'Services Report (OMR)' : 'Spares Day Book Report (OMR)', 14, 20);
+        doc.setTextColor(225, 225, 235);
+        doc.text(`Period: ${from} - ${to}`, 196, 13, { align: 'right' });
+        doc.text(`Generated: ${formatDDMMYYYY(todayISO())}`, 196, 20, { align: 'right' });
+
+        if (isSvc) {
+          const totalAmt = rows.reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
+          const totalBen = rows.reduce((a, b) => a + (parseFloat(b.benefit) || 0), 0);
+          doc.setTextColor(30, 30, 42);
+          doc.setFontSize(10);
+          doc.setFont('helvetica', 'bold');
+          const summaryLine = incBenefit
+            ? `Services: ${rows.length}   |   Total Amount: ${formatOMR(totalAmt)} OMR   |   Total Benefit: ${formatOMR(totalBen)} OMR`
+            : `Services: ${rows.length}   |   Total Amount: ${formatOMR(totalAmt)} OMR`;
+          doc.text(summaryLine, 14, 36);
+
+          const head = incBenefit
+            ? [['#', 'Date', 'Phone Model', 'Complaint', 'Warranty', 'Amount (OMR)', 'Benefit (OMR)']]
+            : [['#', 'Date', 'Phone Model', 'Complaint', 'Warranty', 'Amount (OMR)']];
+
+          const body = rows.map((r) => {
+            const line = [
+              r.no,
+              formatDDMMYYYY(r.date),
+              r.model,
+              r.complaint,
+              String(r.warranty).toUpperCase() === 'YES' ? `YES (${formatDDMMYYYY(r.warrantyExpiry)})` : 'NO',
+              formatOMR(r.amount)
+            ];
+            if (incBenefit) line.push(formatOMR(r.benefit || 0));
+            return line;
+          });
+
+          doc.autoTable({
+            startY: 41,
+            head,
+            body,
+            theme: 'striped',
+            headStyles: { fillColor: [124, 58, 237], textColor: 255, fontSize: 8.5 },
+            styles: { fontSize: 8, cellPadding: 2.5 },
+            columnStyles: { 5: { halign: 'right' }, 6: { halign: 'right' } }
+          });
+          doc.save(`MYPhone_Services_${todayISO()}.pdf`);
+        } else {
+          const purch = rows.filter((x) => String(x.type).toUpperCase() === 'PURCHASE').reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
+          const paid = rows.filter((x) => String(x.type).toUpperCase() === 'PAYMENT').reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
+          doc.setTextColor(30, 30, 42);
+          doc.setFontSize(10);
+          doc.setFont('helvetica', 'bold');
+          doc.text(`Purchased: ${formatOMR(purch)} OMR   |   Paid: ${formatOMR(paid)} OMR   |   Balance: ${formatOMR(purch - paid)} OMR`, 14, 36);
+
+          doc.autoTable({
+            startY: 41,
+            head: [['ID', 'Date', 'Dealer', 'Type', 'Notes', 'Amount (OMR)']],
+            body: rows.map((r) => [r.id, formatDDMMYYYY(r.date), r.dealer, r.type, r.notes || '-', formatOMR(r.amount)]),
+            theme: 'striped',
+            headStyles: { fillColor: [124, 58, 237], textColor: 255, fontSize: 8.5 },
+            styles: { fontSize: 8, cellPadding: 2.5 },
+            columnStyles: { 5: { halign: 'right' } }
+          });
+          doc.save(`MYPhone_Spares_${todayISO()}.pdf`);
+        }
+        showToast('PDF downloaded', 'success');
+      }
+
+      // Export Excel CSV (UTF-8 BOM)
+      function downloadCSV() {
+        if (!isFullAccess()) return;
+        const rows = getFilteredReportRows();
+        if (!rows.length) {
+          showToast('No records to export', 'error');
+          return;
+        }
+        const escCSV = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const isSvc = state.reportType === 'services';
+        const incBenefit = $('rep-include-benefit').checked;
+        let csv = '\uFEFF';
+
+        if (isSvc) {
+          const headers = ['No', 'Date', 'Model', 'Complaint', 'Amount (OMR)'];
+          if (incBenefit) headers.push('Benefit (OMR)');
+          headers.push('Warranty', 'Customer Name', 'Phone', 'IMEI Last 4', 'Warranty Expiry', 'Warranty Duration');
+          csv += headers.map(escCSV).join(',') + '\n';
+          rows.forEach((r) => {
+            const line = [r.no, formatDDMMYYYY(r.date), r.model, r.complaint, formatOMR(r.amount)];
+            if (incBenefit) line.push(formatOMR(r.benefit || 0));
+            line.push(r.warranty, r.customerName, r.phone, r.imeiLast4, formatDDMMYYYY(r.warrantyExpiry), r.warrantyMonths);
+            csv += line.map(escCSV).join(',') + '\n';
+          });
+        } else {
+          csv += ['ID', 'Date', 'Dealer', 'Type', 'Amount (OMR)', 'Notes'].map(escCSV).join(',') + '\n';
+          rows.forEach((r) => {
+            csv += [r.id, formatDDMMYYYY(r.date), r.dealer, r.type, formatOMR(r.amount), r.notes].map(escCSV).join(',') + '\n';
+          });
+        }
+
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `MYPhone_${isSvc ? 'Services' : 'Spares'}_${todayISO()}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Excel CSV downloaded', 'success');
+      }
+
+      function renderAll() {
+        renderHome();
+        renderServices();
+        renderSpares();
+        if (isFullAccess()) renderReports();
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      // Login PIN Visibility
+      $('toggle-pin-vis').addEventListener('click', () => {
+        const inp = $('login-pin');
+        const isPass = inp.type === 'password';
+        inp.type = isPass ? 'text' : 'password';
+        $('eye-icon').innerHTML = isPass
+          ? `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`
+          : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+      });
+
+      // Login Form Submit (Enter or Button)
+      $('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        showLoginError('');
+
+        if (!isUrlConfigured()) {
+          showLoginError('Please paste your Google Apps Script Web App URL in index.html (APPS_SCRIPT_URL).');
+          return;
+        }
+
+        const pin = $('login-pin').value.trim();
+        if (!pin) {
+          showLoginError('Please enter your PIN.');
+          return;
+        }
+
+        $('btn-login').disabled = true;
+        $('login-spinner').classList.remove('hidden');
+        $('login-btn-text').textContent = 'Signing in...';
+        state.pin = pin;
+
+        try {
+          const loginRes = await apiCall({ action: 'login' });
+          state.role = loginRes.role;
+          lsSet(STORAGE.PIN, pin);
+          lsSet(STORAGE.ROLE, state.role);
+          enterApp();
+          await syncData(true);
+          showToast('Welcome back', 'success');
+        } catch (err) {
+          state.pin = '';
+          state.role = null;
+          showLoginError(err.message || 'Invalid PIN. Please try again.');
+        } finally {
+          $('btn-login').disabled = false;
+          $('login-spinner').classList.add('hidden');
+          $('login-btn-text').textContent = 'Login';
+        }
+      });
+
+      // Navigation & Header Actions
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      $('btn-view-all-services').addEventListener('click', () => switchTab('services'));
+      $('btn-home-warranties').addEventListener('click', () => {
+        state.serviceFilter = 'warranty';
+        document.querySelectorAll('.sfilter-chip').forEach((c) => {
+          c.className = c.dataset.sfilter === 'warranty'
+            ? 'sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-violet-600 text-white'
+            : 'sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-[#161423] text-slate-300 border border-white/[0.08]';
+        });
+        renderServices();
+        switchTab('services');
+      });
+      $('btn-fab-add').addEventListener('click', () => openServiceModal(null));
+      $('btn-sync').addEventListener('click', () => syncData(false));
+
+      // Services Search & Filter
+      $('service-search').addEventListener('input', (e) => {
+        state.serviceSearch = e.target.value;
+        renderServices();
+      });
+      document.querySelectorAll('.sfilter-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          state.serviceFilter = chip.dataset.sfilter;
+          document.querySelectorAll('.sfilter-chip').forEach((c) => {
+            c.className = c.dataset.sfilter === state.serviceFilter
+              ? 'sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-violet-600 text-white'
+              : 'sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-[#161423] text-slate-300 border border-white/[0.08]';
+          });
+          renderServices();
+        });
+      });
+
+      // Service Modal Controls
+      $('close-svc-modal').addEventListener('click', closeServiceModal);
+      $('btn-svc-cancel').addEventListener('click', closeServiceModal);
+      $('svc-warranty-toggle').addEventListener('change', (e) => {
+        $('warranty-expand-box').classList.toggle('open', e.target.checked);
+        if (e.target.checked) {
+          $('svc-w-expiry').value = calcExpiryDate($('svc-date').value, $('svc-w-duration').value);
+        }
+      });
+      const recalcExpiry = () => {
+        $('svc-w-expiry').value = calcExpiryDate($('svc-date').value, $('svc-w-duration').value);
+      };
+      $('svc-date').addEventListener('change', recalcExpiry);
+      $('svc-w-duration').addEventListener('change', recalcExpiry);
+
+      $('service-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const editNo = $('svc-edit-no').value;
+        const hasW = $('svc-warranty-toggle').checked;
+        const payload = {
+          date: $('svc-date').value,
+          model: $('svc-model').value.trim(),
+          complaint: $('svc-complaint').value.trim(),
+          amount: parseFloat($('svc-amount').value) || 0,
+          warranty: hasW ? 'YES' : 'NO',
+          customerName: hasW ? $('svc-cust-name').value.trim() : '',
+          phone: hasW ? $('svc-cust-phone').value.trim() : '',
+          imeiLast4: hasW ? $('svc-imei').value.trim().toUpperCase() : '',
+          warrantyExpiry: hasW ? $('svc-w-expiry').value : '',
+          warrantyMonths: hasW ? $('svc-w-duration').value : ''
+        };
+        if (isFullAccess()) {
+          payload.benefit = $('svc-benefit').value === '' ? '' : parseFloat($('svc-benefit').value);
+        }
+
+        $('btn-svc-save').disabled = true;
+        $('svc-spinner').classList.remove('hidden');
+        $('svc-btn-text').textContent = 'Saving...';
+
+        try {
+          if (editNo) {
+            await apiCall({ action: 'updateService', data: { ...payload, no: Number(editNo) } });
+            showToast('Service updated', 'success');
+          } else {
+            await apiCall({ action: 'addService', data: payload });
+            showToast('Service saved', 'success');
+          }
+          closeServiceModal();
+          await syncData(true);
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          $('btn-svc-save').disabled = false;
+          $('svc-spinner').classList.add('hidden');
+          $('svc-btn-text').textContent = 'Save';
+        }
+      });
+
+      // Spares Form & Filters
+      $('seg-purchase').addEventListener('click', () => setSpareFormType('PURCHASE'));
+      $('seg-payment').addEventListener('click', () => setSpareFormType('PAYMENT'));
+      $('btn-cancel-spare-edit').addEventListener('click', resetSpareForm);
+
+      $('spare-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const editId = $('spare-edit-id').value;
+        const dealer = $('spare-dealer').value.trim() || state.defaultDealer;
+        state.defaultDealer = dealer;
+        lsSet(STORAGE.DEALER, dealer);
+
+        const payload = {
+          date: $('spare-date').value,
+          dealer,
+          item: '',
+          type: state.spareFormType,
+          amount: parseFloat($('spare-amount').value) || 0,
+          notes: $('spare-notes').value.trim()
+        };
+
+        $('btn-save-spare').disabled = true;
+        $('spare-spinner').classList.remove('hidden');
+        $('spare-btn-text').textContent = 'Saving...';
+
+        try {
+          if (editId) {
+            await apiCall({ action: 'updateSpare', data: { ...payload, id: Number(editId) } });
+            showToast('Entry updated', 'success');
+          } else {
+            await apiCall({ action: 'addSpare', data: payload });
+            showToast('Entry added', 'success');
+          }
+          resetSpareForm();
+          await syncData(true);
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          $('btn-save-spare').disabled = false;
+          $('spare-spinner').classList.add('hidden');
+          $('spare-btn-text').textContent = $('spare-edit-id').value ? 'Update Entry' : 'Add Entry';
+        }
+      });
+
+      document.querySelectorAll('.spfilter-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          state.spareFilter = chip.dataset.spfilter;
+          document.querySelectorAll('.spfilter-chip').forEach((c) => {
+            c.className = c.dataset.spfilter === state.spareFilter
+              ? 'spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white'
+              : 'spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-[#161423] text-slate-300 border border-white/[0.08]';
+          });
+          renderSpares();
+        });
+      });
+
+      // Reports Controls
+      $('rep-type-services').addEventListener('click', () => {
+        state.reportType = 'services';
+        $('rep-type-services').className = 'py-2.5 rounded-xl text-xs font-bold bg-violet-600 text-white transition';
+        $('rep-type-spares').className = 'py-2.5 rounded-xl text-xs font-bold text-slate-400 transition';
+        renderReports();
+      });
+      $('rep-type-spares').addEventListener('click', () => {
+        state.reportType = 'spares';
+        $('rep-type-spares').className = 'py-2.5 rounded-xl text-xs font-bold bg-violet-600 text-white transition';
+        $('rep-type-services').className = 'py-2.5 rounded-xl text-xs font-bold text-slate-400 transition';
+        renderReports();
+      });
+      document.querySelectorAll('.range-chip').forEach((chip) => {
+        chip.addEventListener('click', () => setReportRangePreset(chip.dataset.range));
+      });
+      $('rep-from').addEventListener('change', renderReports);
+      $('rep-to').addEventListener('change', renderReports);
+      $('rep-include-benefit').addEventListener('change', renderReports);
+      $('btn-download-pdf').addEventListener('click', downloadPDF);
+      $('btn-download-csv').addEventListener('click', downloadCSV);
+
+      // Minimal Settings & Confirm Modals
+      $('btn-settings').addEventListener('click', () => $('settings-modal').classList.add('open'));
+      $('close-settings-modal').addEventListener('click', () => $('settings-modal').classList.remove('open'));
+      $('btn-set-sync').addEventListener('click', async () => {
+        $('settings-modal').classList.remove('open');
+        await syncData(false);
+      });
+      $('btn-logout').addEventListener('click', () => logout(true));
+
+      $('btn-confirm-no').addEventListener('click', closeConfirm);
+      $('btn-confirm-yes').addEventListener('click', () => {
+        if (state.confirmCallback) state.confirmCallback();
+      });
+
+      // Close modals on backdrop tap
+      ['service-modal', 'settings-modal', 'confirm-modal'].forEach((id) => {
+        $(id).addEventListener('click', (e) => {
+          if (e.target === $(id)) $(id).classList.remove('open');
+        });
+      });
+
+      // ==================== INITIALIZATION ====================
+      state.defaultDealer = lsGet(STORAGE.DEALER, 'Spare Zone Ruwi');
+      $('spare-date').value = todayISO();
+      $('spare-dealer').value = state.defaultDealer;
+      setReportRangePreset('month');
+
+      const savedPin = lsGet(STORAGE.PIN);
+      const savedRole = lsGet(STORAGE.ROLE);
+      if (savedPin && savedRole && isUrlConfigured()) {
+        state.pin = savedPin;
+        state.role = savedRole;
+        loadCache();
+        enterApp();
+        syncData(true);
+      }
+    })();
+  </script>
+</body>
+</html>";
 
     (() => {
       // ==================== STORAGE KEYS & APP STATE ====================
