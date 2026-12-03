@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <!-- PWA Meta Tags -->
+
+  <!-- PWA Meta Tags & Inline SVG App Icon -->
   <meta name="theme-color" content="#0c0b13" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MYPhone" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%236d28d9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='118' fill='%230c0b13'/%3E%3Crect x='36' y='36' width='440' height='440' rx='92' fill='url(%23g)'/%3E%3Crect x='172' y='112' width='168' height='288' rx='28' fill='none' stroke='%23ffffff' stroke-width='26'/%3E%3Ccircle cx='256' cy='348' r='14' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%236d28d9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='118' fill='url(%23g)'/%3E%3Crect x='172' y='112' width='168' height='288' rx='28' fill='none' stroke='%23ffffff' stroke-width='26'/%3E%3Ccircle cx='256' cy='348' r='14' fill='%23ffffff'/%3E%3C/svg%3E" />
   <title>MYPhone WorkBook</title>
 
-  <!-- Inter Font -->
+  <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -27,18 +30,21 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
           },
           colors: {
-            appBg: '#0c0b13',
-            cardBg: '#161423',
-            inputBg: '#1e1b2e',
-            accent: '#8b5cf6',
-            accentLight: '#a78bfa'
+            bgBase: '#0c0b13',
+            cardSurface: '#161423',
+            inputSurface: '#1e1b2e',
+            brand: '#8b5cf6',
+            brandLight: '#a78bfa'
           }
         }
       }
     };
   </script>
 
-  <!-- jsPDF & jsPDF-AutoTable for Real PDF Reports -->
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- jsPDF & jsPDF-AutoTable CDNs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
@@ -48,60 +54,77 @@
     }
     * {
       -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
     }
     body {
+      margin: 0;
+      padding: 0;
       background-color: #07060b;
       color: #f4f3ff;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
     }
-    /* Custom thin scrollbars */
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 999px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    /* Smooth spin for sync icon */
-    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .animate-spin-fast { animation: spin 0.8s linear infinite; }
-    /* Dark select dropdown arrow */
-    select.custom-select {
+
+    @keyframes spinFast {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-fast {
+      animation: spinFast 0.8s linear infinite;
+    }
+
+    select.dark-select {
       appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a78bfa' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 12px center;
       padding-right: 36px;
     }
+
+    .glass-card {
+      background-color: #161423;
+      border: 1px solid rgba(139, 92, 246, 0.18);
+    }
+    .dark-field {
+      background-color: #1e1b2e;
+      border: 1px solid rgba(139, 92, 246, 0.18);
+    }
+    .dark-field:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+      outline: none;
+    }
   </style>
 </head>
-<body class="m-0 p-0 overflow-x-hidden antialiased selection:bg-violet-500/30">
+<body class="antialiased selection:bg-violet-500/30">
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast" role="status" aria-live="polite"
     class="fixed top-4 left-1/2 -translate-x-1/2 -translate-y-24 opacity-0 pointer-events-none z-[90] w-[calc(100%-32px)] max-w-[440px] bg-[#1e1b2e]/95 backdrop-blur-md border border-violet-400/35 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3 text-xs font-medium text-white transition-all duration-300">
-    <span id="toast-icon" class="shrink-0"></span>
+    <span id="toast-icon" class="shrink-0 flex items-center justify-center"></span>
     <span id="toast-msg" class="flex-1 leading-snug"></span>
   </div>
 
-  <!-- ==================== MOBILE-FIRST APP SHELL ==================== -->
-  <div class="w-full max-w-[480px] min-h-[100dvh] mx-auto bg-[#0c0b13] relative flex flex-col sm:border-x sm:border-white/[0.06] shadow-[0_0_70px_rgba(139,92,246,0.12)]">
+  <!-- ==================== MOBILE-FIRST APP CONTAINER ==================== -->
+  <div class="w-full max-w-[480px] min-h-[100dvh] mx-auto bg-[#0c0b13] relative flex flex-col sm:border-x sm:border-white/[0.08] shadow-[0_0_70px_rgba(139,92,246,0.14)]">
 
-    <!-- ==================== CLEAN PIN-ONLY LOGIN SCREEN ==================== -->
+    <!-- ==================== PIN-ONLY LOGIN SCREEN ==================== -->
     <section id="login-screen" class="flex-1 flex flex-col items-center justify-center p-6">
       <div class="w-full max-w-sm">
-        <!-- Brand Header -->
         <div class="flex flex-col items-center text-center mb-8">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-400 via-violet-500 to-purple-700 flex items-center justify-center shadow-[0_10px_30px_rgba(139,92,246,0.45)] mb-4">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="2" width="14" height="20" rx="2.5" ry="2.5"></rect>
-              <line x1="12" y1="18" x2="12.01" y2="18"></line>
-            </svg>
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-400 via-violet-500 to-purple-700 flex items-center justify-center shadow-[0_10px_32px_rgba(139,92,246,0.48)] mb-4">
+            <i data-lucide="smartphone" class="w-8 h-8 text-white"></i>
           </div>
-          <h1 class="text-2xl font-extrabold tracking-tight text-white">MYPhone</h1>
+          <h1 class="text-2xl font-extrabold tracking-tight text-white">MYPhone WorkBook</h1>
           <p class="text-sm text-slate-400 mt-1">Mobile Service &amp; Spares</p>
         </div>
 
-        <!-- PIN Form Card -->
-        <form id="login-form" class="bg-[#161423] border border-white/[0.08] rounded-3xl p-6 space-y-5 shadow-2xl">
+        <form id="login-form" class="glass-card rounded-3xl p-6 space-y-5 shadow-2xl">
           <div>
             <label for="login-pin" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">PIN</label>
             <div class="relative">
@@ -112,53 +135,47 @@
                 autocomplete="current-password"
                 required
                 placeholder="Enter PIN"
-                class="w-full bg-[#1e1b2e] border border-white/[0.09] rounded-2xl pl-4 pr-12 py-3.5 text-base text-white tracking-[0.25em] placeholder:tracking-normal placeholder:text-slate-500 outline-none focus:border-violet-500 focus:ring-4 focus:ring-violet-500/20 transition"
+                class="dark-field w-full rounded-2xl pl-4 pr-12 py-3.5 text-base text-white tracking-[0.25em] placeholder:tracking-normal placeholder:text-slate-500 transition"
               />
               <button
                 type="button"
                 id="toggle-pin-vis"
-                aria-label="Toggle PIN visibility"
+                aria-label="Show or hide PIN"
                 class="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-white rounded-xl transition">
-                <svg id="eye-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
+                <span id="eye-show"><i data-lucide="eye" class="w-5 h-5"></i></span>
+                <span id="eye-hide" class="hidden"><i data-lucide="eye-off" class="w-5 h-5"></i></span>
               </button>
             </div>
           </div>
 
-          <!-- Inline Login Error -->
           <div id="login-error" class="hidden rounded-xl bg-rose-500/10 border border-rose-500/30 px-3.5 py-2.5 text-xs text-rose-300 leading-relaxed"></div>
 
           <button
             id="btn-login"
             type="submit"
-            class="w-full py-3.5 rounded-full bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-sm font-bold shadow-[0_8px_28px_rgba(139,92,246,0.48)] active:scale-[0.98] disabled:opacity-60 transition flex items-center justify-center gap-2">
-            <svg id="login-spinner" class="hidden animate-spin-fast" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
-            </svg>
+            class="w-full py-3.5 rounded-full bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-sm font-bold shadow-[0_8px_28px_rgba(139,92,246,0.5)] active:scale-[0.98] disabled:opacity-60 transition flex items-center justify-center gap-2">
+            <span id="login-spinner" class="hidden spin-fast flex items-center justify-center">
+              <i data-lucide="loader-2" class="w-4 h-4"></i>
+            </span>
             <span id="login-btn-text">Login</span>
           </button>
         </form>
       </div>
     </section>
 
-    <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+    <!-- ==================== MAIN APP SHELL ==================== -->
     <div id="main-app" class="hidden flex-1 flex flex-col">
 
       <!-- Sticky Top Header -->
-      <header class="sticky top-0 z-30 bg-[#0c0b13]/90 backdrop-blur-md border-b border-white/[0.07] px-4 pt-[max(14px,env(safe-area-inset-top))] pb-3.5 flex items-center justify-between">
+      <header class="sticky top-0 z-30 bg-[#0c0b13]/90 backdrop-blur-md border-b border-white/[0.08] px-4 pt-[max(14px,env(safe-area-inset-top))] pb-3.5 flex items-center justify-between">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-400 to-purple-700 flex items-center justify-center shadow shadow-violet-600/35 shrink-0">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="2" width="14" height="20" rx="2.5" ry="2.5"></rect>
-              <line x1="12" y1="18" x2="12.01" y2="18"></line>
-            </svg>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-400 to-purple-700 flex items-center justify-center shadow shadow-violet-600/40 shrink-0">
+            <i data-lucide="smartphone" class="w-[18px] h-[18px] text-white"></i>
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <h1 class="text-base font-bold text-white leading-none truncate">MYPhone</h1>
-              <!-- Subtle ADMIN badge shown ONLY when role === "admin" -->
+              <!-- Subtle purple ADMIN badge shown ONLY when logged in as admin -->
               <span id="admin-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/35">ADMIN</span>
             </div>
             <p id="sync-status-text" class="text-[11px] text-slate-400 mt-1 truncate">Ready</p>
@@ -167,136 +184,135 @@
 
         <div class="flex items-center gap-2 shrink-0">
           <button id="btn-sync" type="button" title="Sync Now" aria-label="Sync Now"
-            class="w-9 h-9 rounded-xl bg-[#161423] border border-white/[0.08] flex items-center justify-center text-violet-300 hover:text-white active:scale-95 transition">
-            <svg id="sync-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 4 23 10 17 10"></polyline>
-              <polyline points="1 20 1 14 7 14"></polyline>
-              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-            </svg>
+            class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-violet-300 hover:text-white active:scale-95 transition">
+            <span id="sync-icon-wrap" class="flex items-center justify-center">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </span>
           </button>
-          <button id="btn-settings" type="button" title="Settings" aria-label="Settings"
-            class="w-9 h-9 rounded-xl bg-[#161423] border border-white/[0.08] flex items-center justify-center text-slate-300 hover:text-white active:scale-95 transition">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
+          <button id="btn-logout" type="button" title="Logout" aria-label="Logout"
+            class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-rose-400 hover:text-rose-300 active:scale-95 transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
           </button>
         </div>
       </header>
 
-      <!-- Main Viewport -->
-      <main class="flex-1 px-4 pt-4 pb-28 space-y-5">
+      <!-- Scrollable Tab Content -->
+      <main class="flex-1 px-4 pt-4 pb-28 space-y-4">
 
-        <!-- ==================== TAB 1: HOME DASHBOARD ==================== -->
+        <!-- ==================== TAB 1: HOME ==================== -->
         <section id="tab-home" class="space-y-4">
-          <!-- 2x2 KPI Grid -->
+          <!-- Compact 2x2 KPI Grid -->
           <div class="grid grid-cols-2 gap-3">
-            <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-4">
+            <div class="glass-card rounded-2xl p-3.5">
               <p class="text-[11px] font-medium text-slate-400">Today's Services</p>
               <p id="kpi-today-count" class="text-2xl font-extrabold text-white mt-1">0</p>
             </div>
-            <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-4">
+            <div class="glass-card rounded-2xl p-3.5">
               <p class="text-[11px] font-medium text-slate-400">Today's Revenue</p>
-              <p class="text-xl font-extrabold text-violet-300 mt-1">
+              <p class="text-lg font-extrabold text-violet-300 mt-1 leading-tight">
                 <span id="kpi-today-revenue">0.000</span>
                 <span class="text-[10px] font-semibold text-slate-400">OMR</span>
               </p>
             </div>
-            <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-4">
+            <div class="glass-card rounded-2xl p-3.5">
+              <p class="text-[11px] font-medium text-slate-400">This Month's Revenue</p>
+              <p class="text-lg font-extrabold text-white mt-1 leading-tight">
+                <span id="kpi-month-revenue">0.000</span>
+                <span class="text-[10px] font-semibold text-slate-400">OMR</span>
+              </p>
+            </div>
+            <div class="glass-card rounded-2xl p-3.5">
               <p class="text-[11px] font-medium text-slate-400">Total Services</p>
-              <p id="kpi-total-count" class="text-2xl font-extrabold text-white mt-1">0</p>
+              <p id="kpi-total-services" class="text-2xl font-extrabold text-violet-300 mt-1">0</p>
             </div>
-            <button type="button" id="btn-home-active-w" class="text-left bg-[#161423] border border-white/[0.08] hover:border-emerald-500/35 rounded-2xl p-4 active:scale-[0.98] transition">
-              <p class="text-[11px] font-medium text-slate-400">Active Warranties</p>
-              <p id="kpi-active-warranties" class="text-2xl font-extrabold text-emerald-400 mt-1">0</p>
-            </button>
           </div>
 
-          <!-- Admin-Only Benefit Summary Card -->
-          <div id="home-benefit-card" class="hidden bg-gradient-to-br from-[#1d1734] to-[#161423] border border-violet-500/30 rounded-2xl p-4">
+          <!-- Monthly Revenue Graph (Last 6 Months) -->
+          <div class="glass-card rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-violet-300 uppercase tracking-wider">Benefit Summary</span>
-              <span class="text-[10px] font-semibold text-slate-400">OMR</span>
-            </div>
-            <div class="grid grid-cols-2 gap-3 divide-x divide-white/[0.08]">
               <div>
-                <p class="text-[11px] text-slate-400">Today's Benefit</p>
-                <p class="text-lg font-extrabold text-white mt-0.5"><span id="kpi-today-benefit">0.000</span></p>
+                <h2 class="text-sm font-bold text-white">Monthly Revenue</h2>
+                <p id="monthly-chart-info" class="text-[11px] text-slate-400">Last 6 months • OMR</p>
               </div>
-              <div class="pl-3">
-                <p class="text-[11px] text-slate-400">This Month's Benefit</p>
-                <p class="text-lg font-extrabold text-emerald-400 mt-0.5"><span id="kpi-month-benefit">0.000</span></p>
-              </div>
+              <span id="monthly-chart-total" class="text-[11px] font-bold text-violet-300 bg-violet-500/15 border border-violet-500/25 px-2.5 py-1 rounded-full">0.000 OMR</span>
             </div>
+            <div id="monthly-bars" class="grid grid-cols-6 gap-2 items-end h-44 pt-5"></div>
           </div>
 
-          <!-- 7-Day Service Revenue Visual Bar Chart -->
-          <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-4">
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <h2 class="text-sm font-bold text-white">7-Day Service Revenue</h2>
-                <p class="text-[11px] text-slate-400">Daily totals in OMR</p>
+          <!-- Today Report (Strictly Read-Only Compact Table) -->
+          <div class="glass-card rounded-2xl overflow-hidden">
+            <div class="px-3.5 py-2.5 border-b border-white/[0.08] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <h2 class="text-xs font-bold text-white uppercase tracking-wider">Today Report</h2>
+                <span id="today-report-date" class="text-[11px] text-slate-400"></span>
               </div>
-              <span id="chart-7d-total" class="text-[11px] font-bold text-violet-300 bg-violet-500/15 border border-violet-500/25 px-2.5 py-1 rounded-full">0.000 OMR</span>
+              <span id="today-report-badge" class="text-[10px] font-bold text-violet-300 bg-violet-500/15 border border-violet-500/25 px-2 py-0.5 rounded-full whitespace-nowrap">0 • 0.000 OMR</span>
             </div>
-            <div id="revenue-bars" class="grid grid-cols-7 gap-1.5 items-end h-40 pt-5"></div>
-          </div>
 
-          <!-- Quick Spares Balance Card -->
-          <button type="button" id="btn-home-spares" class="w-full text-left bg-[#161423] border border-white/[0.08] hover:border-violet-500/30 rounded-2xl p-4 flex items-center justify-between active:scale-[0.99] transition">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-300 shrink-0">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                </svg>
-              </div>
-              <div>
-                <p class="text-xs font-medium text-slate-400">Spares Day Book Balance</p>
-                <p class="text-base font-extrabold text-white mt-0.5"><span id="home-spares-balance">0.000</span> <span class="text-xs font-semibold text-slate-400">OMR</span></p>
-              </div>
+            <div class="pointer-events-none select-none">
+              <table class="w-full table-fixed text-left border-collapse">
+                <thead class="bg-[#1e1b2e] text-[10px] uppercase text-slate-400">
+                  <tr>
+                    <th class="w-[18%] px-2 py-2 font-semibold">Date</th>
+                    <th class="w-[29%] px-2 py-2 font-semibold">Model</th>
+                    <th class="w-[33%] px-2 py-2 font-semibold">Complaint</th>
+                    <th class="w-[20%] px-2 py-2 font-semibold text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="today-report-body" class="text-[11px] sm:text-xs divide-y divide-white/[0.06]"></tbody>
+              </table>
             </div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b86a3" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-
-          <!-- Recent 5 Services Preview -->
-          <div>
-            <div class="flex items-center justify-between mb-2.5">
-              <h2 class="text-sm font-bold text-white">Recent Services</h2>
-              <button type="button" id="btn-view-all-services" class="text-xs font-semibold text-violet-400 hover:text-violet-300">View All →</button>
-            </div>
-            <div id="home-recent-list" class="space-y-2.5"></div>
           </div>
         </section>
 
-        <!-- ==================== TAB 2: SERVICES ==================== -->
-        <section id="tab-services" class="hidden space-y-3.5">
-          <!-- Live Search Input -->
-          <div class="relative">
-            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input id="service-search" type="search" placeholder="Search model, complaint, customer, phone, IMEI..."
-              class="w-full bg-[#1e1b2e] border border-white/[0.08] rounded-2xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition" />
+        <!-- ==================== TAB 2: SERVICES (SEARCH-ONLY VIEW) ==================== -->
+        <section id="tab-services" class="hidden space-y-4">
+          <form id="service-search-form" class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="service-search-input"
+                type="text"
+                placeholder="Model, complaint, phone, IMEI, warranty, #..."
+                class="dark-field w-full rounded-2xl pl-10 pr-9 py-3 text-sm text-white placeholder:text-slate-500 transition"
+              />
+              <button
+                type="button"
+                id="btn-clear-search"
+                aria-label="Clear search"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <button
+              type="submit"
+              class="px-4 py-3 rounded-2xl bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-xs font-bold shadow-[0_6px_18px_rgba(139,92,246,0.4)] active:scale-95 transition shrink-0">
+              Search
+            </button>
+          </form>
+
+          <!-- Empty Prompt (Shown when no search query is active) -->
+          <div id="services-empty-prompt" class="glass-card rounded-3xl px-6 py-12 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-300 mx-auto">
+              <i data-lucide="search" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed max-w-[260px] mx-auto">
+              Search services, models, complaints, customer phone, IMEI, or warranty
+            </p>
           </div>
 
-          <!-- Filter Pills -->
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-            <button type="button" data-sfilter="all" class="sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-violet-600 text-white">All</button>
-            <button type="button" data-sfilter="today" class="sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-[#161423] text-slate-300 border border-white/[0.08]">Today</button>
-            <button type="button" data-sfilter="warranty" class="sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-[#161423] text-slate-300 border border-white/[0.08]">Warranty</button>
-            <button type="button" data-sfilter="active" class="sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-[#161423] text-slate-300 border border-white/[0.08]">Active</button>
+          <!-- Search Results Container -->
+          <div id="services-results-wrap" class="hidden space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <span id="services-result-count" class="text-[11px] font-semibold text-slate-400">0 results</span>
+            </div>
+            <div id="services-list" class="space-y-3"></div>
           </div>
-
-          <!-- Services List -->
-          <div id="services-list" class="space-y-3"></div>
         </section>
 
-        <!-- ==================== TAB 3: SPARES (DEALER DAY BOOK + REPORT) ==================== -->
+        <!-- ==================== TAB 3: SPARES (DEALER DAY BOOK) ==================== -->
         <section id="tab-spares" class="hidden space-y-4">
-          <!-- Summary Banner with Dealer Filter -->
+          <!-- Dealer Day Book Balance Card -->
           <div class="bg-gradient-to-br from-[#1d1734] to-[#161423] border border-violet-500/25 rounded-2xl p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
@@ -306,8 +322,8 @@
                   <span class="text-xs font-semibold text-slate-400">OMR</span>
                 </p>
               </div>
-              <select id="spares-dealer-filter" aria-label="Filter by Dealer"
-                class="custom-select bg-[#1e1b2e] border border-white/10 rounded-xl pl-3 py-1.5 text-xs text-white font-medium max-w-[145px] outline-none focus:border-violet-500">
+              <select id="spares-dealer-filter" aria-label="Filter by dealer"
+                class="dark-select dark-field rounded-xl pl-3 py-1.5 text-xs text-white font-medium max-w-[148px]">
                 <option value="all">All Dealers</option>
               </select>
             </div>
@@ -322,66 +338,16 @@
                 <p class="text-sm font-bold text-emerald-400 mt-0.5"><span id="spares-paid">0.000</span> OMR</p>
               </div>
             </div>
-
-            <!-- Dedicated Spares Report Export Trigger (Accessible to ALL logged-in users) -->
-            <button type="button" id="btn-toggle-spares-export"
-              class="w-full py-2.5 px-3.5 rounded-xl bg-violet-500/15 hover:bg-violet-500/20 border border-violet-400/30 text-violet-200 text-xs font-semibold flex items-center justify-between active:scale-[0.99] transition">
-              <span class="flex items-center gap-2">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Spares Report Export (PDF / Excel)
-              </span>
-              <svg id="spares-export-chevron" class="transition-transform duration-200" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-          </div>
-
-          <!-- Collapsible Spares Report Export Panel -->
-          <div id="spares-export-panel" class="hidden bg-[#161423] border border-violet-500/25 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold text-white uppercase tracking-wider">Download Spares Report</h3>
-              <span id="spares-exp-count" class="text-[11px] text-violet-300 font-semibold">0 entries</span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="sp-exp-from" class="block text-[11px] text-slate-400 mb-1">From Date</label>
-                <input id="sp-exp-from" type="date" class="w-full bg-[#1e1b2e] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-violet-500" />
-              </div>
-              <div>
-                <label for="sp-exp-to" class="block text-[11px] text-slate-400 mb-1">To Date</label>
-                <input id="sp-exp-to" type="date" class="w-full bg-[#1e1b2e] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-violet-500" />
-              </div>
-            </div>
-
-            <div>
-              <label for="sp-exp-dealer" class="block text-[11px] text-slate-400 mb-1">Dealer Filter (Optional)</label>
-              <select id="sp-exp-dealer" class="custom-select w-full bg-[#1e1b2e] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-violet-500">
-                <option value="all">All Dealers</option>
-              </select>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <button type="button" id="btn-sp-download-pdf"
-                class="py-2.5 rounded-full bg-gradient-to-r from-violet-400 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-1.5">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Download PDF
-              </button>
-              <button type="button" id="btn-sp-download-csv"
-                class="py-2.5 rounded-full bg-[#1e1b2e] border border-white/10 text-slate-200 text-xs font-bold active:scale-95 transition flex items-center justify-center gap-1.5">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                Excel (CSV)
-              </button>
-            </div>
           </div>
 
           <!-- Quick Entry Card -->
-          <form id="spare-form" class="bg-[#161423] border border-white/[0.08] rounded-2xl p-4 space-y-3">
+          <form id="spare-form" class="glass-card rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <h3 id="spare-form-title" class="text-sm font-bold text-white">Quick Entry</h3>
               <button type="button" id="btn-cancel-spare-edit" class="hidden text-xs text-rose-400 font-semibold">Cancel Edit</button>
             </div>
             <input type="hidden" id="spare-edit-id" value="" />
 
-            <!-- Purchase / Payment Toggle -->
             <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#0c0b13] rounded-xl border border-white/[0.08]">
               <button type="button" id="seg-purchase" class="py-2 rounded-lg text-xs font-bold bg-violet-600 text-white transition">Purchase (Bought)</button>
               <button type="button" id="seg-payment" class="py-2 rounded-lg text-xs font-bold text-slate-400 transition">Payment (Paid)</button>
@@ -390,12 +356,12 @@
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label for="spare-date" class="block text-[11px] text-slate-400 mb-1">Date</label>
-                <input id="spare-date" type="date" required class="w-full bg-[#1e1b2e] border border-white/[0.08] rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-violet-500" />
+                <input id="spare-date" type="date" required class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white" />
               </div>
               <div>
                 <label for="spare-amount" class="block text-[11px] text-slate-400 mb-1">Amount (OMR)</label>
                 <input id="spare-amount" type="number" step="0.001" min="0" required placeholder="0.000"
-                  class="w-full bg-[#1e1b2e] border border-white/[0.08] rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500 outline-none focus:border-violet-500" />
+                  class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500" />
               </div>
             </div>
 
@@ -403,194 +369,200 @@
               <div>
                 <label for="spare-dealer" class="block text-[11px] text-slate-400 mb-1">Dealer Name</label>
                 <input id="spare-dealer" type="text" list="dealer-datalist" required placeholder="Spare Zone Ruwi"
-                  class="w-full bg-[#1e1b2e] border border-white/[0.08] rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500 outline-none focus:border-violet-500" />
+                  class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500" />
                 <datalist id="dealer-datalist"></datalist>
               </div>
               <div>
                 <label for="spare-notes" class="block text-[11px] text-slate-400 mb-1">Note (Optional)</label>
                 <input id="spare-notes" type="text" placeholder="e.g. Cash / Bill #12"
-                  class="w-full bg-[#1e1b2e] border border-white/[0.08] rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500 outline-none focus:border-violet-500" />
+                  class="dark-field w-full rounded-xl px-3 py-2.5 text-xs text-white placeholder:text-slate-500" />
               </div>
             </div>
 
             <button type="submit" id="btn-save-spare"
-              class="w-full py-3 rounded-full bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-xs font-bold shadow-[0_6px_20px_rgba(139,92,246,0.38)] active:scale-[0.98] disabled:opacity-60 transition flex items-center justify-center gap-2">
-              <svg id="spare-spinner" class="hidden animate-spin-fast" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
-              </svg>
+              class="w-full py-3 rounded-full bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-xs font-bold shadow-[0_6px_22px_rgba(139,92,246,0.42)] active:scale-[0.98] disabled:opacity-60 transition flex items-center justify-center gap-2">
+              <span id="spare-spinner" class="hidden spin-fast flex items-center justify-center">
+                <i data-lucide="loader-2" class="w-4 h-4"></i>
+              </span>
               <span id="spare-btn-text">Add Entry</span>
             </button>
           </form>
 
-          <!-- Spares Entry Filter Pills -->
+          <!-- Export Spares Report (PDF Only — Accessible to All Users) -->
+          <div class="glass-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="file-down" class="w-4 h-4 text-violet-400"></i>
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Export Spares Report</h3>
+              </div>
+              <span id="spares-exp-count" class="text-[11px] font-semibold text-violet-300">0 entries</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="sp-exp-from" class="block text-[11px] text-slate-400 mb-1">From Date</label>
+                <input id="sp-exp-from" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label for="sp-exp-to" class="block text-[11px] text-slate-400 mb-1">To Date</label>
+                <input id="sp-exp-to" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sp-exp-dealer" class="block text-[11px] text-slate-400 mb-1">Dealer</label>
+              <select id="sp-exp-dealer" class="dark-select dark-field w-full rounded-xl px-3 py-2 text-xs text-white">
+                <option value="all">All Dealers</option>
+              </select>
+            </div>
+
+            <button type="button" id="btn-sp-export-pdf"
+              class="w-full py-2.5 rounded-full bg-gradient-to-r from-violet-400 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              Download PDF
+            </button>
+          </div>
+
+          <!-- Spares Filter Chips -->
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
             <button type="button" data-spfilter="all" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white">All</button>
-            <button type="button" data-spfilter="PURCHASE" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-[#161423] text-slate-300 border border-white/[0.08]">Purchases</button>
-            <button type="button" data-spfilter="PAYMENT" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-[#161423] text-slate-300 border border-white/[0.08]">Payments</button>
+            <button type="button" data-spfilter="PURCHASE" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-slate-300">Purchases</button>
+            <button type="button" data-spfilter="PAYMENT" class="spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-slate-300">Payments</button>
           </div>
 
           <!-- Spares Ledger List -->
           <div id="spares-list" class="space-y-2.5"></div>
         </section>
 
-        <!-- ==================== TAB 4: REPORTS (ADMIN ONLY) ==================== -->
+        <!-- ==================== TAB 4: REPORTS (ADMIN ONLY — PDF ONLY) ==================== -->
         <section id="tab-reports" class="hidden space-y-4">
-          <!-- Date Presets & Custom Range -->
-          <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-4 space-y-3">
+          <!-- Services Report (PDF Only) -->
+          <div class="glass-card rounded-2xl p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-white">Services Report</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">#, Date, Phone Model, Complaint, Amount (OMR)</p>
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-300">PDF</span>
+            </div>
+
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               <button type="button" data-range="today" class="range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1e1b2e] text-slate-300 whitespace-nowrap">Today</button>
-              <button type="button" data-range="week" class="range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1e1b2e] text-slate-300 whitespace-nowrap">This Week</button>
-              <button type="button" data-range="month" class="range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white whitespace-nowrap">This Month</button>
-              <button type="button" data-range="all" class="range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1e1b2e] text-slate-300 whitespace-nowrap">All Time</button>
+              <button type="button" data-range="this_month" class="range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white whitespace-nowrap">This Month</button>
+              <button type="button" data-range="last_month" class="range-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1e1b2e] text-slate-300 whitespace-nowrap">Last Month</button>
             </div>
+
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label for="rep-from" class="block text-[11px] text-slate-400 mb-1">From Date</label>
-                <input id="rep-from" type="date" class="w-full bg-[#1e1b2e] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-violet-500" />
+                <label for="rep-svc-from" class="block text-[11px] text-slate-400 mb-1">From Date</label>
+                <input id="rep-svc-from" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
               </div>
               <div>
-                <label for="rep-to" class="block text-[11px] text-slate-400 mb-1">To Date</label>
-                <input id="rep-to" type="date" class="w-full bg-[#1e1b2e] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-violet-500" />
+                <label for="rep-svc-to" class="block text-[11px] text-slate-400 mb-1">To Date</label>
+                <input id="rep-svc-to" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
               </div>
             </div>
+
+            <div class="grid grid-cols-2 gap-2.5 bg-[#0c0b13]/70 rounded-xl p-3 border border-white/[0.06]">
+              <div>
+                <p class="text-[10px] text-slate-400">Matched Services</p>
+                <p id="rep-svc-count" class="text-base font-extrabold text-white mt-0.5">0</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] text-violet-300">Total Revenue</p>
+                <p class="text-base font-extrabold text-violet-300 mt-0.5"><span id="rep-svc-revenue">0.000</span> <span class="text-[10px] font-semibold text-slate-400">OMR</span></p>
+              </div>
+            </div>
+
+            <button type="button" id="btn-rep-svc-pdf"
+              class="w-full py-3 rounded-full bg-gradient-to-r from-violet-400 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Download Services PDF
+            </button>
           </div>
 
-          <!-- Live Totals Summary -->
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-3">
-              <p class="text-[10px] text-slate-400">Services</p>
-              <p id="rep-tot-svc-count" class="text-base font-extrabold text-white mt-0.5">0</p>
-            </div>
-            <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-3">
-              <p class="text-[10px] text-slate-400">Revenue (OMR)</p>
-              <p id="rep-tot-svc-rev" class="text-sm font-extrabold text-violet-300 mt-0.5">0.000</p>
-            </div>
-            <div class="bg-[#161423] border border-violet-500/25 rounded-2xl p-3">
-              <p class="text-[10px] text-violet-300">Benefit (OMR)</p>
-              <p id="rep-tot-svc-ben" class="text-sm font-extrabold text-emerald-400 mt-0.5">0.000</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-3">
-              <p class="text-[10px] text-slate-400">Purchased</p>
-              <p id="rep-tot-sp-purch" class="text-sm font-extrabold text-amber-300 mt-0.5">0.000</p>
-            </div>
-            <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-3">
-              <p class="text-[10px] text-slate-400">Paid</p>
-              <p id="rep-tot-sp-paid" class="text-sm font-extrabold text-emerald-400 mt-0.5">0.000</p>
-            </div>
-            <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-3">
-              <p class="text-[10px] text-slate-400">Spares Bal</p>
-              <p id="rep-tot-sp-bal" class="text-sm font-extrabold text-white mt-0.5">0.000</p>
-            </div>
-          </div>
-
-          <!-- Service Report Card -->
-          <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-4 space-y-3.5">
+          <!-- Spares Report (PDF Only) -->
+          <div class="glass-card rounded-2xl p-4 space-y-3.5">
             <div class="flex items-center justify-between">
               <div>
-                <h3 class="text-sm font-bold text-white">Service Report</h3>
-                <p id="rep-svc-sub" class="text-[11px] text-slate-400">0 services in selected range</p>
+                <h3 class="text-sm font-bold text-white">Spares Report</h3>
+                <p id="rep-sp-summary" class="text-[11px] text-slate-400 mt-0.5">0 entries</p>
               </div>
-              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-300">PDF / CSV</span>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300">PDF</span>
             </div>
-
-            <!-- Include Benefit Column Toggle (Default Checked) -->
-            <label for="rep-include-benefit" class="flex items-center justify-between py-2 px-3 rounded-xl bg-[#1e1b2e]/80 border border-white/[0.06] cursor-pointer">
-              <div>
-                <p class="text-xs font-semibold text-white">Include Benefit Column</p>
-                <p class="text-[10px] text-slate-400">Turn OFF for a clean shop/customer report</p>
-              </div>
-              <div class="relative inline-flex items-center">
-                <input type="checkbox" id="rep-include-benefit" checked class="sr-only peer" />
-                <div class="w-11 h-6 bg-[#2b2740] border border-white/10 rounded-full peer peer-checked:bg-gradient-to-r peer-checked:from-violet-400 peer-checked:to-purple-600 transition-all after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
-              </div>
-            </label>
 
             <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" id="btn-rep-svc-pdf"
-                class="py-3 rounded-full bg-gradient-to-r from-violet-400 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-1.5">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Download PDF
-              </button>
-              <button type="button" id="btn-rep-svc-csv"
-                class="py-3 rounded-full bg-[#1e1b2e] border border-white/10 text-slate-200 text-xs font-bold active:scale-95 transition flex items-center justify-center gap-1.5">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                Excel (CSV)
-              </button>
-            </div>
-          </div>
-
-          <!-- Spares Report Card (Admin Reports Tab) -->
-          <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-4 space-y-3.5">
-            <div class="flex items-center justify-between">
               <div>
-                <h3 class="text-sm font-bold text-white">Spares Day Book Report</h3>
-                <p id="rep-sp-sub" class="text-[11px] text-slate-400">0 entries in selected range</p>
+                <label for="rep-sp-from" class="block text-[11px] text-slate-400 mb-1">From Date</label>
+                <input id="rep-sp-from" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
               </div>
-              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300">PDF / CSV</span>
+              <div>
+                <label for="rep-sp-to" class="block text-[11px] text-slate-400 mb-1">To Date</label>
+                <input id="rep-sp-to" type="date" class="dark-field w-full rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
             </div>
 
             <div>
               <label for="rep-sp-dealer" class="block text-[11px] text-slate-400 mb-1">Dealer Filter</label>
-              <select id="rep-sp-dealer" class="custom-select w-full bg-[#1e1b2e] border border-white/[0.08] rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-violet-500">
+              <select id="rep-sp-dealer" class="dark-select dark-field w-full rounded-xl px-3 py-2 text-xs text-white">
                 <option value="all">All Dealers</option>
               </select>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" id="btn-rep-sp-pdf"
-                class="py-3 rounded-full bg-gradient-to-r from-violet-400 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-1.5">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Download PDF
-              </button>
-              <button type="button" id="btn-rep-sp-csv"
-                class="py-3 rounded-full bg-[#1e1b2e] border border-white/10 text-slate-200 text-xs font-bold active:scale-95 transition flex items-center justify-center gap-1.5">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                Excel (CSV)
-              </button>
+            <div class="grid grid-cols-3 gap-2 text-center bg-[#0c0b13]/70 rounded-xl p-2.5 border border-white/[0.06]">
+              <div>
+                <p class="text-[10px] text-slate-400">Purchased</p>
+                <p id="rep-sp-purch" class="text-xs font-bold text-amber-300 mt-0.5">0.000</p>
+              </div>
+              <div>
+                <p class="text-[10px] text-slate-400">Paid</p>
+                <p id="rep-sp-paid" class="text-xs font-bold text-emerald-400 mt-0.5">0.000</p>
+              </div>
+              <div>
+                <p class="text-[10px] text-slate-400">Balance</p>
+                <p id="rep-sp-bal" class="text-xs font-bold text-white mt-0.5">0.000</p>
+              </div>
             </div>
+
+            <button type="button" id="btn-rep-sp-pdf"
+              class="w-full py-3 rounded-full bg-gradient-to-r from-violet-400 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/30 active:scale-95 transition flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Download Spares PDF
+            </button>
           </div>
         </section>
 
       </main>
 
-      <!-- ==================== FLOATING BOTTOM NAVIGATION ==================== -->
+      <!-- ==================== FLOATING FROSTED BOTTOM NAVIGATION ==================== -->
       <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] px-3.5 pb-[calc(12px+env(safe-area-inset-bottom))] z-40 pointer-events-none">
-        <nav aria-label="Main Navigation"
-          class="pointer-events-auto bg-[#161423]/90 backdrop-blur-xl border border-white/10 rounded-full h-16 px-2 shadow-[0_14px_38px_rgba(0,0,0,0.65)] flex items-center justify-between">
+        <nav aria-label="Primary Navigation"
+          class="pointer-events-auto bg-[#161423]/88 backdrop-blur-xl border border-white/10 rounded-full h-16 px-2 shadow-[0_14px_38px_rgba(0,0,0,0.68)] flex items-center justify-between">
 
-          <!-- Left Nav Items -->
           <div class="flex-1 flex items-center justify-around">
             <button type="button" data-tab="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[11px] font-medium text-violet-400 active:scale-90 transition">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              <i data-lucide="home" class="w-5 h-5"></i>
               <span>Home</span>
             </button>
             <button type="button" data-tab="services" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[11px] font-medium text-slate-400 active:scale-90 transition">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              <i data-lucide="wrench" class="w-5 h-5"></i>
               <span>Services</span>
             </button>
           </div>
 
-          <!-- Elevated Glowing Purple Center + Button -->
           <button type="button" id="btn-fab-add" aria-label="New Service"
-            class="w-14 h-14 -mt-5 mx-1 rounded-full bg-gradient-to-br from-violet-400 via-violet-500 to-purple-700 text-white flex items-center justify-center border-[3px] border-[#0c0b13] shadow-[0_0_26px_rgba(139,92,246,0.72),0_8px_18px_rgba(0,0,0,0.5)] active:scale-90 transition shrink-0">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
+            class="w-14 h-14 -mt-5 mx-1 rounded-full bg-gradient-to-br from-violet-400 via-violet-500 to-purple-700 text-white flex items-center justify-center border-[3px] border-[#0c0b13] shadow-[0_0_28px_rgba(139,92,246,0.75),0_8px_18px_rgba(0,0,0,0.5)] active:scale-90 transition shrink-0">
+            <i data-lucide="plus" class="w-7 h-7 stroke-[2.6]"></i>
           </button>
 
-          <!-- Right Nav Items -->
           <div class="flex-1 flex items-center justify-around">
             <button type="button" data-tab="spares" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[11px] font-medium text-slate-400 active:scale-90 transition">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              <i data-lucide="package" class="w-5 h-5"></i>
               <span>Spares</span>
             </button>
-            <!-- Reports tab shown ONLY for Admin -->
+            <!-- Reports tab visible ONLY to Admin -->
             <button type="button" data-tab="reports" id="nav-reports-btn" class="nav-btn hidden flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[11px] font-medium text-slate-400 active:scale-90 transition">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
               <span>Reports</span>
             </button>
           </div>
@@ -599,14 +571,14 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: NEW / EDIT SERVICE ==================== -->
+  <!-- ==================== MODAL: NEW / EDIT SERVICE (NO BENEFIT FIELD) ==================== -->
   <div id="service-modal" class="fixed inset-0 z-[60] bg-[#05040a]/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full max-w-[480px] max-h-[92dvh] overflow-y-auto bg-[#12101d] border-t sm:border border-white/10 rounded-t-[28px] sm:rounded-[28px] px-5 pt-5 pb-[calc(24px+env(safe-area-inset-bottom))] shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h2 id="svc-modal-title" class="text-lg font-bold text-white">New Service</h2>
         <button type="button" id="close-svc-modal" aria-label="Close modal"
-          class="w-9 h-9 rounded-full bg-[#1e1b2e] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white active:scale-90 transition">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          class="w-9 h-9 rounded-full dark-field flex items-center justify-center text-slate-300 hover:text-white active:scale-90 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
@@ -615,103 +587,89 @@
 
         <div>
           <label for="svc-date" class="block text-xs text-slate-400 mb-1.5">Date</label>
-          <input id="svc-date" type="date" required
-            class="w-full bg-[#1e1b2e] border border-white/[0.09] rounded-2xl px-3.5 py-3 text-sm text-white outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20" />
+          <input id="svc-date" type="date" required class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white" />
         </div>
 
         <div>
-          <label for="svc-model" class="block text-xs text-slate-400 mb-1.5">Phone Model</label>
+          <label for="svc-model" class="block text-xs text-slate-400 mb-1.5">Phone model</label>
           <input id="svc-model" type="text" required placeholder="e.g. Samsung A14"
-            class="w-full bg-[#1e1b2e] border border-white/[0.09] rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20" />
+            class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
         </div>
 
         <div>
           <label for="svc-complaint" class="block text-xs text-slate-400 mb-1.5">Complaint</label>
           <input id="svc-complaint" type="text" required placeholder="e.g. Display broken"
-            class="w-full bg-[#1e1b2e] border border-white/[0.09] rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20" />
+            class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
         </div>
 
-        <div id="svc-money-grid" class="grid grid-cols-1 gap-3">
-          <div>
-            <label for="svc-amount" class="block text-xs text-slate-400 mb-1.5">Amount (OMR)</label>
-            <input id="svc-amount" type="number" step="0.001" min="0" required placeholder="0.000"
-              class="w-full bg-[#1e1b2e] border border-white/[0.09] rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20" />
-          </div>
-          <!-- Admin-Only Benefit Input -->
-          <div id="svc-benefit-wrap" class="hidden">
-            <label for="svc-benefit" class="block text-xs text-violet-300 mb-1.5">Benefit (OMR)</label>
-            <input id="svc-benefit" type="number" step="0.001" min="0" placeholder="0.000"
-              class="w-full bg-[#1e1b2e] border border-violet-500/35 rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-500/20" />
-          </div>
+        <div>
+          <label for="svc-amount" class="block text-xs text-slate-400 mb-1.5">Amount (OMR)</label>
+          <input id="svc-amount" type="number" step="0.001" min="0" required placeholder="0.000"
+            class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
         </div>
 
-        <!-- Included Warranty Sliding Toggle -->
+        <!-- Included Warranty Sliding Toggle Switch -->
         <label for="svc-warranty-toggle" class="flex items-center justify-between py-2 px-1 cursor-pointer select-none">
           <span class="text-sm font-semibold text-white">Included Warranty</span>
           <div class="relative inline-flex items-center">
             <input type="checkbox" id="svc-warranty-toggle" class="sr-only peer" />
-            <div class="w-12 h-7 bg-[#2b2740] border border-white/10 rounded-full peer peer-checked:bg-gradient-to-r peer-checked:from-violet-400 peer-checked:to-purple-600 peer-checked:shadow-[0_0_16px_rgba(139,92,246,0.55)] transition-all after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow after:transition-all peer-checked:after:translate-x-5"></div>
+            <div class="w-12 h-7 bg-[#2b2740] border border-white/10 rounded-full peer peer-checked:bg-gradient-to-r peer-checked:from-violet-400 peer-checked:to-purple-600 peer-checked:shadow-[0_0_16px_rgba(139,92,246,0.58)] transition-all after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow after:transition-all peer-checked:after:translate-x-5"></div>
           </div>
         </label>
 
-        <!-- Smooth Expandable Warranty Details -->
+        <!-- Conditional Warranty Fields -->
         <div id="warranty-expand-wrap" class="grid grid-rows-[0fr] opacity-0 transition-all duration-300 ease-out">
           <div class="overflow-hidden">
             <div class="space-y-3 pt-1 pb-1">
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label for="svc-w-duration" class="block text-xs text-slate-400 mb-1.5">Warranty Duration</label>
-                  <select id="svc-w-duration"
-                    class="custom-select w-full bg-[#1e1b2e] border border-white/[0.09] rounded-2xl pl-3.5 py-3 text-xs text-white outline-none focus:border-violet-500">
-                    <option value="7 Days">7 Days</option>
-                    <option value="15 Days">15 Days</option>
+                  <label for="svc-w-duration" class="block text-xs text-slate-400 mb-1.5">Warranty duration</label>
+                  <select id="svc-w-duration" class="dark-select dark-field w-full rounded-2xl pl-3.5 py-3 text-xs text-white">
                     <option value="1 Month">1 Month</option>
-                    <option value="2 Months">2 Months</option>
                     <option value="3 Months" selected>3 Months</option>
                     <option value="6 Months">6 Months</option>
-                    <option value="1 Year">1 Year</option>
+                    <option value="12 Months">12 Months</option>
+                    <option value="Custom">Custom</option>
                   </select>
                 </div>
                 <div>
-                  <label for="svc-w-expiry" class="block text-xs text-slate-400 mb-1.5">Warranty Expiry</label>
-                  <input id="svc-w-expiry" type="date"
-                    class="w-full bg-[#1e1b2e] border border-white/[0.09] rounded-2xl px-3 py-3 text-xs text-white outline-none focus:border-violet-500" />
+                  <label for="svc-w-expiry" class="block text-xs text-slate-400 mb-1.5">Warranty expiry</label>
+                  <input id="svc-w-expiry" type="date" class="dark-field w-full rounded-2xl px-3 py-3 text-xs text-white" />
                 </div>
               </div>
 
               <div>
-                <label for="svc-cust-name" class="block text-xs text-slate-400 mb-1.5">Customer Name</label>
+                <label for="svc-cust-name" class="block text-xs text-slate-400 mb-1.5">Customer name</label>
                 <input id="svc-cust-name" type="text" placeholder="e.g. Mohammed Al Balushi"
-                  class="w-full bg-[#1e1b2e] border border-white/[0.09] rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-violet-500" />
+                  class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
               </div>
 
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label for="svc-cust-phone" class="block text-xs text-slate-400 mb-1.5">Customer Phone</label>
+                  <label for="svc-cust-phone" class="block text-xs text-slate-400 mb-1.5">Customer phone</label>
                   <input id="svc-cust-phone" type="tel" placeholder="+968 9XXX XXXX"
-                    class="w-full bg-[#1e1b2e] border border-white/[0.09] rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500 outline-none focus:border-violet-500" />
+                    class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white placeholder:text-slate-500" />
                 </div>
                 <div>
                   <label for="svc-imei" class="block text-xs text-slate-400 mb-1.5">IMEI Last 4</label>
                   <input id="svc-imei" type="text" maxlength="4" placeholder="e.g. 4821"
-                    class="w-full bg-[#1e1b2e] border border-white/[0.09] rounded-2xl px-3.5 py-3 text-sm text-white uppercase placeholder:text-slate-500 outline-none focus:border-violet-500" />
+                    class="dark-field w-full rounded-2xl px-3.5 py-3 text-sm text-white uppercase placeholder:text-slate-500" />
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Save & Cancel Pill Buttons -->
         <div class="flex items-center gap-3 pt-3">
           <button type="submit" id="btn-svc-save"
             class="flex-1 py-3.5 rounded-full bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-sm font-bold shadow-[0_6px_22px_rgba(139,92,246,0.45)] active:scale-[0.98] disabled:opacity-60 transition flex items-center justify-center gap-2">
-            <svg id="svc-spinner" class="hidden animate-spin-fast" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
-            </svg>
-            <span id="svc-btn-text">Save</span>
+            <span id="svc-spinner" class="hidden spin-fast flex items-center justify-center">
+              <i data-lucide="loader-2" class="w-4 h-4"></i>
+            </span>
+            <span id="svc-btn-text">Save &amp; Sync</span>
           </button>
           <button type="button" id="btn-svc-cancel"
-            class="flex-1 py-3.5 rounded-full bg-[#1e1b2e] border border-white/10 text-slate-200 text-sm font-semibold active:scale-[0.98] transition">
+            class="flex-1 py-3.5 rounded-full dark-field text-slate-200 text-sm font-semibold active:scale-[0.98] transition">
             Cancel
           </button>
         </div>
@@ -719,108 +677,69 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: SETTINGS ==================== -->
-  <div id="settings-modal" class="fixed inset-0 z-[60] bg-[#05040a]/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full max-w-[480px] bg-[#12101d] border-t sm:border border-white/10 rounded-t-[28px] sm:rounded-[28px] px-5 pt-5 pb-[calc(24px+env(safe-area-inset-bottom))] space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-white">Settings</h2>
-        <button type="button" id="close-settings-modal" aria-label="Close settings"
-          class="w-8 h-8 rounded-full bg-[#1e1b2e] flex items-center justify-center text-slate-300 hover:text-white transition">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-
-      <!-- Sync Status Info Card (No URL, No Role Label) -->
-      <div class="bg-[#1e1b2e] border border-white/[0.07] rounded-2xl p-4 flex items-center justify-between">
-        <div>
-          <p class="text-[11px] text-slate-400">Cloud Sync Status</p>
-          <p id="settings-sync-info" class="text-sm font-bold text-white mt-0.5">Connected</p>
-        </div>
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.7)]"></span>
-      </div>
-
-      <div class="space-y-2.5">
-        <button type="button" id="btn-set-sync"
-          class="w-full py-3.5 rounded-full bg-gradient-to-r from-violet-400 via-violet-500 to-purple-600 text-white text-sm font-bold shadow-[0_6px_20px_rgba(139,92,246,0.4)] active:scale-[0.98] transition flex items-center justify-center gap-2">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <polyline points="1 20 1 14 7 14"></polyline>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-          </svg>
-          Sync Now
-        </button>
-
-        <button type="button" id="btn-logout"
-          class="w-full py-3.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 text-sm font-bold active:scale-[0.98] transition flex items-center justify-center gap-2">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-            <polyline points="16 17 21 12 16 7"></polyline>
-            <line x1="21" y1="12" x2="9" y2="12"></line>
-          </svg>
-          Logout
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== MODAL: CONFIRM DELETE ==================== -->
   <div id="confirm-modal" class="fixed inset-0 z-[70] bg-[#05040a]/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full max-w-[440px] bg-[#12101d] border-t sm:border border-white/10 rounded-t-[28px] sm:rounded-[28px] px-5 pt-5 pb-[calc(24px+env(safe-area-inset-bottom))] space-y-4 shadow-2xl">
       <h3 id="confirm-title" class="text-base font-bold text-white">Confirm Delete</h3>
-      <p id="confirm-desc" class="text-xs text-slate-300 leading-relaxed">Are you sure you want to permanently delete this record?</p>
+      <p id="confirm-desc" class="text-xs text-slate-300 leading-relaxed">Are you sure you want to permanently delete this entry?</p>
       <div class="flex items-center gap-3 pt-1">
         <button type="button" id="btn-confirm-yes" class="flex-1 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold active:scale-95 transition">Delete</button>
-        <button type="button" id="btn-confirm-no" class="flex-1 py-3 rounded-full bg-[#1e1b2e] border border-white/10 text-slate-200 text-xs font-bold active:scale-95 transition">Cancel</button>
+        <button type="button" id="btn-confirm-no" class="flex-1 py-3 rounded-full dark-field text-slate-200 text-xs font-bold active:scale-95 transition">Cancel</button>
       </div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // HARDCODED GOOGLE APPS SCRIPT WEB APP URL
+    // HARDCODED GOOGLE APPS SCRIPT 2-WAY SYNC URL
     // =========================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwQlSGOPkwcpxDLM1ri69sQCFAjcpjlHgI1ZcyXEC7XczOskqLQzxROwB0V9WMqoynZBg/exec";
 
     (() => {
-      // ==================== STORAGE KEYS & STATE ====================
       const STORAGE = {
-        PIN: 'myphone_wb_v2_pin',
-        ROLE: 'myphone_wb_v2_role',
-        CACHE: 'myphone_wb_v2_cache',
-        SYNC_AT: 'myphone_wb_v2_sync_at',
-        DEALER: 'myphone_wb_v2_dealer'
+        PIN: 'myphone_wb_pin',
+        ROLE: 'myphone_wb_role',
+        CACHE: 'myphone_wb_cache',
+        SYNC_AT: 'myphone_wb_sync_at',
+        DEALER: 'myphone_wb_default_dealer'
       };
 
       const state = {
         pin: '',
-        role: null, // 'admin' or restricted access
+        role: null,
         defaultDealer: 'Spare Zone Ruwi',
         services: [],
         spares: [],
         activeTab: 'home',
-        serviceFilter: 'all',
-        serviceSearch: '',
+        activeSearchQuery: '',
         spareFormType: 'PURCHASE',
         spareFilter: 'all',
         spareDealerFilter: 'all',
-        reportRange: 'month',
+        reportRange: 'this_month',
+        editingExistingBenefit: '',
         confirmCallback: null
       };
 
-      // ==================== SAFE STORAGE & HELPERS ====================
       const $ = (id) => document.getElementById(id);
 
-      function lsGet(k, fallback = '') {
-        try { return localStorage.getItem(k) || fallback; } catch (_) { return fallback; }
+      // ==================== SAFE STORAGE & UTILITIES ====================
+      function lsGet(key, fallback = '') {
+        try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; }
       }
-      function lsSet(k, v) {
-        try { localStorage.setItem(k, v); } catch (_) {}
+      function lsSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (_) {}
       }
-      function lsRemove(k) {
-        try { localStorage.removeItem(k); } catch (_) {}
+      function lsRemove(key) {
+        try { localStorage.removeItem(key); } catch (_) {}
       }
 
       const isAdmin = () => state.role === 'admin';
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
 
       function formatOMR(val) {
         const n = parseFloat(val);
@@ -832,25 +751,25 @@
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
-      function offsetDaysISO(days) {
-        const d = new Date();
-        d.setDate(d.getDate() + days);
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      function lastMonthBounds() {
+        const now = new Date();
+        const first = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        const last = new Date(now.getFullYear(), now.getMonth(), 0);
+        const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        return { from: fmt(first), to: fmt(last) };
       }
 
-      // Normalize any date format into YYYY-MM-DD for consistent sorting/filtering
       function normalizeISO(raw) {
         if (!raw) return '';
         const s = String(raw).trim();
         if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-        const isoPrefix = s.match(/^(\d{4}-\d{2}-\d{2})/);
-        if (isoPrefix) return isoPrefix[1];
-        const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-        if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+        const isoMatch = s.match(/^(\d{4}-\d{2}-\d{2})/);
+        if (isoMatch) return isoMatch[1];
+        const dmyMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+        if (dmyMatch) return `${dmyMatch[3]}-${dmyMatch[2].padStart(2, '0')}-${dmyMatch[1].padStart(2, '0')}`;
         return s;
       }
 
-      // Format YYYY-MM-DD into DD/MM/YYYY for UI & reports
       function formatDDMMYYYY(raw) {
         const iso = normalizeISO(raw);
         if (!iso) return '-';
@@ -859,20 +778,25 @@
         return `${parts[2]}/${parts[1]}/${parts[0]}`;
       }
 
+      function formatDDMMYY(raw) {
+        const iso = normalizeISO(raw);
+        if (!iso) return '-';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return `${parts[2]}/${parts[1]}/${parts[0].slice(-2)}`;
+      }
+
       function calcExpiryDate(startISO, durationStr) {
-        if (!startISO) return '';
+        if (!startISO || durationStr === 'Custom') return '';
         const parts = startISO.split('-');
         if (parts.length !== 3) return '';
         const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
         if (isNaN(d.getTime())) return '';
         switch (durationStr) {
-          case '7 Days': d.setDate(d.getDate() + 7); break;
-          case '15 Days': d.setDate(d.getDate() + 15); break;
           case '1 Month': d.setMonth(d.getMonth() + 1); break;
-          case '2 Months': d.setMonth(d.getMonth() + 2); break;
           case '3 Months': d.setMonth(d.getMonth() + 3); break;
           case '6 Months': d.setMonth(d.getMonth() + 6); break;
-          case '1 Year': d.setFullYear(d.getFullYear() + 1); break;
+          case '12 Months': d.setFullYear(d.getFullYear() + 1); break;
           default: d.setMonth(d.getMonth() + 3);
         }
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -910,14 +834,15 @@
         box.classList.remove('border-rose-500/50', 'border-emerald-500/50', 'border-violet-400/35');
         if (type === 'error') {
           box.classList.add('border-rose-500/50');
-          icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
+          icon.innerHTML = `<i data-lucide="x-circle" class="w-4 h-4 text-rose-400"></i>`;
         } else if (type === 'success') {
           box.classList.add('border-emerald-500/50');
-          icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+          icon.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>`;
         } else {
           box.classList.add('border-violet-400/35');
-          icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+          icon.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-violet-400"></i>`;
         }
+        refreshIcons();
 
         box.classList.remove('-translate-y-24', 'opacity-0');
         box.classList.add('translate-y-0', 'opacity-100');
@@ -950,14 +875,14 @@
         state.confirmCallback = null;
       }
 
-      // ==================== 2-WAY APPS SCRIPT API ====================
+      // ==================== GOOGLE APPS SCRIPT 2-WAY API ====================
       async function apiCall(payload) {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ pin: state.pin, ...payload })
         });
-        if (!res.ok) throw new Error(`Server error (${res.status})`);
+        if (!res.ok) throw new Error(`Connection error (${res.status})`);
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Request failed');
         return json;
@@ -968,7 +893,6 @@
         const timeStr = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
         lsSet(STORAGE.SYNC_AT, timeStr);
         $('sync-status-text').textContent = `Synced at ${timeStr}`;
-        $('settings-sync-info').textContent = `Last synced at ${timeStr}`;
       }
 
       function loadCache() {
@@ -980,21 +904,18 @@
             state.spares = Array.isArray(parsed.spares) ? parsed.spares : [];
           }
           const lastSync = lsGet(STORAGE.SYNC_AT);
-          if (lastSync) {
-            $('sync-status-text').textContent = `Synced at ${lastSync}`;
-            $('settings-sync-info').textContent = `Last synced at ${lastSync}`;
-          }
+          if (lastSync) $('sync-status-text').textContent = `Synced at ${lastSync}`;
         } catch (_) {}
       }
 
       async function syncData(silent = false) {
-        const icon = $('sync-icon');
-        icon.classList.add('animate-spin-fast');
+        $('sync-icon-wrap').classList.add('spin-fast');
         $('sync-status-text').textContent = 'Syncing...';
         try {
           const res = await apiCall({ action: 'getData' });
           state.role = res.role;
           lsSet(STORAGE.ROLE, state.role);
+
           state.services = (Array.isArray(res.services) ? res.services : []).map((s) => ({
             ...s,
             date: normalizeISO(s.date),
@@ -1005,10 +926,11 @@
             date: normalizeISO(x.date),
             type: String(x.type || 'PURCHASE').toUpperCase()
           }));
+
           saveCache();
           applyRolePermissions();
           renderAll();
-          if (!silent) showToast('Synced with cloud', 'success');
+          if (!silent) showToast('Synced successfully', 'success');
         } catch (err) {
           const lastSync = lsGet(STORAGE.SYNC_AT);
           $('sync-status-text').textContent = lastSync ? `Cached • ${lastSync}` : 'Offline';
@@ -1019,11 +941,11 @@
           }
           showToast(err.message || 'Sync failed', 'error');
         } finally {
-          icon.classList.remove('animate-spin-fast');
+          $('sync-icon-wrap').classList.remove('spin-fast');
         }
       }
 
-      // ==================== AUTH & ROLE PERMISSIONS ====================
+      // ==================== AUTH & ROLE VISIBILITY ====================
       function showLoginError(msg) {
         const el = $('login-error');
         if (!msg) {
@@ -1037,12 +959,8 @@
 
       function applyRolePermissions() {
         const admin = isAdmin();
-        // ADMIN badge shown ONLY when role === "admin"
         $('admin-badge').classList.toggle('hidden', !admin);
-        // Reports tab and Home Benefit card shown ONLY for Admin
         $('nav-reports-btn').classList.toggle('hidden', !admin);
-        $('home-benefit-card').classList.toggle('hidden', !admin);
-
         if (!admin && state.activeTab === 'reports') {
           switchTab('home');
         }
@@ -1064,7 +982,9 @@
         state.role = null;
         state.services = [];
         state.spares = [];
-        hideModal('settings-modal');
+        state.activeSearchQuery = '';
+        $('service-search-input').value = '';
+        $('btn-clear-search').classList.add('hidden');
         $('main-app').classList.add('hidden');
         $('login-screen').classList.remove('hidden');
         $('login-pin').value = '';
@@ -1072,7 +992,7 @@
         if (notify) showToast('Logged out', 'info');
       }
 
-      // ==================== TAB NAVIGATION ====================
+      // ==================== NAVIGATION ====================
       function switchTab(tabName) {
         if (tabName === 'reports' && !isAdmin()) return;
         state.activeTab = tabName;
@@ -1088,163 +1008,147 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // ==================== RENDER: HOME DASHBOARD ====================
+      // ==================== RENDER: HOME ====================
       function renderHome() {
         const today = todayISO();
         const curMonth = today.slice(0, 7);
 
-        const todayServices = state.services.filter((s) => s.date === today);
+        const todayServices = state.services
+          .filter((s) => s.date === today)
+          .sort((a, b) => Number(b.no) - Number(a.no));
         const todayRev = todayServices.reduce((sum, s) => sum + (parseFloat(s.amount) || 0), 0);
-        const activeW = state.services.filter((s) => getWarrantyStatus(s).active).length;
+
+        const monthRev = state.services
+          .filter((s) => String(s.date || '').startsWith(curMonth))
+          .reduce((sum, s) => sum + (parseFloat(s.amount) || 0), 0);
 
         $('kpi-today-count').textContent = todayServices.length;
         $('kpi-today-revenue').textContent = formatOMR(todayRev);
-        $('kpi-total-count').textContent = state.services.length;
-        $('kpi-active-warranties').textContent = activeW;
+        $('kpi-month-revenue').textContent = formatOMR(monthRev);
+        $('kpi-total-services').textContent = state.services.length;
 
-        if (isAdmin()) {
-          const todayBen = todayServices.reduce((sum, s) => sum + (parseFloat(s.benefit) || 0), 0);
-          const monthBen = state.services
-            .filter((s) => String(s.date || '').startsWith(curMonth))
-            .reduce((sum, s) => sum + (parseFloat(s.benefit) || 0), 0);
-          $('kpi-today-benefit').textContent = formatOMR(todayBen);
-          $('kpi-month-benefit').textContent = formatOMR(monthBen);
-        }
-
-        // Quick Spares Balance
-        const spPurch = state.spares.filter((x) => x.type === 'PURCHASE').reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
-        const spPaid = state.spares.filter((x) => x.type === 'PAYMENT').reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
-        $('home-spares-balance').textContent = formatOMR(spPurch - spPaid);
-
-        // 7-Day Visual Bar Chart
-        render7DayBars();
-
-        // Recent 5 Services Preview
-        const sorted = [...state.services].sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.no) - Number(a.no));
-        const recent = sorted.slice(0, 5);
-        const recentWrap = $('home-recent-list');
-        if (!recent.length) {
-          recentWrap.innerHTML = `<div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-6 text-center text-xs text-slate-400">No services yet. Tap <span class="text-violet-400 font-bold">+</span> to add your first service.</div>`;
-        } else {
-          recentWrap.innerHTML = recent.map((s) => {
-            const ws = getWarrantyStatus(s);
-            const wBadge = ws.has
-              ? (ws.active
-                  ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Active</span>`
-                  : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/25">Expired</span>`)
-              : '';
-            const benBadge = isAdmin() && s.benefit !== '' && s.benefit !== undefined
-              ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300">+${formatOMR(s.benefit)}</span>`
-              : '';
-            return `
-              <div onclick="window.__editService(${s.no})" class="bg-[#161423] border border-white/[0.08] hover:border-violet-500/30 rounded-2xl p-3.5 cursor-pointer active:scale-[0.99] transition">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
-                      <span class="font-bold text-violet-400">#${s.no}</span>
-                      <span>•</span>
-                      <span>${formatDDMMYYYY(s.date)}</span>
-                    </div>
-                    <h3 class="text-sm font-bold text-white truncate mt-0.5">${escHtml(s.model)}</h3>
-                    <p class="text-xs text-slate-400 truncate">${escHtml(s.complaint)}</p>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <p class="text-sm font-extrabold text-white">${formatOMR(s.amount)}</p>
-                    <p class="text-[10px] text-slate-500">OMR</p>
-                  </div>
-                </div>
-                ${(wBadge || benBadge) ? `<div class="flex items-center gap-1.5 mt-2 flex-wrap">${wBadge}${benBadge}</div>` : ''}
-              </div>
-            `;
-          }).join('');
-        }
+        renderMonthlyBars();
+        renderTodayReport(today, todayServices, todayRev);
       }
 
-      function render7DayBars() {
-        const days = [];
+      function renderMonthlyBars() {
+        const now = new Date();
+        const months = [];
         let maxVal = 0;
-        let weekTotal = 0;
+        let sixMonthTotal = 0;
 
-        for (let i = 6; i >= 0; i--) {
-          const iso = offsetDaysISO(-i);
-          const d = new Date(iso + 'T00:00:00');
-          const dayLabel = d.toLocaleDateString('en-GB', { weekday: 'short' });
-          const sum = state.services
-            .filter((s) => s.date === iso)
-            .reduce((acc, s) => acc + (parseFloat(s.amount) || 0), 0);
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+          const label = d.toLocaleDateString('en-GB', { month: 'short' });
+          const fullLabel = d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+          const matched = state.services.filter((s) => String(s.date || '').startsWith(ym));
+          const sum = matched.reduce((acc, s) => acc + (parseFloat(s.amount) || 0), 0);
           if (sum > maxVal) maxVal = sum;
-          weekTotal += sum;
-          days.push({ iso, dayLabel, sum, isToday: i === 0 });
+          sixMonthTotal += sum;
+          months.push({ ym, label, fullLabel, sum, count: matched.length, isCurrent: i === 0 });
         }
 
-        $('chart-7d-total').textContent = `${formatOMR(weekTotal)} OMR`;
+        $('monthly-chart-total').textContent = `${formatOMR(sixMonthTotal)} OMR`;
         const safeMax = maxVal > 0 ? maxVal : 1;
 
-        $('revenue-bars').innerHTML = days.map((d) => {
-          const pct = d.sum > 0 ? Math.max(12, Math.round((d.sum / safeMax) * 100)) : 4;
-          const shortVal = d.sum > 0 ? (d.sum >= 100 ? d.sum.toFixed(0) : d.sum.toFixed(1)) : '0';
-          const barGrad = d.isToday
-            ? 'bg-gradient-to-t from-violet-600 via-violet-400 to-fuchsia-300 shadow-[0_0_16px_rgba(167,139,250,0.45)]'
-            : (d.sum > 0 ? 'bg-gradient-to-t from-violet-700/80 to-violet-400/85' : 'bg-white/[0.06]');
+        $('monthly-bars').innerHTML = months.map((m) => {
+          const pct = m.sum > 0 ? Math.max(14, Math.round((m.sum / safeMax) * 100)) : 5;
+          const topLabel = m.sum > 0 ? (m.sum >= 100 ? m.sum.toFixed(0) : m.sum.toFixed(1)) : '0';
+          const barCls = m.isCurrent
+            ? 'bg-gradient-to-t from-violet-600 via-violet-400 to-fuchsia-300 shadow-[0_0_16px_rgba(167,139,250,0.48)]'
+            : (m.sum > 0 ? 'bg-gradient-to-t from-violet-700/80 to-violet-400/90' : 'bg-white/[0.07]');
 
           return `
-            <div class="flex flex-col items-center justify-end h-full gap-1.5" title="${formatDDMMYYYY(d.iso)}: ${formatOMR(d.sum)} OMR">
-              <span class="text-[9px] font-semibold ${d.sum > 0 ? 'text-violet-200' : 'text-slate-600'} leading-none">${shortVal}</span>
+            <button type="button"
+              onclick="window.__selectMonthBar('${escHtml(m.fullLabel)}', ${m.count}, '${formatOMR(m.sum)}')"
+              class="flex flex-col items-center justify-end h-full gap-1.5 group focus:outline-none">
+              <span class="text-[9px] font-semibold ${m.sum > 0 ? 'text-violet-200' : 'text-slate-600'} leading-none">${topLabel}</span>
               <div class="w-full flex-1 flex items-end justify-center px-0.5">
-                <div class="w-full max-w-[26px] rounded-t-lg rounded-b-sm transition-all duration-500 ${barGrad}" style="height: ${pct}%"></div>
+                <div class="w-full max-w-[30px] rounded-t-lg rounded-b-sm transition-all duration-300 group-active:scale-95 ${barCls}" style="height: ${pct}%"></div>
               </div>
-              <span class="text-[10px] font-semibold ${d.isToday ? 'text-violet-300' : 'text-slate-400'}">${d.dayLabel}</span>
-            </div>
+              <span class="text-[10px] font-semibold ${m.isCurrent ? 'text-violet-300' : 'text-slate-400'}">${m.label}</span>
+            </button>
           `;
         }).join('');
       }
 
-      // ==================== RENDER: SERVICES TAB ====================
-      function renderServices() {
-        const q = state.serviceSearch.trim().toLowerCase();
-        const today = todayISO();
-        let list = [...state.services].sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.no) - Number(a.no));
+      window.__selectMonthBar = (fullLabel, count, omr) => {
+        $('monthly-chart-info').textContent = `${fullLabel} • ${count} ${count === 1 ? 'service' : 'services'} • ${omr} OMR`;
+      };
 
-        if (state.serviceFilter === 'today') {
-          list = list.filter((s) => s.date === today);
-        } else if (state.serviceFilter === 'warranty') {
-          list = list.filter((s) => getWarrantyStatus(s).has);
-        } else if (state.serviceFilter === 'active') {
-          list = list.filter((s) => getWarrantyStatus(s).active);
+      function renderTodayReport(today, todayServices, todayRev) {
+        $('today-report-date').textContent = formatDDMMYYYY(today);
+        $('today-report-badge').textContent = `${todayServices.length} • ${formatOMR(todayRev)} OMR`;
+
+        const tbody = $('today-report-body');
+        if (!todayServices.length) {
+          tbody.innerHTML = `<tr><td colspan="4" class="px-3 py-5 text-center text-xs text-slate-400">No services recorded today.</td></tr>`;
+          return;
         }
 
-        if (q) {
-          list = list.filter((s) =>
-            String(s.no).includes(q) ||
-            (s.model || '').toLowerCase().includes(q) ||
-            (s.complaint || '').toLowerCase().includes(q) ||
-            (s.customerName || '').toLowerCase().includes(q) ||
-            (s.phone || '').toLowerCase().includes(q) ||
-            (s.imeiLast4 || '').toLowerCase().includes(q)
-          );
+        tbody.innerHTML = todayServices.map((s) => `
+          <tr>
+            <td class="px-2 py-2 text-slate-400 whitespace-nowrap">${formatDDMMYY(s.date)}</td>
+            <td class="px-2 py-2 text-white font-medium truncate">${escHtml(s.model)}</td>
+            <td class="px-2 py-2 text-slate-300 truncate">${escHtml(s.complaint)}</td>
+            <td class="px-2 py-2 text-right font-bold text-violet-300 whitespace-nowrap">${formatOMR(s.amount)}</td>
+          </tr>
+        `).join('');
+      }
+
+      // ==================== RENDER: SERVICES (SEARCH-ONLY VIEW) ====================
+      function renderServicesSearch() {
+        const q = state.activeSearchQuery.trim().toLowerCase();
+
+        if (!q) {
+          $('services-empty-prompt').classList.remove('hidden');
+          $('services-results-wrap').classList.add('hidden');
+          $('services-list').innerHTML = '';
+          return;
         }
+
+        $('services-empty-prompt').classList.add('hidden');
+        $('services-results-wrap').classList.remove('hidden');
+
+        const matches = [...state.services]
+          .filter((s) => {
+            const hasWarranty = String(s.warranty || '').toUpperCase() === 'YES';
+            const dateStr = formatDDMMYYYY(s.date).toLowerCase();
+            return (
+              String(s.no).includes(q) ||
+              (`#${s.no}`).includes(q) ||
+              (s.model || '').toLowerCase().includes(q) ||
+              (s.complaint || '').toLowerCase().includes(q) ||
+              (s.customerName || '').toLowerCase().includes(q) ||
+              (s.phone || '').toLowerCase().includes(q) ||
+              (s.imeiLast4 || '').toLowerCase().includes(q) ||
+              dateStr.includes(q) ||
+              (q === 'warranty' && hasWarranty) ||
+              (q === 'yes' && hasWarranty)
+            );
+          })
+          .sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.no) - Number(a.no));
+
+        $('services-result-count').textContent = `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`;
 
         const wrap = $('services-list');
-        if (!list.length) {
-          wrap.innerHTML = `<div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-8 text-center text-xs text-slate-400">No matching services found.</div>`;
+        if (!matches.length) {
+          wrap.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-xs text-slate-400">No matching services found for "${escHtml(state.activeSearchQuery)}".</div>`;
           return;
         }
 
         const admin = isAdmin();
-        wrap.innerHTML = list.map((s) => {
+        wrap.innerHTML = matches.map((s) => {
           const ws = getWarrantyStatus(s);
-          const benPill = admin && s.benefit !== '' && s.benefit !== undefined
-            ? `<span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/25">Benefit ${formatOMR(s.benefit)} OMR</span>`
-            : '';
-
           let wBlock = '';
           if (ws.has) {
             const wCls = ws.active
               ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25'
               : 'bg-rose-500/15 text-rose-300 border-rose-500/25';
             const wLabel = ws.active
-              ? `Active${ws.daysLeft > 0 ? ' • ' + ws.daysLeft + 'd left' : ''}`
-              : 'Expired';
+              ? `Warranty Active${ws.daysLeft > 0 ? ' • ' + ws.daysLeft + 'd left' : ''}`
+              : 'Warranty Expired';
 
             wBlock = `
               <div class="mt-3 p-3 rounded-xl bg-[#1e1b2e]/85 border border-white/[0.06] space-y-1.5">
@@ -1256,14 +1160,14 @@
                   <div class="truncate"><span class="text-slate-500">Customer:</span> <span class="text-slate-200">${escHtml(s.customerName || '-')}</span></div>
                   <div class="truncate"><span class="text-slate-500">Phone:</span> <span class="text-slate-200">${escHtml(s.phone || '-')}</span></div>
                   <div class="truncate"><span class="text-slate-500">IMEI 4:</span> <span class="text-slate-200">${escHtml(s.imeiLast4 || '-')}</span></div>
-                  <div class="truncate"><span class="text-slate-500">Term:</span> <span class="text-slate-200">${escHtml(s.warrantyMonths || '-')}</span></div>
+                  <div class="truncate"><span class="text-slate-500">Duration:</span> <span class="text-slate-200">${escHtml(s.warrantyMonths || '-')}</span></div>
                 </div>
               </div>
             `;
           }
 
           return `
-            <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-4">
+            <div class="glass-card rounded-2xl p-4">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
@@ -1280,24 +1184,25 @@
                 </div>
               </div>
 
-              ${benPill ? `<div class="mt-2">${benPill}</div>` : ''}
               ${wBlock}
 
               <div class="flex items-center gap-2 mt-3 pt-2.5 border-t border-white/[0.06]">
                 <button type="button" onclick="window.__editService(${s.no})"
-                  class="flex-1 py-2 px-3 rounded-xl bg-[#1e1b2e] border border-white/[0.08] text-violet-300 text-xs font-semibold active:scale-95 transition">
+                  class="flex-1 py-2 px-3 rounded-xl dark-field text-violet-300 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                   Edit
                 </button>
                 ${ws.has ? `
                   <button type="button" onclick="window.__shareWhatsApp(${s.no})"
                     class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                     WhatsApp
                   </button>
                 ` : ''}
                 ${admin ? `
                   <button type="button" onclick="window.__deleteService(${s.no})"
-                    class="py-2 px-3.5 rounded-xl bg-rose-500/15 border border-rose-500/25 text-rose-400 text-xs font-semibold active:scale-95 transition">
+                    class="py-2 px-3.5 rounded-xl bg-rose-500/15 border border-rose-500/25 text-rose-400 text-xs font-semibold flex items-center justify-center gap-1 active:scale-95 transition">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     Delete
                   </button>
                 ` : ''}
@@ -1305,6 +1210,7 @@
             </div>
           `;
         }).join('');
+        refreshIcons();
       }
 
       // ==================== SERVICE MODAL & ACTIONS ====================
@@ -1320,23 +1226,22 @@
       }
 
       function openServiceModal(editSvc = null) {
-        const admin = isAdmin();
-        $('svc-benefit-wrap').classList.toggle('hidden', !admin);
-        $('svc-money-grid').className = admin ? 'grid grid-cols-2 gap-3' : 'grid grid-cols-1 gap-3';
-
         if (editSvc) {
           $('svc-modal-title').textContent = `Edit Service #${editSvc.no}`;
           $('svc-edit-no').value = editSvc.no;
+          // Silently preserve existing benefit value so Admin edits never overwrite it in Sheets
+          state.editingExistingBenefit = editSvc.benefit !== undefined ? editSvc.benefit : '';
           $('svc-date').value = editSvc.date || todayISO();
           $('svc-model').value = editSvc.model || '';
           $('svc-complaint').value = editSvc.complaint || '';
           $('svc-amount').value = editSvc.amount !== undefined ? formatOMR(editSvc.amount) : '';
-          $('svc-benefit').value = admin && editSvc.benefit !== '' && editSvc.benefit !== undefined ? formatOMR(editSvc.benefit) : '';
 
           const hasW = String(editSvc.warranty || '').toUpperCase() === 'YES';
           $('svc-warranty-toggle').checked = hasW;
           setWarrantyExpanded(hasW);
-          $('svc-w-duration').value = editSvc.warrantyMonths || '3 Months';
+
+          const validOpts = ['1 Month', '3 Months', '6 Months', '12 Months', 'Custom'];
+          $('svc-w-duration').value = validOpts.includes(editSvc.warrantyMonths) ? editSvc.warrantyMonths : 'Custom';
           $('svc-w-expiry').value = editSvc.warrantyExpiry || calcExpiryDate($('svc-date').value, $('svc-w-duration').value);
           $('svc-cust-name').value = editSvc.customerName || '';
           $('svc-cust-phone').value = editSvc.phone || '';
@@ -1344,6 +1249,7 @@
         } else {
           $('svc-modal-title').textContent = 'New Service';
           $('svc-edit-no').value = '';
+          state.editingExistingBenefit = '';
           $('service-form').reset();
           $('svc-date').value = todayISO();
           $('svc-warranty-toggle').checked = false;
@@ -1383,7 +1289,7 @@
 
       window.__deleteService = (no) => {
         if (!isAdmin()) return;
-        openConfirm(`Delete Service #${no}?`, 'This service record will be permanently removed from your Google Sheet.', async () => {
+        openConfirm(`Delete Service #${no}?`, 'This service record will be permanently removed from Google Sheets.', async () => {
           closeConfirm();
           try {
             showToast('Deleting service...', 'info');
@@ -1398,21 +1304,21 @@
         });
       };
 
-      // ==================== RENDER: SPARES TAB ====================
+      // ==================== RENDER: SPARES (DEALER DAY BOOK) ====================
       function getUniqueDealers() {
         const set = new Set();
-        state.spares.forEach((x) => { if (x.dealer) set.add(x.dealer.trim()); });
+        state.spares.forEach((x) => { if (x.dealer && x.dealer.trim()) set.add(x.dealer.trim()); });
         return [...set].sort((a, b) => a.localeCompare(b));
       }
 
-      function populateDealerDropdowns() {
+      function populateDealerControls() {
         const dealers = getUniqueDealers();
-        const datalistSet = new Set([state.defaultDealer, 'Spare Zone Ruwi', ...dealers]);
-        $('dealer-datalist').innerHTML = [...datalistSet].map((d) => `<option value="${escHtml(d)}"></option>`).join('');
+        const datalistItems = new Set(['Spare Zone Ruwi', state.defaultDealer, ...dealers]);
+        $('dealer-datalist').innerHTML = [...datalistItems].map((d) => `<option value="${escHtml(d)}"></option>`).join('');
 
-        const fillSelect = (selId, currentVal) => {
-          const sel = $(selId);
-          const prev = currentVal !== undefined ? currentVal : sel.value;
+        const fillSelect = (id, forcedVal) => {
+          const sel = $(id);
+          const prev = forcedVal !== undefined ? forcedVal : sel.value;
           sel.innerHTML = `<option value="all">All Dealers</option>` +
             dealers.map((d) => `<option value="${escHtml(d)}">${escHtml(d)}</option>`).join('');
           sel.value = dealers.includes(prev) ? prev : 'all';
@@ -1430,15 +1336,14 @@
       }
 
       function renderSpares() {
-        populateDealerDropdowns();
+        populateDealerControls();
         updateSparesExportCounter();
 
-        // Filter by selected dealer for summary & running balance
-        const dealerFiltered = state.spareDealerFilter === 'all'
+        const scoped = state.spareDealerFilter === 'all'
           ? [...state.spares]
           : state.spares.filter((x) => x.dealer === state.spareDealerFilter);
 
-        const chrono = [...dealerFiltered].sort((a, b) => (a.date || '').localeCompare(b.date || '') || Number(a.id) - Number(b.id));
+        const chrono = [...scoped].sort((a, b) => (a.date || '').localeCompare(b.date || '') || Number(a.id) - Number(b.id));
         let running = 0;
         let totalPurch = 0;
         let totalPaid = 0;
@@ -1466,7 +1371,7 @@
 
         const wrap = $('spares-list');
         if (!displayList.length) {
-          wrap.innerHTML = `<div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-6 text-center text-xs text-slate-400">No spares day book entries found.</div>`;
+          wrap.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-400">No spares day book entries found.</div>`;
           return;
         }
 
@@ -1480,7 +1385,7 @@
           const sign = isPurch ? '+' : '-';
 
           return `
-            <div class="bg-[#161423] border border-white/[0.08] rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2">
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeCls}">${isPurch ? 'PURCHASE' : 'PAYMENT'}</span>
@@ -1493,7 +1398,7 @@
               <div class="text-right shrink-0 flex flex-col items-end gap-2">
                 <p class="text-sm font-extrabold ${amtCls}">${sign}${formatOMR(x.amount)} <span class="text-[10px] font-normal text-slate-500">OMR</span></p>
                 <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="window.__editSpare(${x.id})" class="px-2.5 py-1 rounded-lg bg-[#1e1b2e] border border-white/[0.08] text-[10px] font-semibold text-violet-300 active:scale-95 transition">Edit</button>
+                  <button type="button" onclick="window.__editSpare(${x.id})" class="px-2.5 py-1 rounded-lg dark-field text-[10px] font-semibold text-violet-300 active:scale-95 transition">Edit</button>
                   ${admin ? `<button type="button" onclick="window.__deleteSpare(${x.id})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/25 text-[10px] font-semibold text-rose-400 active:scale-95 transition">Delete</button>` : ''}
                 </div>
               </div>
@@ -1541,7 +1446,7 @@
 
       window.__deleteSpare = (id) => {
         if (!isAdmin()) return;
-        openConfirm('Delete Spares Entry?', 'This transaction will be permanently removed from your Google Sheet.', async () => {
+        openConfirm('Delete Spares Entry?', 'This transaction will be permanently removed from Google Sheets.', async () => {
           closeConfirm();
           try {
             showToast('Deleting entry...', 'info');
@@ -1556,7 +1461,7 @@
         });
       };
 
-      // ==================== REPORT FILTERING & EXPORTS (PDF + CSV) ====================
+      // ==================== REPORT FILTERING & PDF EXPORTS ====================
       function filterServicesList(from, to) {
         return [...state.services]
           .filter((s) => (!from || (s.date || '') >= from) && (!to || (s.date || '') <= to))
@@ -1570,25 +1475,29 @@
             const inDealer = !dealer || dealer === 'all' || x.dealer === dealer;
             return inDate && inDealer;
           })
-          .sort((a, b) => (a.date || '').localeCompare(b.date || '') || Number(a.id) - Number(b.id));
+          .sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.id) - Number(a.id));
       }
 
-      function exportServicesPDF(from, to, includeBenefit) {
+      // SERVICES PDF — EXACT 5 COLUMNS, TOTAL STRICTLY ON LAST PAGE ONLY
+      function exportServicesPDF(from, to) {
         if (!isAdmin()) return;
         if (!window.jspdf || !window.jspdf.jsPDF) {
-          showToast('PDF library still loading, please retry', 'error');
+          showToast('PDF library still loading, please try again', 'error');
           return;
         }
         const rows = filterServicesList(from, to);
-        if (!rows.length) { showToast('No services found in selected range', 'error'); return; }
+        if (!rows.length) {
+          showToast('No services found in selected range', 'error');
+          return;
+        }
 
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        const periodLabel = `${from ? formatDDMMYYYY(from) : 'Start'} to ${to ? formatDDMMYYYY(to) : 'Present'}`;
-        const totalAmt = rows.reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
-        const totalBen = rows.reduce((a, b) => a + (parseFloat(b.benefit) || 0), 0);
+        const periodFrom = from ? formatDDMMYYYY(from) : formatDDMMYYYY(rows[rows.length - 1].date);
+        const periodTo = to ? formatDDMMYYYY(to) : formatDDMMYYYY(todayISO());
+        const totalRevenue = rows.reduce((sum, r) => sum + (parseFloat(r.amount) || 0), 0);
 
-        // Brand Header
+        // Dark Branded Header Banner
         doc.setFillColor(18, 16, 29);
         doc.rect(0, 0, 210, 28, 'F');
         doc.setTextColor(255, 255, 255);
@@ -1599,120 +1508,101 @@
         doc.setFontSize(10);
         doc.setTextColor(196, 181, 253);
         doc.text('Mobile Services Report (OMR)', 14, 20);
-        doc.setTextColor(225, 225, 235);
-        doc.text(`Period: ${periodLabel}`, 196, 13, { align: 'right' });
+        doc.setTextColor(228, 228, 238);
+        doc.text(`Period: ${periodFrom} to ${periodTo}`, 196, 13, { align: 'right' });
         doc.text(`Generated: ${formatDDMMYYYY(todayISO())}`, 196, 20, { align: 'right' });
 
-        // Summary line
-        doc.setTextColor(25, 25, 38);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10);
-        const summary = includeBenefit
-          ? `Services: ${rows.length}   |   Total Revenue: ${formatOMR(totalAmt)} OMR   |   Total Benefit: ${formatOMR(totalBen)} OMR`
-          : `Services: ${rows.length}   |   Total Revenue: ${formatOMR(totalAmt)} OMR`;
-        doc.text(summary, 14, 36);
+        // Exact 5 Columns — NO Warranty, NO Benefit, NO repeating foot
+        const head = [['#', 'Date', 'Phone Model', 'Complaint', 'Amount (OMR)']];
+        const body = rows.map((r) => [
+          r.no,
+          formatDDMMYYYY(r.date),
+          r.model,
+          r.complaint,
+          formatOMR(r.amount)
+        ]);
 
-        const head = includeBenefit
-          ? [['#', 'Date', 'Phone Model', 'Complaint', 'Warranty', 'Amount (OMR)', 'Benefit (OMR)']]
-          : [['#', 'Date', 'Phone Model', 'Complaint', 'Warranty', 'Amount (OMR)']];
-
-        const body = rows.map((r) => {
-          const line = [
-            r.no,
-            formatDDMMYYYY(r.date),
-            r.model,
-            r.complaint,
-            String(r.warranty).toUpperCase() === 'YES' ? `YES (${formatDDMMYYYY(r.warrantyExpiry)})` : 'NO',
-            formatOMR(r.amount)
-          ];
-          if (includeBenefit) line.push(formatOMR(r.benefit || 0));
-          return line;
-        });
-
-        // Footer Total Row
-        const footRow = includeBenefit
-          ? ['', '', '', '', 'TOTAL', formatOMR(totalAmt), formatOMR(totalBen)]
-          : ['', '', '', '', 'TOTAL', formatOMR(totalAmt)];
+        // Append Total row strictly as FINAL row of body (appears ONLY ONCE on last page)
+        const totalRowIdx = body.length;
+        body.push([
+          '',
+          '',
+          `Services: ${rows.length}`,
+          'Total Amount',
+          `${formatOMR(totalRevenue)} OMR`
+        ]);
 
         doc.autoTable({
-          startY: 41,
+          startY: 34,
           head,
           body,
-          foot: [footRow],
           theme: 'striped',
-          headStyles: { fillColor: [124, 58, 237], textColor: 255, fontSize: 8.5 },
-          footStyles: { fillColor: [237, 233, 254], textColor: [30, 27, 46], fontStyle: 'bold', fontSize: 8.5 },
-          styles: { fontSize: 8, cellPadding: 2.5 },
-          columnStyles: { 5: { halign: 'right' }, 6: { halign: 'right' } }
+          headStyles: {
+            fillColor: [109, 40, 217], // #6d28d9
+            textColor: [255, 255, 255],
+            fontStyle: 'bold',
+            fontSize: 9
+          },
+          alternateRowStyles: {
+            fillColor: [247, 245, 255]
+          },
+          styles: {
+            fontSize: 8.5,
+            cellPadding: 3,
+            textColor: [32, 32, 46]
+          },
+          columnStyles: {
+            0: { cellWidth: 14 },
+            1: { cellWidth: 26 },
+            4: { halign: 'right', cellWidth: 34 }
+          },
+          didParseCell: (data) => {
+            if (data.section === 'head' && data.column.index === 4) {
+              data.cell.styles.halign = 'right';
+            }
+            if (data.section === 'body' && data.row.index === totalRowIdx) {
+              data.cell.styles.fillColor = [237, 233, 254]; // #ede9fe
+              data.cell.styles.textColor = [24, 20, 44];
+              data.cell.styles.fontStyle = 'bold';
+              data.cell.styles.fontSize = 9.5;
+              data.cell.styles.lineWidth = { top: 0.4, bottom: 0.4, left: 0, right: 0 };
+              data.cell.styles.lineColor = [109, 40, 217];
+              if (data.column.index === 3 || data.column.index === 4) {
+                data.cell.styles.halign = 'right';
+              }
+            }
+          }
         });
 
         doc.save(`MYPhone_Services_${todayISO()}.pdf`);
-        showToast('Service PDF downloaded', 'success');
+        showToast('Services PDF downloaded', 'success');
       }
 
-      function exportServicesCSV(from, to, includeBenefit) {
-        if (!isAdmin()) return;
-        const rows = filterServicesList(from, to);
-        if (!rows.length) { showToast('No services found in selected range', 'error'); return; }
-        const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-
-        const headers = ['No', 'Date', 'Phone Model', 'Complaint', 'Amount (OMR)'];
-        if (includeBenefit) headers.push('Benefit (OMR)');
-        headers.push('Warranty', 'Customer Name', 'Customer Phone', 'IMEI Last 4', 'Warranty Expiry', 'Warranty Duration');
-
-        let csv = '\uFEFF' + headers.map(esc).join(',') + '\n';
-        rows.forEach((r) => {
-          const line = [r.no, formatDDMMYYYY(r.date), r.model, r.complaint, formatOMR(r.amount)];
-          if (includeBenefit) line.push(formatOMR(r.benefit || 0));
-          line.push(r.warranty, r.customerName, r.phone, r.imeiLast4, formatDDMMYYYY(r.warrantyExpiry), r.warrantyMonths);
-          csv += line.map(esc).join(',') + '\n';
-        });
-
-        triggerDownload(csv, `MYPhone_Services_${todayISO()}.csv`, 'text/csv;charset=utf-8;');
-        showToast('Service Excel CSV downloaded', 'success');
-      }
-
-      // Spares PDF & CSV Export (Accessible to BOTH Admin & Regular Users)
+      // SPARES PDF — SUMMARY/TOTALS STRICTLY AT THE END ON THE LAST PAGE ONLY
       function exportSparesPDF(from, to, dealer = 'all') {
         if (!window.jspdf || !window.jspdf.jsPDF) {
-          showToast('PDF library still loading, please retry', 'error');
+          showToast('PDF library still loading, please try again', 'error');
           return;
         }
         const rows = filterSparesList(from, to, dealer);
-        if (!rows.length) { showToast('No spares entries found in selected range', 'error'); return; }
+        if (!rows.length) {
+          showToast('No spares entries found in selected range', 'error');
+          return;
+        }
 
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        const periodLabel = `${from ? formatDDMMYYYY(from) : 'Start'} to ${to ? formatDDMMYYYY(to) : 'Present'}`;
+        const periodFrom = from ? formatDDMMYYYY(from) : formatDDMMYYYY(rows[rows.length - 1].date);
+        const periodTo = to ? formatDDMMYYYY(to) : formatDDMMYYYY(todayISO());
         const dealerLabel = !dealer || dealer === 'all' ? 'All Dealers' : dealer;
 
-        let totalPurch = 0;
-        let totalPaid = 0;
-        let running = 0;
-        const body = rows.map((r) => {
-          const amt = parseFloat(r.amount) || 0;
-          if (r.type === 'PURCHASE') {
-            totalPurch += amt;
-            running += amt;
-          } else {
-            totalPaid += amt;
-            running -= amt;
-          }
-          return [
-            r.id,
-            formatDDMMYYYY(r.date),
-            r.dealer,
-            r.type,
-            r.notes || '-',
-            formatOMR(amt),
-            formatOMR(running)
-          ];
-        });
-        const netBal = totalPurch - totalPaid;
+        const totalPurch = rows.filter((x) => x.type === 'PURCHASE').reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
+        const totalPaid = rows.filter((x) => x.type === 'PAYMENT').reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
+        const netBalance = totalPurch - totalPaid;
 
-        // Brand Header
+        // Dark Branded Header Banner
         doc.setFillColor(18, 16, 29);
-        doc.rect(0, 0, 210, 30, 'F');
+        doc.rect(0, 0, 210, 28, 'F');
         doc.setTextColor(255, 255, 255);
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(16);
@@ -1720,60 +1610,80 @@
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(10);
         doc.setTextColor(196, 181, 253);
-        doc.text(`Spares Dealer Day Book — ${dealerLabel}`, 14, 21);
-        doc.setTextColor(225, 225, 235);
-        doc.text(`Period: ${periodLabel}`, 196, 13, { align: 'right' });
-        doc.text(`Generated: ${formatDDMMYYYY(todayISO())}`, 196, 21, { align: 'right' });
+        doc.text(`Spares Dealer Day Book (OMR) — ${dealerLabel}`, 14, 20);
+        doc.setTextColor(228, 228, 238);
+        doc.text(`Period: ${periodFrom} to ${periodTo}`, 196, 13, { align: 'right' });
+        doc.text(`Generated: ${formatDDMMYYYY(todayISO())}`, 196, 20, { align: 'right' });
 
-        // Totals Summary Line
-        doc.setTextColor(25, 25, 38);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10);
-        doc.text(`Purchased: ${formatOMR(totalPurch)} OMR   |   Paid: ${formatOMR(totalPaid)} OMR   |   Balance: ${formatOMR(netBal)} OMR`, 14, 38);
+        const head = [['#', 'Date', 'Dealer', 'Type', 'Note', 'Amount (OMR)']];
+        const body = rows.map((r) => [
+          r.id,
+          formatDDMMYYYY(r.date),
+          r.dealer,
+          r.type,
+          r.notes || '-',
+          formatOMR(r.amount)
+        ]);
 
         doc.autoTable({
-          startY: 43,
-          head: [['ID', 'Date', 'Dealer', 'Type', 'Notes', 'Amount (OMR)', 'Balance (OMR)']],
+          startY: 34,
+          head,
           body,
-          foot: [['', '', '', '', 'NET BALANCE', `${formatOMR(totalPurch)} / ${formatOMR(totalPaid)}`, `${formatOMR(netBal)} OMR`]],
           theme: 'striped',
-          headStyles: { fillColor: [124, 58, 237], textColor: 255, fontSize: 8.5 },
-          footStyles: { fillColor: [237, 233, 254], textColor: [30, 27, 46], fontStyle: 'bold', fontSize: 8.5 },
-          styles: { fontSize: 8, cellPadding: 2.5 },
-          columnStyles: { 5: { halign: 'right' }, 6: { halign: 'right' } }
+          headStyles: {
+            fillColor: [109, 40, 217],
+            textColor: [255, 255, 255],
+            fontStyle: 'bold',
+            fontSize: 9
+          },
+          alternateRowStyles: {
+            fillColor: [247, 245, 255]
+          },
+          styles: {
+            fontSize: 8.5,
+            cellPadding: 3,
+            textColor: [32, 32, 46]
+          },
+          columnStyles: {
+            0: { cellWidth: 14 },
+            1: { cellWidth: 25 },
+            3: { cellWidth: 24 },
+            5: { halign: 'right', cellWidth: 32 }
+          },
+          didParseCell: (data) => {
+            if (data.section === 'head' && data.column.index === 5) {
+              data.cell.styles.halign = 'right';
+            }
+          }
         });
+
+        // Summary block strictly on the LAST page after the table
+        let finalY = (doc.lastAutoTable && doc.lastAutoTable.finalY) ? doc.lastAutoTable.finalY + 8 : 44;
+        if (finalY > 262) {
+          doc.addPage();
+          finalY = 20;
+        }
+
+        doc.setFillColor(237, 233, 254);
+        doc.setDrawColor(109, 40, 217);
+        doc.setLineWidth(0.35);
+        doc.roundedRect(14, finalY, 182, 22, 2.5, 2.5, 'FD');
+
+        doc.setTextColor(24, 20, 44);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.text(`Total Purchased: ${formatOMR(totalPurch)} OMR`, 20, finalY + 9);
+        doc.text(`Total Paid: ${formatOMR(totalPaid)} OMR`, 105, finalY + 9, { align: 'center' });
+        doc.setTextColor(109, 40, 217);
+        doc.text(`Net Balance: ${formatOMR(netBalance)} OMR`, 190, finalY + 9, { align: 'right' });
+
+        doc.setTextColor(80, 76, 102);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.text(`Total Entries: ${rows.length}   •   Dealer: ${dealerLabel}`, 20, finalY + 16.5);
 
         doc.save(`MYPhone_Spares_${todayISO()}.pdf`);
         showToast('Spares PDF downloaded', 'success');
-      }
-
-      function exportSparesCSV(from, to, dealer = 'all') {
-        const rows = filterSparesList(from, to, dealer);
-        if (!rows.length) { showToast('No spares entries found in selected range', 'error'); return; }
-        const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-
-        let running = 0;
-        let csv = '\uFEFF' + ['ID', 'Date', 'Dealer', 'Type', 'Amount (OMR)', 'Running Balance (OMR)', 'Notes'].map(esc).join(',') + '\n';
-        rows.forEach((r) => {
-          const amt = parseFloat(r.amount) || 0;
-          running += r.type === 'PURCHASE' ? amt : -amt;
-          csv += [r.id, formatDDMMYYYY(r.date), r.dealer, r.type, formatOMR(amt), formatOMR(running), r.notes].map(esc).join(',') + '\n';
-        });
-
-        triggerDownload(csv, `MYPhone_Spares_${todayISO()}.csv`, 'text/csv;charset=utf-8;');
-        showToast('Spares Excel CSV downloaded', 'success');
-      }
-
-      function triggerDownload(content, filename, mime) {
-        const blob = new Blob([content], { type: mime });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
       }
 
       // ==================== RENDER: ADMIN REPORTS TAB ====================
@@ -1785,17 +1695,18 @@
 
         if (preset === 'today') {
           from = today;
-        } else if (preset === 'week') {
-          from = offsetDaysISO(-6);
-        } else if (preset === 'month') {
+          to = today;
+        } else if (preset === 'this_month') {
           from = today.slice(0, 8) + '01';
-        } else {
-          from = '';
-          to = '';
+          to = today;
+        } else if (preset === 'last_month') {
+          const lm = lastMonthBounds();
+          from = lm.from;
+          to = lm.to;
         }
 
-        $('rep-from').value = from;
-        $('rep-to').value = to;
+        $('rep-svc-from').value = from;
+        $('rep-svc-to').value = to;
 
         document.querySelectorAll('.range-chip').forEach((c) => {
           c.className = c.dataset.range === preset
@@ -1807,48 +1718,39 @@
 
       function renderReports() {
         if (!isAdmin()) return;
-        const from = $('rep-from').value;
-        const to = $('rep-to').value;
-        const dealer = $('rep-sp-dealer').value;
 
-        const svcRows = filterServicesList(from, to);
-        const spRows = filterSparesList(from, to, dealer);
+        const svcRows = filterServicesList($('rep-svc-from').value, $('rep-svc-to').value);
+        const svcRev = svcRows.reduce((sum, s) => sum + (parseFloat(s.amount) || 0), 0);
+        $('rep-svc-count').textContent = svcRows.length;
+        $('rep-svc-revenue').textContent = formatOMR(svcRev);
 
-        const svcRev = svcRows.reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
-        const svcBen = svcRows.reduce((a, b) => a + (parseFloat(b.benefit) || 0), 0);
+        const spRows = filterSparesList($('rep-sp-from').value, $('rep-sp-to').value, $('rep-sp-dealer').value);
         const spPurch = spRows.filter((x) => x.type === 'PURCHASE').reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
         const spPaid = spRows.filter((x) => x.type === 'PAYMENT').reduce((a, b) => a + (parseFloat(b.amount) || 0), 0);
+        const spBal = spPurch - spPaid;
 
-        $('rep-tot-svc-count').textContent = svcRows.length;
-        $('rep-tot-svc-rev').textContent = formatOMR(svcRev);
-        $('rep-tot-svc-ben').textContent = formatOMR(svcBen);
-        $('rep-tot-sp-purch').textContent = formatOMR(spPurch);
-        $('rep-tot-sp-paid').textContent = formatOMR(spPaid);
-        $('rep-tot-sp-bal').textContent = formatOMR(spPurch - spPaid);
-
-        $('rep-svc-sub').textContent = `${svcRows.length} ${svcRows.length === 1 ? 'service' : 'services'} in selected range`;
-        $('rep-sp-sub').textContent = `${spRows.length} ${spRows.length === 1 ? 'entry' : 'entries'} in selected range`;
+        $('rep-sp-purch').textContent = formatOMR(spPurch);
+        $('rep-sp-paid').textContent = formatOMR(spPaid);
+        $('rep-sp-bal').textContent = formatOMR(spBal);
+        $('rep-sp-summary').textContent = `${spRows.length} ${spRows.length === 1 ? 'entry' : 'entries'}`;
       }
 
       function renderAll() {
         renderHome();
-        renderServices();
+        renderServicesSearch();
         renderSpares();
         if (isAdmin()) renderReports();
       }
 
       // ==================== EVENT LISTENERS ====================
-      // Login Eye Toggle
       $('toggle-pin-vis').addEventListener('click', () => {
         const inp = $('login-pin');
         const show = inp.type === 'password';
         inp.type = show ? 'text' : 'password';
-        $('eye-icon').innerHTML = show
-          ? `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`
-          : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+        $('eye-show').classList.toggle('hidden', show);
+        $('eye-hide').classList.toggle('hidden', !show);
       });
 
-      // Login Submit (Enter key & Button)
       $('login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         showLoginError('');
@@ -1882,40 +1784,34 @@
         }
       });
 
-      // Navigation & Quick Home Jumps
+      // Header & Navigation
       document.querySelectorAll('.nav-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
       $('btn-fab-add').addEventListener('click', () => openServiceModal(null));
       $('btn-sync').addEventListener('click', () => syncData(false));
-      $('btn-view-all-services').addEventListener('click', () => switchTab('services'));
-      $('btn-home-spares').addEventListener('click', () => switchTab('spares'));
-      $('btn-home-active-w').addEventListener('click', () => {
-        state.serviceFilter = 'active';
-        document.querySelectorAll('.sfilter-chip').forEach((c) => {
-          c.className = c.dataset.sfilter === 'active'
-            ? 'sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-violet-600 text-white'
-            : 'sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-[#161423] text-slate-300 border border-white/[0.08]';
-        });
-        renderServices();
-        switchTab('services');
-      });
+      $('btn-logout').addEventListener('click', () => logout(true));
 
-      // Services Search & Filter Pills
-      $('service-search').addEventListener('input', (e) => {
-        state.serviceSearch = e.target.value;
-        renderServices();
+      // Services Search-Only Controls
+      $('service-search-input').addEventListener('input', (e) => {
+        const hasVal = e.target.value.trim().length > 0;
+        $('btn-clear-search').classList.toggle('hidden', !hasVal);
+        if (!hasVal) {
+          state.activeSearchQuery = '';
+          renderServicesSearch();
+        }
       });
-      document.querySelectorAll('.sfilter-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          state.serviceFilter = chip.dataset.sfilter;
-          document.querySelectorAll('.sfilter-chip').forEach((c) => {
-            c.className = c.dataset.sfilter === state.serviceFilter
-              ? 'sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-violet-600 text-white'
-              : 'sfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-[#161423] text-slate-300 border border-white/[0.08]';
-          });
-          renderServices();
-        });
+      $('btn-clear-search').addEventListener('click', () => {
+        $('service-search-input').value = '';
+        $('btn-clear-search').classList.add('hidden');
+        state.activeSearchQuery = '';
+        renderServicesSearch();
+        $('service-search-input').focus();
+      });
+      $('service-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.activeSearchQuery = $('service-search-input').value.trim();
+        renderServicesSearch();
       });
 
       // Service Modal Controls
@@ -1923,12 +1819,14 @@
       $('btn-svc-cancel').addEventListener('click', () => hideModal('service-modal'));
       $('svc-warranty-toggle').addEventListener('change', (e) => {
         setWarrantyExpanded(e.target.checked);
-        if (e.target.checked) {
+        if (e.target.checked && $('svc-w-duration').value !== 'Custom') {
           $('svc-w-expiry').value = calcExpiryDate($('svc-date').value, $('svc-w-duration').value);
         }
       });
       const autoUpdateExpiry = () => {
-        $('svc-w-expiry').value = calcExpiryDate($('svc-date').value, $('svc-w-duration').value);
+        if ($('svc-w-duration').value !== 'Custom') {
+          $('svc-w-expiry').value = calcExpiryDate($('svc-date').value, $('svc-w-duration').value);
+        }
       };
       $('svc-date').addEventListener('change', autoUpdateExpiry);
       $('svc-w-duration').addEventListener('change', autoUpdateExpiry);
@@ -1949,9 +1847,6 @@
           warrantyExpiry: hasW ? $('svc-w-expiry').value : '',
           warrantyMonths: hasW ? $('svc-w-duration').value : ''
         };
-        if (isAdmin()) {
-          data.benefit = $('svc-benefit').value === '' ? '' : parseFloat($('svc-benefit').value);
-        }
 
         $('btn-svc-save').disabled = true;
         $('svc-spinner').classList.remove('hidden');
@@ -1959,6 +1854,8 @@
 
         try {
           if (editNo) {
+            // Silently preserve existing benefit value in Google Sheets
+            data.benefit = state.editingExistingBenefit;
             await apiCall({ action: 'updateService', data: { ...data, no: Number(editNo) } });
             showToast('Service updated', 'success');
           } else {
@@ -1972,30 +1869,20 @@
         } finally {
           $('btn-svc-save').disabled = false;
           $('svc-spinner').classList.add('hidden');
-          $('svc-btn-text').textContent = 'Save';
+          $('svc-btn-text').textContent = 'Save & Sync';
         }
       });
 
-      // Spares Controls & Inline Spares Report Export
+      // Spares Controls & PDF Export
       $('spares-dealer-filter').addEventListener('change', (e) => {
         state.spareDealerFilter = e.target.value;
         renderSpares();
       });
-
-      $('btn-toggle-spares-export').addEventListener('click', () => {
-        const panel = $('spares-export-panel');
-        const isHidden = panel.classList.toggle('hidden');
-        $('spares-export-chevron').classList.toggle('rotate-180', !isHidden);
-        if (!isHidden) updateSparesExportCounter();
-      });
       $('sp-exp-from').addEventListener('change', updateSparesExportCounter);
       $('sp-exp-to').addEventListener('change', updateSparesExportCounter);
       $('sp-exp-dealer').addEventListener('change', updateSparesExportCounter);
-      $('btn-sp-download-pdf').addEventListener('click', () => {
+      $('btn-sp-export-pdf').addEventListener('click', () => {
         exportSparesPDF($('sp-exp-from').value, $('sp-exp-to').value, $('sp-exp-dealer').value);
-      });
-      $('btn-sp-download-csv').addEventListener('click', () => {
-        exportSparesCSV($('sp-exp-from').value, $('sp-exp-to').value, $('sp-exp-dealer').value);
       });
 
       $('seg-purchase').addEventListener('click', () => setSpareFormType('PURCHASE'));
@@ -2047,62 +1934,53 @@
           document.querySelectorAll('.spfilter-chip').forEach((c) => {
             c.className = c.dataset.spfilter === state.spareFilter
               ? 'spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-violet-600 text-white'
-              : 'spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold bg-[#161423] text-slate-300 border border-white/[0.08]';
+              : 'spfilter-chip px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-slate-300';
           });
           renderSpares();
         });
       });
 
-      // Admin Reports Tab Controls
+      // Admin Reports Controls (PDF Only)
       document.querySelectorAll('.range-chip').forEach((chip) => {
         chip.addEventListener('click', () => setReportRangePreset(chip.dataset.range));
       });
-      $('rep-from').addEventListener('change', renderReports);
-      $('rep-to').addEventListener('change', renderReports);
+      $('rep-svc-from').addEventListener('change', renderReports);
+      $('rep-svc-to').addEventListener('change', renderReports);
+      $('rep-sp-from').addEventListener('change', renderReports);
+      $('rep-sp-to').addEventListener('change', renderReports);
       $('rep-sp-dealer').addEventListener('change', renderReports);
 
       $('btn-rep-svc-pdf').addEventListener('click', () => {
-        exportServicesPDF($('rep-from').value, $('rep-to').value, $('rep-include-benefit').checked);
-      });
-      $('btn-rep-svc-csv').addEventListener('click', () => {
-        exportServicesCSV($('rep-from').value, $('rep-to').value, $('rep-include-benefit').checked);
+        exportServicesPDF($('rep-svc-from').value, $('rep-svc-to').value);
       });
       $('btn-rep-sp-pdf').addEventListener('click', () => {
-        exportSparesPDF($('rep-from').value, $('rep-to').value, $('rep-sp-dealer').value);
-      });
-      $('btn-rep-sp-csv').addEventListener('click', () => {
-        exportSparesCSV($('rep-from').value, $('rep-to').value, $('rep-sp-dealer').value);
+        exportSparesPDF($('rep-sp-from').value, $('rep-sp-to').value, $('rep-sp-dealer').value);
       });
 
-      // Settings & Confirmation Modals
-      $('btn-settings').addEventListener('click', () => showModal('settings-modal'));
-      $('close-settings-modal').addEventListener('click', () => hideModal('settings-modal'));
-      $('btn-set-sync').addEventListener('click', async () => {
-        hideModal('settings-modal');
-        await syncData(false);
-      });
-      $('btn-logout').addEventListener('click', () => logout(true));
-
+      // Confirm Modal
       $('btn-confirm-no').addEventListener('click', closeConfirm);
       $('btn-confirm-yes').addEventListener('click', () => {
         if (state.confirmCallback) state.confirmCallback();
       });
 
-      // Close modals when tapping backdrop
-      ['service-modal', 'settings-modal', 'confirm-modal'].forEach((id) => {
+      ['service-modal', 'confirm-modal'].forEach((id) => {
         $(id).addEventListener('click', (e) => {
           if (e.target === $(id)) hideModal(id);
         });
       });
 
       // ==================== INITIALIZATION ====================
+      refreshIcons();
       state.defaultDealer = lsGet(STORAGE.DEALER, 'Spare Zone Ruwi');
       const today = todayISO();
+      const monthStart = today.slice(0, 8) + '01';
       $('spare-date').value = today;
       $('spare-dealer').value = state.defaultDealer;
-      $('sp-exp-from').value = today.slice(0, 8) + '01';
+      $('sp-exp-from').value = monthStart;
       $('sp-exp-to').value = today;
-      setReportRangePreset('month');
+      $('rep-sp-from').value = monthStart;
+      $('rep-sp-to').value = today;
+      setReportRangePreset('this_month');
 
       const savedPin = lsGet(STORAGE.PIN);
       const savedRole = lsGet(STORAGE.ROLE);
