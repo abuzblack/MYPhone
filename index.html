@@ -6,9 +6,11 @@
   <title>MYPhone WorkBook</title>
 
   <!-- Dynamic PWA & App Icon Metadata -->
-  <link id="favicon-link" rel="icon" type="image/svg+xml" href="" />
-  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
-  <meta name="theme-color" content="#090811" />
+  <link id="favicon-link" rel="icon" type="image/png" sizes="192x192" href="" />
+  <link id="favicon-512-link" rel="icon" type="image/png" sizes="512x512" href="" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="manifest-link" rel="manifest" href="" />
+  <meta name="theme-color" content="#081026" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MYPhone" />
@@ -346,16 +348,17 @@
       margin-bottom: 24px;
     }
     .login-logo {
-      width: 84px;
-      height: 84px;
+      width: 88px;
+      height: 88px;
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 16px 38px rgba(37, 84, 245, 0.36);
+      border: 1px solid rgba(245, 198, 120, 0.35);
+      box-shadow: 0 16px 38px rgba(8, 16, 38, 0.75);
       margin-bottom: 14px;
     }
     .login-title {
       margin: 0;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       letter-spacing: -0.025em;
     }
@@ -413,14 +416,16 @@
     }
     .brand-inline { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo-sm {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 11px;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(37, 84, 245, 0.32);
+      border: 1px solid rgba(245, 198, 120, 0.28);
+      box-shadow: 0 4px 14px rgba(8, 16, 38, 0.65);
       user-select: none;
       -webkit-user-select: none;
+      cursor: pointer;
     }
     .brand-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
 
@@ -1014,7 +1019,7 @@
     }
 
     /* =========================================================================
-       8. STANDARD BLACK & WHITE BILINGUAL A4 CUSTOMER BILL
+       8. STANDARD BLACK & WHITE BILINGUAL A4 CUSTOMER BILL & REPORTS
        ========================================================================= */
     .bill-modal-sheet {
       max-width: 860px;
@@ -1271,8 +1276,8 @@
         padding: 0 !important;
         overflow: visible !important;
       }
-      body > *:not(#bill-modal) { display: none !important; }
-      #bill-modal {
+      body > *:not(.print-active) { display: none !important; }
+      .print-active {
         position: static !important;
         display: block !important;
         opacity: 1 !important;
@@ -1281,7 +1286,7 @@
         margin: 0 !important;
         pointer-events: auto !important;
       }
-      #bill-modal .bill-modal-sheet {
+      .print-active .bill-modal-sheet {
         max-width: none !important;
         max-height: none !important;
         overflow: visible !important;
@@ -1292,14 +1297,14 @@
         box-shadow: none !important;
         transform: none !important;
       }
-      #bill-modal .bill-modal-chrome { display: none !important; }
-      #bill-modal .bill-preview-scroll {
+      .print-active .bill-modal-chrome { display: none !important; }
+      .print-active .bill-preview-scroll {
         overflow: visible !important;
         background: #ffffff !important;
         border: none !important;
         padding: 0 !important;
       }
-      #bill-modal .bill-paper {
+      .print-active .bill-paper {
         width: 210mm !important;
         min-height: 296mm !important;
         margin: 0 !important;
@@ -1321,8 +1326,8 @@
   <section id="login-screen" class="login-wrap">
     <div class="login-box">
       <div class="login-brand">
-        <div class="login-logo app-logo-slot" data-size="84"></div>
-        <h1 class="login-title">MYPhone</h1>
+        <div class="login-logo app-logo-slot" data-size="88"></div>
+        <h1 class="login-title">MYPhone WorkBook</h1>
       </div>
 
       <form id="login-form" class="card login-card">
@@ -1350,7 +1355,7 @@
     <!-- DESKTOP SIDEBAR / TABLET RAIL -->
     <aside class="sidebar">
       <div class="side-brand">
-        <div class="logo-sm app-logo-slot vault-trigger" data-size="36"></div>
+        <div class="logo-sm app-logo-slot vault-trigger" data-size="38"></div>
         <div class="side-brand-text">
           <div class="brand-title">MYPhone</div>
           <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">WorkBook</div>
@@ -1405,7 +1410,7 @@
       <!-- MOBILE TOP BAR -->
       <header class="mobile-header">
         <div class="brand-inline">
-          <div class="logo-sm app-logo-slot vault-trigger" data-size="36"></div>
+          <div class="logo-sm app-logo-slot vault-trigger" data-size="38"></div>
           <div style="min-width:0">
             <div class="brand-title">MYPhone</div>
             <div style="margin-top:2px">
@@ -1449,7 +1454,7 @@
 
         <!-- ==================== TAB 1: HOME ==================== -->
         <section id="tab-home" class="tab-panel stack">
-          <!-- Modern Casual Digital Clock & Date -->
+          <!-- Modern Digital Clock & Date -->
           <div class="clock-widget">
             <div class="clock-glow"></div>
             <div class="clock-time-row">
@@ -1458,8 +1463,8 @@
               <span id="clk-ampm" class="clock-ampm">AM</span>
             </div>
             <div class="clock-meta">
-              <div id="clk-weekday" class="clock-weekday">Friday</div>
-              <div id="clk-date" class="clock-date">04 Dec 2026</div>
+              <div id="clk-weekday" class="clock-weekday">Saturday</div>
+              <div id="clk-date" class="clock-date">05 Dec 2026</div>
             </div>
           </div>
 
@@ -1750,6 +1755,32 @@
                 <div>Balance: <strong id="rep-spares-bal" style="color:var(--gold)">0.000 OMR</strong></div>
               </div>
               <button type="button" id="btn-pdf-spares" class="btn-primary" style="width:100%">Download Spares PDF</button>
+            </div>
+
+            <!-- Job Entry Report -->
+            <div class="card form-card">
+              <div class="row-between">
+                <div>
+                  <h3 class="section-title">Job Entry Report</h3>
+                  <p class="section-sub">Customer intake &amp; repair status log</p>
+                </div>
+                <span class="pill-metric">PDF</span>
+              </div>
+              <div>
+                <label for="rep-jobs-status" class="field-label">Filter Status</label>
+                <select id="rep-jobs-status" class="field">
+                  <option value="All">All Jobs</option>
+                  <option value="Checking">Checking</option>
+                  <option value="Waiting for Spare">Waiting for Spare</option>
+                  <option value="Ready">Ready</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <div class="info-box">
+                <div>Jobs: <strong id="rep-jobs-cnt">0</strong></div>
+                <div>Total Est: <strong id="rep-jobs-tot" style="color:var(--gold)">0.000 OMR</strong></div>
+              </div>
+              <button type="button" id="btn-pdf-jobs" class="btn-primary" style="width:100%">Download Jobs PDF</button>
             </div>
           </div>
         </section>
@@ -2296,6 +2327,28 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL 7B: REPORT PDF PREVIEW & DOWNLOAD ==================== -->
+  <div id="report-preview-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet bill-modal-sheet">
+      <div class="row-between bill-modal-chrome" style="margin-bottom:12px;flex-wrap:wrap;gap:10px">
+        <div>
+          <h2 id="rep-prev-title" style="margin:0;font-size:17px;font-weight:800">Report PDF</h2>
+          <p id="rep-prev-sub" class="section-sub">A4 Print-Ready Report &bull; Direct Download or Save PDF</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button type="button" id="btn-rep-print" class="btn-secondary" style="padding:9px 14px;font-size:12.5px">Print / Save PDF</button>
+          <button type="button" id="btn-rep-download" class="btn-primary" style="padding:9px 15px;font-size:12.5px">
+            <span id="btn-rep-dl-txt">Download PDF</span>
+          </button>
+          <button type="button" data-close="report-preview-modal" class="icon-btn tap" aria-label="Close">&times;</button>
+        </div>
+      </div>
+      <div class="bill-preview-scroll">
+        <div id="rep-paper-root" class="bill-paper"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL 8: SETTINGS (PIN 256660 ONLY) ==================== -->
   <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet" style="max-width:480px">
@@ -2341,7 +2394,7 @@
       'use strict';
 
       // =========================================================================
-      // 2. PRE-CONNECTED LIVE STORAGE & ROBUST LOCAL DATE PARSER
+      // 1. PRE-CONNECTED LIVE STORAGE & ROBUST LOCAL DATE PARSER
       // =========================================================================
       const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxpRw45QqjiZmu58CepaIeIuOi-EEUKPUXMStG3XQSUbkHPGYoJYpY66CtBQLYLrTaDwQ/exec';
       const NS = 'myphone_workbook_live_v5';
@@ -2368,6 +2421,7 @@
         settings: { scriptUrl: DEFAULT_API_URL, reviewLink: '', defaultBenefit: 0.500 },
         activeBillJob: null,
         activeWaJob: null,
+        activeReport: null,
         pendingDelete: null
       };
 
@@ -2376,33 +2430,27 @@
       const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       const uid = () => 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
 
-      // Exact device local YYYY-MM-DD (never UTC shift)
       function localISO(d = new Date()) {
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
       const todayISO = () => localISO(new Date());
       const monthISO = () => todayISO().slice(0, 7);
 
-      // Robust Google Sheets date normalizer -> local YYYY-MM-DD
       function normalizeDate(val) {
         if (!val) return '';
         if (val instanceof Date && !isNaN(val)) return localISO(val);
         const s = String(val).trim();
         if (!s) return '';
-        // Already YYYY-MM-DD
         if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-        // ISO timestamp e.g. 2026-11-18T20:00:00.000Z -> convert to local date
         if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
           const dt = new Date(s);
           if (!isNaN(dt)) return localISO(dt);
           return s.slice(0, 10);
         }
-        // DD/MM/YYYY or MM/DD/YYYY or DD-MM-YYYY
         const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
         if (m) {
           let a = parseInt(m[1], 10), b = parseInt(m[2], 10), y = parseInt(m[3], 10);
           if (y < 100) y += 2000;
-          // Prefer DD/MM/YYYY (Oman standard) unless second part > 12
           let day = a, mon = b;
           if (b > 12 && a <= 12) { mon = a; day = b; }
           return `${y}-${String(mon).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -2507,232 +2555,34 @@
       }
 
       // =========================================================================
-      // 3. GOOGLE SHEETS 2-WAY SYNC (PRE-CONNECTED + ZERO-WAIT OPTIMISTIC UI)
-      // =========================================================================
-      function getApiUrl() {
-        return (state.settings.scriptUrl || DEFAULT_API_URL).trim();
-      }
-
-      function toApiPayload(action, data) {
-        if (action === 'addService' || action === 'updateService') {
-          const months = data.warrantyMonths !== undefined ? data.warrantyMonths : (data.warrantyDays ? Math.round(data.warrantyDays / 30) : 0);
-          return {
-            id: data.id,
-            no: data.no || '',
-            date: data.date,
-            model: data.model,
-            complaint: data.complaint,
-            amount: parseFloat(data.amount) || 0,
-            benefit: parseFloat(data.benefit) || 0,
-            warranty: !!data.hasWarranty,
-            customerName: data.customerName || '',
-            phone: data.customerPhone || '',
-            imei: data.imei4 || '',
-            warrantyExpiry: data.warrantyEnd || '',
-            warrantyMonths: data.hasWarranty ? months : 0
-          };
-        }
-        if (action === 'addSpare' || action === 'updateSpare') {
-          return {
-            id: data.id,
-            date: data.date,
-            dealer: data.dealer,
-            item: data.desc || '',
-            type: data.type === 'PAYMENT' ? 'Payment' : 'Purchase',
-            amount: parseFloat(data.amount) || 0,
-            note: data.note || ''
-          };
-        }
-        if (action === 'addJob' || action === 'updateJob') {
-          return {
-            id: data.id,
-            jobNo: data.jobNo,
-            date: data.date,
-            customerName: data.customer || '',
-            phone: data.phone || '',
-            model: data.model || '',
-            imei: data.imei || '',
-            passcode: data.passcode || '',
-            condition: Array.isArray(data.conditions) ? data.conditions.join(', ') : (data.condition || 'Normal Condition'),
-            complaint: data.complaint || '',
-            estimate: parseFloat(data.estimated) || 0,
-            advance: parseFloat(data.advance) || 0,
-            status: data.status || 'Checking',
-            notes: data.remarks || ''
-          };
-        }
-        return data;
-      }
-
-      async function apiPost(payload) {
-        const url = getApiUrl();
-        if (!url) return { ok: true, local: true };
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        return await res.json();
-      }
-
-      function backgroundSync(action, data) {
-        saveLocal();
-        const url = getApiUrl();
-        if (!url) {
-          setSyncState('local', 'Local Mode');
-          return;
-        }
-        setSyncState('syncing', 'Syncing...');
-        const mapped = toApiPayload(action, data);
-        apiPost({ action, data: mapped }).then(res => {
-          if (res && res.ok) {
-            if (action === 'addService' && res.no) {
-              state.services = state.services.map(s => s.id === data.id ? { ...s, id: res.id || ('srv_' + res.no), no: res.no } : s);
-              saveLocal();
-            }
-            setSyncState('synced', 'Synced ✓');
-          } else {
-            setSyncState('retry', 'Retry Sync');
-          }
-        }).catch(() => {
-          setSyncState('retry', 'Retry Sync');
-        });
-      }
-
-      function normalizeIncomingService(r) {
-        const wMonths = parseInt(r.warrantyMonths, 10) || 0;
-        const wDays = parseInt(r.warrantyDays, 10) || (wMonths * 30);
-        return {
-          id: r.id || (r.no ? 'srv_' + r.no : uid()),
-          no: r.no || '',
-          date: normalizeDate(r.date) || todayISO(),
-          model: String(r.model || ''),
-          complaint: String(r.complaint || ''),
-          amount: fmtOMR(r.amount),
-          benefit: r.benefit !== undefined && r.benefit !== '' ? fmtOMR(r.benefit) : fmtOMR(state.settings.defaultBenefit),
-          hasWarranty: !!(r.warranty !== undefined ? r.warranty : r.hasWarranty),
-          warrantyDays: wDays,
-          warrantyMonths: wMonths,
-          warrantyEnd: normalizeDate(r.warrantyExpiry || r.warrantyEnd),
-          customerName: String(r.customerName || ''),
-          customerPhone: String(r.phone || r.customerPhone || ''),
-          imei4: String(r.imei || r.imei4 || '')
-        };
-      }
-
-      function normalizeIncomingSpare(r) {
-        return {
-          id: r.id || uid(),
-          date: normalizeDate(r.date) || todayISO(),
-          dealer: String(r.dealer || ''),
-          desc: String(r.item || r.desc || ''),
-          type: String(r.type || 'PURCHASE').toUpperCase(),
-          amount: fmtOMR(r.amount),
-          note: String(r.note || '')
-        };
-      }
-
-      function normalizeIncomingJob(r) {
-        const condArr = Array.isArray(r.conditions)
-          ? r.conditions
-          : String(r.condition || 'Normal Condition').split(',').map(x => x.trim()).filter(Boolean);
-        return {
-          id: r.id || uid(),
-          jobNo: String(r.jobNo || 'JOB-001'),
-          date: normalizeDate(r.date) || todayISO(),
-          customer: String(r.customerName || r.customer || ''),
-          phone: String(r.phone || ''),
-          model: String(r.model || ''),
-          imei: String(r.imei || ''),
-          passcode: String(r.passcode || ''),
-          complaint: String(r.complaint || ''),
-          conditions: condArr.length ? condArr : ['Normal Condition'],
-          estimated: fmtOMR(r.estimate !== undefined ? r.estimate : r.estimated),
-          advance: fmtOMR(r.advance),
-          status: String(r.status || 'Checking'),
-          remarks: String(r.notes || r.remarks || '')
-        };
-      }
-
-      async function pullCloudData(silent = false) {
-        const url = getApiUrl();
-        if (!url) {
-          setSyncState('local', 'Local Mode');
-          if (!silent) showToast('Local Mode — configure Sheet URL in Settings', 'info');
-          return;
-        }
-        setSyncState('syncing', 'Syncing...');
-        try {
-          const resp = await fetch(url);
-          const res = await resp.json();
-          if (res && Array.isArray(res.services)) state.services = res.services.map(normalizeIncomingService).reverse();
-          if (res && Array.isArray(res.spares)) state.spares = res.spares.map(normalizeIncomingSpare).reverse();
-          if (res && Array.isArray(res.jobs)) state.jobs = res.jobs.map(normalizeIncomingJob).reverse();
-          const rawSett = res && (res.settlements || res.benefitPayouts);
-          if (Array.isArray(rawSett)) {
-            state.benefitPayouts = rawSett.map(p => ({
-              id: p.id || uid(),
-              date: normalizeDate(p.date) || todayISO(),
-              amount: fmtOMR(p.amount),
-              note: String(p.note || '')
-            })).reverse();
-          }
-          saveLocal();
-          renderAll();
-          setSyncState('synced', 'Synced ✓');
-          if (!silent) showToast('Synced with Google Sheet', 'success');
-        } catch (_) {
-          setSyncState('retry', 'Retry Sync');
-          if (!silent) showToast('Sync failed — working offline', 'error');
-        }
-      }
-
-      // =========================================================================
-      // 4. LAZY-LOADED PDF LIBRARIES (ONLY ON PDF CLICK)
-      // =========================================================================
-      const loadedScripts = {};
-      function loadScript(src) {
-        if (loadedScripts[src]) return loadedScripts[src];
-        loadedScripts[src] = new Promise((resolve, reject) => {
-          const s = document.createElement('script');
-          s.src = src;
-          s.onload = resolve;
-          s.onerror = () => reject(new Error('Failed to load ' + src));
-          document.head.appendChild(s);
-        });
-        return loadedScripts[src];
-      }
-
-      async function ensureJsPDF() {
-        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
-      }
-
-      async function ensureHtml2Canvas() {
-        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
-      }
-
-      // =========================================================================
-      // 5. LIVE DIGITAL CLOCK
+      // 2. CLOCK, MODALS, NAVIGATION & LAZY PDF LOADERS
       // =========================================================================
       function updateClock() {
         const now = new Date();
         let h = now.getHours();
         const ampm = h >= 12 ? 'PM' : 'AM';
         h = h % 12 || 12;
-        $('clk-hh').textContent = String(h).padStart(2, '0');
-        $('clk-mm').textContent = String(now.getMinutes()).padStart(2, '0');
-        $('clk-ss').textContent = String(now.getSeconds()).padStart(2, '0');
-        $('clk-ampm').textContent = ampm;
-        $('clk-weekday').textContent = now.toLocaleDateString('en-US', { weekday: 'long' });
-        $('clk-date').textContent = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        if ($('clk-hh')) $('clk-hh').textContent = String(h).padStart(2, '0');
+        if ($('clk-mm')) $('clk-mm').textContent = String(now.getMinutes()).padStart(2, '0');
+        if ($('clk-ss')) $('clk-ss').textContent = String(now.getSeconds()).padStart(2, '0');
+        if ($('clk-ampm')) $('clk-ampm').textContent = ampm;
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        if ($('clk-weekday')) $('clk-weekday').textContent = days[now.getDay()];
+        if ($('clk-date')) $('clk-date').textContent = formatDisplayDate(localISO(now));
       }
 
-      // =========================================================================
-      // 6. MODALS, NAVIGATION & SILENT ACCESS CONTROL
-      // =========================================================================
-      function openModal(id) { $(id).classList.add('open'); }
-      function closeModal(id) { $(id).classList.remove('open'); }
+      function openModal(id) {
+        const el = $(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = $(id);
+        if (el) {
+          el.classList.remove('open');
+          el.classList.remove('print-active');
+        }
+      }
 
       function applyPrivilegeUI() {
         document.querySelectorAll('.priv-only').forEach(el => {
@@ -2742,422 +2592,289 @@
 
       function switchTab(tab) {
         state.tab = tab;
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        const target = $('tab-' + tab);
-        if (target) target.classList.remove('hidden');
+        ['home', 'services', 'spares', 'jobs', 'reports'].forEach(t => {
+          const panel = $(`tab-${t}`);
+          if (panel) panel.classList.toggle('hidden', t !== tab);
+        });
         document.querySelectorAll('[data-tab]').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.tab === tab);
         });
-        const titles = { home: 'Home', services: 'Services', spares: 'Spares', jobs: 'Job Entry', reports: 'Reports' };
-        $('desktop-page-title').textContent = titles[tab] || 'MYPhone';
+        const titles = { home: 'Home', services: 'Services', spares: 'Spares Day Book', jobs: 'Job Entry', reports: 'Reports' };
+        if ($('desktop-page-title')) $('desktop-page-title').textContent = titles[tab] || 'Home';
         renderAll();
       }
 
+      function loadScriptOnce(src, checkFn) {
+        if (checkFn()) return Promise.resolve();
+        return new Promise((resolve, reject) => {
+          const existing = document.querySelector(`script[src="${src}"]`);
+          if (existing) {
+            existing.addEventListener('load', () => resolve(), { once: true });
+            existing.addEventListener('error', reject, { once: true });
+            return;
+          }
+          const s = document.createElement('script');
+          s.src = src;
+          s.onload = () => resolve();
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+
+      const ensureJsPDF = () => loadScriptOnce(
+        'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+        () => !!(window.jspdf && window.jspdf.jsPDF)
+      ).then(() => loadScriptOnce(
+        'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js',
+        () => !!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API && window.jspdf.jsPDF.API.autoTable)
+      ));
+
+      const ensureHtml2Canvas = () => loadScriptOnce(
+        'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+        () => typeof window.html2canvas === 'function'
+      );
+
       // =========================================================================
-      // 7. RENDER HOME
+      // 3. 2-WAY CLOUD SYNC WITH GOOGLE SHEETS (WORK DATA, SPARES, JOBS, BENEFIT_LOG)
+      // =========================================================================
+      async function pullCloudData(silent = false) {
+        const url = state.settings.scriptUrl;
+        if (!url) {
+          setSyncState('local', 'Local Mode');
+          return;
+        }
+        setSyncState('syncing', 'Syncing...');
+        try {
+          const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || 'Sync error');
+
+          if (Array.isArray(json.services)) {
+            const defBen = parseFloat(state.settings.defaultBenefit) > 0 ? parseFloat(state.settings.defaultBenefit) : 0.500;
+            state.services = json.services.map(s => {
+              const d = normalizeDate(s.date) || todayISO();
+              const exp = normalizeDate(s.warrantyExpiry);
+              const wDays = Number(s.warrantyMonths) ? Number(s.warrantyMonths) * 30 : 30;
+              const rawBen = parseFloat(s.benefit);
+              const benVal = (!isNaN(rawBen) && rawBen > 0) ? rawBen : defBen;
+              return {
+                id: s.id || ('srv_' + (s.no || uid())),
+                no: s.no || '',
+                date: d,
+                model: s.model || '',
+                complaint: s.complaint || '',
+                amount: fmtOMR(s.amount),
+                benefit: fmtOMR(benVal),
+                hasWarranty: !!s.warranty,
+                warrantyDays: wDays,
+                warrantyMonths: Number(s.warrantyMonths) || 0,
+                warrantyEnd: exp || (s.warranty ? addDays(d, wDays) : ''),
+                customerName: s.customerName || '',
+                customerPhone: s.phone || '',
+                imei4: s.imei || ''
+              };
+            }).reverse();
+          }
+          if (Array.isArray(json.spares)) {
+            state.spares = json.spares.map(sp => ({
+              id: sp.id || uid(),
+              date: normalizeDate(sp.date) || todayISO(),
+              dealer: sp.dealer || '',
+              desc: sp.item || '',
+              type: String(sp.type || 'PURCHASE').toUpperCase() === 'PAYMENT' ? 'PAYMENT' : 'PURCHASE',
+              amount: fmtOMR(sp.amount)
+            })).reverse();
+          }
+          if (Array.isArray(json.jobs)) {
+            state.jobs = json.jobs.map(j => ({
+              id: j.id || uid(),
+              jobNo: j.jobNo || '',
+              date: normalizeDate(j.date) || todayISO(),
+              customer: j.customerName || '',
+              phone: j.phone || '',
+              model: j.model || '',
+              passcode: j.passcode || j.imei || '',
+              complaint: j.complaint || '',
+              conditions: j.condition ? j.condition.split(',').map(x => x.trim()).filter(Boolean) : ['Normal Condition'],
+              estimated: fmtOMR(j.estimate),
+              advance: fmtOMR(j.advance),
+              status: j.status || 'Checking',
+              remarks: j.notes || ''
+            })).reverse();
+          }
+          if (Array.isArray(json.settlements)) {
+            state.benefitPayouts = json.settlements.map(b => ({
+              id: b.id || uid(),
+              date: normalizeDate(b.date) || todayISO(),
+              amount: fmtOMR(b.amount),
+              note: b.note || ''
+            })).reverse();
+          }
+
+          saveLocal();
+          renderAll();
+          setSyncState('synced', 'Synced ✓');
+          if (!silent) showToast('Synced with Google Sheets', 'success');
+        } catch (err) {
+          setSyncState('retry', 'Retry Sync');
+          if (!silent) showToast(`Sync error: ${err.message}`, 'error');
+        }
+      }
+
+      async function backgroundSync(action, data) {
+        saveLocal();
+        const url = state.settings.scriptUrl;
+        if (!url) {
+          setSyncState('local', 'Local Mode');
+          return;
+        }
+        setSyncState('syncing', 'Saving...');
+        const payload = { ...data };
+        if (action.includes('Service')) {
+          payload.warranty = !!data.hasWarranty;
+          payload.phone = data.customerPhone || '';
+          payload.imei = data.imei4 || '';
+          payload.warrantyExpiry = data.warrantyEnd || '';
+        } else if (action.includes('Spare')) {
+          payload.item = data.desc || '';
+          payload.type = data.type === 'PAYMENT' ? 'Payment' : 'Purchase';
+        } else if (action.includes('Job')) {
+          payload.customerName = data.customer || '';
+          payload.condition = Array.isArray(data.conditions) ? data.conditions.join(', ') : (data.condition || 'Normal Condition');
+          payload.estimate = data.estimated || 0;
+          payload.notes = data.remarks || '';
+        }
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action, data: payload })
+          });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || 'Sync failed');
+          if (action === 'addService' && json.no && data.id) {
+            state.services = state.services.map(s => s.id === data.id ? { ...s, no: json.no } : s);
+            saveLocal();
+          }
+          setSyncState('synced', 'Synced ✓');
+        } catch (_) {
+          setSyncState('retry', 'Retry Sync');
+        }
+      }
+
+      // =========================================================================
+      // 4. HOME, SERVICES, SPARES & JOB ENTRY RENDERERS
       // =========================================================================
       function renderHome() {
-        const today = todayISO();
-        const curMonth = monthISO();
-        const todaySvcs = state.services.filter(s => s.date === today);
-        const todayAmt = todaySvcs.reduce((a, b) => a + (+b.amount || 0), 0);
-        const monthAmt = state.services.filter(s => (s.date || '').startsWith(curMonth))
-          .reduce((a, b) => a + (+b.amount || 0), 0);
+        const tISO = todayISO();
+        const mISO = monthISO();
+        const todayRows = state.services.filter(s => s.date === tISO);
+        const monthRows = state.services.filter(s => (s.date || '').startsWith(mISO));
+        const todayAmt = todayRows.reduce((a, b) => a + (+b.amount || 0), 0);
+        const monthAmt = monthRows.reduce((a, b) => a + (+b.amount || 0), 0);
 
         $('kpi-today-amt').textContent = fmtOMR(todayAmt);
-        $('kpi-today-cnt').textContent = todaySvcs.length;
+        $('kpi-today-cnt').textContent = todayRows.length;
         $('kpi-month-amt').textContent = fmtOMR(monthAmt);
         $('home-rev-sub').textContent = `${fmtOMR(monthAmt)} OMR`;
-        $('today-date-tag').textContent = formatDisplayDate(today);
-        $('today-badge').textContent = `${todaySvcs.length} • ${fmtOMR(todayAmt)} OMR`;
+        $('today-date-tag').textContent = formatDisplayDate(tISO);
+        $('today-badge').textContent = `${todayRows.length} • ${fmtOMR(todayAmt)} OMR`;
 
         const tbody = $('today-tbody');
-        if (!todaySvcs.length) {
-          tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:20px">No services recorded today</td></tr>`;
-          return;
-        }
-        tbody.innerHTML = todaySvcs.map(s => `
-          <tr>
-            <td class="c-date">${esc(formatDisplayDate(s.date))}</td>
-            <td class="c-model">${esc(s.model)}</td>
-            <td class="c-comp">${esc(s.complaint)}</td>
-            <td class="c-amt">${fmtOMR(s.amount)}</td>
-          </tr>
-        `).join('');
-      }
-
-      // =========================================================================
-      // 8. REVENUE ANALYTICS MODAL (PURE SVG BAR CHART)
-      // =========================================================================
-      function renderRevenueAnalytics(selectedKey = null) {
-        const mode = state.revMode;
-        $('rev-in-date').classList.toggle('hidden', mode !== 'daily');
-        $('rev-in-month').classList.toggle('hidden', mode !== 'monthly');
-        $('rev-in-year').classList.toggle('hidden', mode !== 'yearly');
-
-        const buckets = [];
-        const now = new Date();
-
-        if (mode === 'daily') {
-          $('rev-caption').textContent = 'Last 14 Days';
-          $('rev-search-lbl').textContent = 'Search Specific Date';
-          for (let i = 13; i >= 0; i--) {
-            const d = new Date(now);
-            d.setDate(now.getDate() - i);
-            const k = localISO(d);
-            const rows = state.services.filter(s => s.date === k);
-            buckets.push({ key: k, label: `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`, total: rows.reduce((a, b) => a + (+b.amount || 0), 0) });
-          }
-        } else if (mode === 'monthly') {
-          $('rev-caption').textContent = 'Last 12 Months';
-          $('rev-search-lbl').textContent = 'Search Specific Month';
-          for (let i = 11; i >= 0; i--) {
-            const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-            const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-            const rows = state.services.filter(s => (s.date || '').startsWith(k));
-            buckets.push({ key: k, label: d.toLocaleDateString('en-US', { month: 'short' }), total: rows.reduce((a, b) => a + (+b.amount || 0), 0) });
-          }
+        if (!todayRows.length) {
+          tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:18px 10px">No services logged today</td></tr>`;
         } else {
-          $('rev-caption').textContent = 'Yearly Overview (Last 5 Years)';
-          $('rev-search-lbl').textContent = 'Search Specific Year';
-          for (let i = 4; i >= 0; i--) {
-            const y = String(now.getFullYear() - i);
-            const rows = state.services.filter(s => (s.date || '').startsWith(y));
-            buckets.push({ key: y, label: y, total: rows.reduce((a, b) => a + (+b.amount || 0), 0) });
-          }
-        }
-
-        const maxVal = Math.max(...buckets.map(b => b.total), 1);
-        const sumTotal = buckets.reduce((a, b) => a + b.total, 0);
-        $('rev-total-pill').textContent = `${fmtOMR(sumTotal)} OMR`;
-        const activeKey = selectedKey || buckets[buckets.length - 1].key;
-
-        const W = Math.max(460, buckets.length * 46);
-        const H = 220;
-        const padT = 26, padB = 28, padX = 12;
-        const plotH = H - padT - padB;
-        const slotW = (W - padX * 2) / buckets.length;
-        const barW = Math.min(30, slotW * 0.62);
-
-        const barsSVG = buckets.map((b, i) => {
-          const x = padX + i * slotW + (slotW - barW) / 2;
-          const bh = b.total > 0 ? Math.max(10, (b.total / maxVal) * plotH) : 5;
-          const y = padT + (plotH - bh);
-          const isSel = b.key === activeKey;
-          const fill = isSel ? 'url(#barGold)' : (b.total > 0 ? 'url(#barBlue)' : 'rgba(255,255,255,0.08)');
-          const valColor = isSel ? '#f5b83d' : (b.total > 0 ? '#a1a6c2' : '#525770');
-          return `<g class="svg-bar-group" data-bkey="${b.key}">
-            <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${valColor}">${b.total > 0 ? b.total.toFixed(1) : '0'}</text>
-            <rect class="bar-rect" x="${x}" y="${y}" width="${barW}" height="${bh}" rx="6" fill="${fill}"/>
-            <text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" font-size="10" font-weight="600" fill="${isSel ? '#f5b83d' : '#7b809e'}">${b.label}</text>
-          </g>`;
-        }).join('');
-
-        $('rev-svg-wrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d79ff"/><stop offset="100%" stop-color="#2554f5"/></linearGradient>
-            <linearGradient id="barGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffd466"/><stop offset="100%" stop-color="#f5b233"/></linearGradient>
-          </defs>
-          <line x1="${padX}" y1="${padT + plotH}" x2="${W - padX}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-          ${barsSVG}
-        </svg>`;
-
-        const matched = state.services.filter(s => (s.date || '').startsWith(activeKey));
-        $('rev-res-period').textContent = activeKey;
-        $('rev-res-cnt').textContent = matched.length;
-        $('rev-res-amt').textContent = `${fmtOMR(matched.reduce((a, b) => a + (+b.amount || 0), 0))} OMR`;
-      }
-
-      // =========================================================================
-      // 9. SECRET HIDDEN BENEFIT & PRIVATE FINANCIAL VAULT (PIN 256660 ONLY)
-      // =========================================================================
-      function getVaultFilteredData() {
-        const today = todayISO();
-        const curMonth = monthISO();
-        const curYear = today.slice(0, 4);
-        const fDate = $('v-from').value || today;
-        const tDate = $('v-to').value || today;
-        const q = ($('v-search').value || '').trim().toLowerCase();
-
-        const matchPeriod = d => {
-          if (state.vaultPeriod === 'today') return d === today;
-          if (state.vaultPeriod === 'month') return (d || '').startsWith(curMonth);
-          if (state.vaultPeriod === 'year') return (d || '').startsWith(curYear);
-          if (state.vaultPeriod === 'custom') return d >= fDate && d <= tDate;
-          return true;
-        };
-
-        const svcs = state.services.filter(s => {
-          if (!matchPeriod(s.date)) return false;
-          if (!q) return true;
-          return [s.model, s.complaint, s.date].some(v => String(v || '').toLowerCase().includes(q));
-        });
-
-        const spPurchases = state.spares.filter(s => s.type === 'PURCHASE' && matchPeriod(s.date));
-        return { svcs, spPurchases };
-      }
-
-      function renderVault() {
-        if (!state.isPriv) return;
-        const today = todayISO();
-        const curMonth = monthISO();
-
-        // Overall Benefit Settlement Totals (Earned vs Received vs Pending)
-        const totalEarned = state.services.reduce((a, b) => a + (+b.benefit || 0), 0);
-        const totalReceived = state.benefitPayouts.reduce((a, b) => a + (+b.amount || 0), 0);
-        const totalPending = totalEarned - totalReceived;
-
-        $('v-total-earned').textContent = fmtOMR(totalEarned);
-        $('v-total-received').textContent = fmtOMR(totalReceived);
-        $('v-total-pending').textContent = fmtOMR(totalPending);
-        $('v-pending-val-wrap').style.color = totalPending > 0 ? 'var(--gold)' : 'var(--emerald-soft)';
-        $('v-pending-card').style.borderColor = totalPending > 0 ? 'rgba(245,184,61,0.45)' : 'rgba(16,185,129,0.45)';
-
-        // Render Received Benefit History
-        const pList = $('v-payout-list');
-        if (!state.benefitPayouts.length) {
-          pList.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);text-align:center;padding:8px">No received benefit payouts recorded yet</div>`;
-        } else {
-          pList.innerHTML = state.benefitPayouts.map(p => `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-soft);font-size:12px">
-              <div style="min-width:0">
-                <strong style="color:var(--emerald-soft)">+${fmtOMR(p.amount)} OMR</strong>
-                <span style="color:var(--text-secondary);margin-left:6px">${esc(formatDisplayDate(p.date))}</span>
-                ${p.note ? `<div style="font-size:11px;color:var(--text-muted);margin-top:1px">${esc(p.note)}</div>` : ''}
-              </div>
-              <button type="button" data-delpayout="${p.id}" class="act-pill del" style="padding:4px 9px;font-size:11px">Delete</button>
-            </div>
+          tbody.innerHTML = todayRows.map(r => `
+            <tr>
+              <td class="c-date">${esc(formatDisplayDate(r.date))}</td>
+              <td class="c-model">${esc(r.model)}</td>
+              <td class="c-comp">${esc(r.complaint)}</td>
+              <td class="c-amt">${esc(fmtOMR(r.amount))}</td>
+            </tr>
           `).join('');
         }
-
-        const todayBen = state.services.filter(s => s.date === today).reduce((a, b) => a + (+b.benefit || 0), 0);
-        const monthBen = state.services.filter(s => (s.date || '').startsWith(curMonth)).reduce((a, b) => a + (+b.benefit || 0), 0);
-        const { svcs, spPurchases } = getVaultFilteredData();
-
-        const periodBen = svcs.reduce((a, b) => a + (+b.benefit || 0), 0);
-        const periodRev = svcs.reduce((a, b) => a + (+b.amount || 0), 0);
-        const sparesCost = spPurchases.reduce((a, b) => a + (+b.amount || 0), 0);
-        const netBal = periodRev - sparesCost;
-
-        $('v-today-ben').textContent = fmtOMR(todayBen);
-        $('v-month-ben').textContent = fmtOMR(monthBen);
-        $('v-period-ben').textContent = fmtOMR(periodBen);
-        $('v-rev-tot').textContent = `${fmtOMR(periodRev)} OMR`;
-        $('v-sp-tot').textContent = `${fmtOMR(sparesCost)} OMR`;
-        $('v-net-tot').textContent = `${fmtOMR(netBal)} OMR`;
-        $('v-default-ben').value = fmtOMR(state.settings.defaultBenefit);
-        $('v-custom-dates').classList.toggle('hidden', state.vaultPeriod !== 'custom');
-
-        // 6-Month Revenue vs Benefit pure-SVG grouped bar chart
-        const now = new Date();
-        const buckets = [];
-        for (let i = 5; i >= 0; i--) {
-          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-          const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-          const rows = state.services.filter(s => (s.date || '').startsWith(k));
-          buckets.push({
-            label: d.toLocaleDateString('en-US', { month: 'short' }),
-            rev: rows.reduce((a, b) => a + (+b.amount || 0), 0),
-            ben: rows.reduce((a, b) => a + (+b.benefit || 0), 0)
-          });
-        }
-        const maxVal = Math.max(...buckets.map(b => Math.max(b.rev, b.ben)), 1);
-        const W = 480, H = 200, padT = 24, padB = 26, padX = 16;
-        const plotH = H - padT - padB;
-        const slotW = (W - padX * 2) / buckets.length;
-        const bw = 18;
-
-        const svgGroups = buckets.map((b, i) => {
-          const cx = padX + i * slotW + slotW / 2;
-          const rh = b.rev > 0 ? Math.max(6, (b.rev / maxVal) * plotH) : 4;
-          const bh = b.ben > 0 ? Math.max(6, (b.ben / maxVal) * plotH) : 4;
-          const ry = padT + (plotH - rh);
-          const by = padT + (plotH - bh);
-          return `<g>
-            <rect x="${cx - bw - 2}" y="${ry}" width="${bw}" height="${rh}" rx="5" fill="#3b6bff"/>
-            <text x="${cx - bw / 2 - 2}" y="${ry - 5}" text-anchor="middle" font-size="8.5" fill="#9cb8ff">${b.rev > 0 ? b.rev.toFixed(1) : '0'}</text>
-            <rect x="${cx + 2}" y="${by}" width="${bw}" height="${bh}" rx="5" fill="#f5b83d"/>
-            <text x="${cx + bw / 2 + 2}" y="${by - 5}" text-anchor="middle" font-size="8.5" fill="#f5b83d">${b.ben > 0 ? b.ben.toFixed(1) : '0'}</text>
-            <text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10" font-weight="600" fill="#8d92b0">${b.label}</text>
-          </g>`;
-        }).join('');
-
-        $('v-svg-wrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-          <line x1="${padX}" y1="${padT + plotH}" x2="${W - padX}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-          ${svgGroups}
-        </svg>`;
-
-        // Detailed Benefit Log with inline edit
-        const tbody = $('v-log-tbody');
-        if (!svcs.length) {
-          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px">No services in this period</td></tr>`;
-          return;
-        }
-        tbody.innerHTML = svcs.map(s => `
-          <tr>
-            <td style="color:var(--text-secondary);white-space:nowrap">${esc(formatDisplayDate(s.date))}</td>
-            <td style="font-weight:600">${esc(s.model)}</td>
-            <td style="color:var(--text-secondary)">${esc(s.complaint)}</td>
-            <td style="text-align:right;font-variant-numeric:tabular-nums">${fmtOMR(s.amount)}</td>
-            <td style="text-align:right">
-              <input type="number" step="0.001" min="0" class="vault-inline-in" data-vben-id="${s.id}" value="${fmtOMR(s.benefit)}" />
-            </td>
-          </tr>
-        `).join('');
       }
 
-      async function exportPrivateVaultPDF() {
-        const { svcs, spPurchases } = getVaultFilteredData();
-        if (!svcs.length && !state.benefitPayouts.length) { showToast('No records to export', 'error'); return; }
-        showToast('Generating Private Financial PDF...', 'info');
-        try {
-          await ensureJsPDF();
-          const { jsPDF } = window.jspdf;
-          const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-          doc.setFontSize(15);
-          doc.text('MYPhone — Private Benefit & Settlement Summary', 14, 15);
-          doc.setFontSize(9.5);
-          doc.setTextColor(90);
-          doc.text(`Period: ${state.vaultPeriod.toUpperCase()}  |  Generated: ${todayISO()}`, 14, 21);
-
-          const totalEarned = state.services.reduce((a, b) => a + (+b.benefit || 0), 0);
-          const totalReceived = state.benefitPayouts.reduce((a, b) => a + (+b.amount || 0), 0);
-          const totalPending = totalEarned - totalReceived;
-
-          doc.setFontSize(10);
-          doc.setTextColor(17, 17, 17);
-          doc.text(`Total Earned: ${fmtOMR(totalEarned)} OMR  |  Received: ${fmtOMR(totalReceived)} OMR  |  Pending: ${fmtOMR(totalPending)} OMR`, 14, 28);
-
-          const rev = svcs.reduce((a, b) => a + (+b.amount || 0), 0);
-          const ben = svcs.reduce((a, b) => a + (+b.benefit || 0), 0);
-          const sp = spPurchases.reduce((a, b) => a + (+b.amount || 0), 0);
-
-          let curY = 34;
-          if (svcs.length) {
-            doc.autoTable({
-              startY: curY,
-              head: [['Date', 'Model', 'Complaint', 'Amount (OMR)', 'Benefit (OMR)']],
-              body: svcs.map(r => [r.date, r.model, r.complaint, fmtOMR(r.amount), fmtOMR(r.benefit)]),
-              theme: 'grid',
-              headStyles: { fillColor: [242, 242, 242], textColor: [17, 17, 17] },
-              styles: { fontSize: 9 },
-              columnStyles: { 3: { halign: 'right' }, 4: { halign: 'right' } }
-            });
-            curY = doc.lastAutoTable.finalY + 8;
-            doc.setFontSize(10);
-            doc.setTextColor(17, 17, 17);
-            doc.text(`Period Revenue: ${fmtOMR(rev)} OMR  |  Spares Cost: ${fmtOMR(sp)} OMR  |  Period Benefit: ${fmtOMR(ben)} OMR`, 196, curY, { align: 'right' });
-            curY += 10;
-          }
-
-          if (state.benefitPayouts.length) {
-            doc.setFontSize(11);
-            doc.setTextColor(17, 17, 17);
-            doc.text('Received Benefit History', 14, curY);
-            doc.autoTable({
-              startY: curY + 4,
-              head: [['Date', 'Note', 'Received (OMR)']],
-              body: state.benefitPayouts.map(p => [p.date, p.note || '-', fmtOMR(p.amount)]),
-              theme: 'grid',
-              headStyles: { fillColor: [242, 242, 242], textColor: [17, 17, 17] },
-              styles: { fontSize: 9 },
-              columnStyles: { 2: { halign: 'right' } }
-            });
-          }
-
-          doc.save(`MYPhone_Private_Benefit_${todayISO()}.pdf`);
-          showToast('Private PDF downloaded', 'success');
-        } catch (_) {
-          showToast('PDF export failed', 'error');
-        }
-      }
-
-      // =========================================================================
-      // 10. RENDER SERVICES
-      // =========================================================================
       function renderServices() {
-        const isW = state.svcMode === 'warranty';
-        $('btn-mode-warranty').classList.toggle('active', isW);
-        $('btn-mode-phone').classList.toggle('active', !isW);
-
-        const q = $('svc-search-input').value.trim().toLowerCase();
+        const q = ($('svc-search-input').value || '').trim().toLowerCase();
         $('clr-svc-search').classList.toggle('hidden', !q);
+        $('btn-mode-warranty').classList.toggle('active', state.svcMode === 'warranty');
+        $('btn-mode-phone').classList.toggle('active', state.svcMode === 'phone');
 
-        const list = state.services.filter(s => {
-          if (isW && !s.hasWarranty) return false;
-          if (!q) return true;
-          return [s.model, s.complaint, s.customerName, s.customerPhone, s.date, s.imei4].some(v => String(v || '').toLowerCase().includes(q));
-        });
+        let list = [...state.services];
+        if (state.svcMode === 'warranty') {
+          list = list.filter(s => s.hasWarranty);
+        }
+        if (q) {
+          list = list.filter(s =>
+            String(s.no || '').toLowerCase().includes(q) ||
+            (s.model || '').toLowerCase().includes(q) ||
+            (s.complaint || '').toLowerCase().includes(q) ||
+            (s.customerName || '').toLowerCase().includes(q) ||
+            (s.customerPhone || '').toLowerCase().includes(q) ||
+            (s.imei4 || '').toLowerCase().includes(q)
+          );
+        }
+
         $('svc-count-lbl').textContent = `${list.length} record${list.length === 1 ? '' : 's'}`;
-
-        const container = $('services-list');
+        const box = $('services-list');
         if (!list.length) {
-          const hint = !state.services.length && !state.settings.scriptUrl
-            ? 'No services yet. Tap + New Service or connect Google Sheet in Settings.'
-            : `No matching ${isW ? 'warranty' : 'service'} records found.`;
-          container.innerHTML = `<div class="card empty-state" style="grid-column:1/-1">${hint}</div>`;
+          box.innerHTML = `<div class="card empty-state">No matching ${state.svcMode === 'warranty' ? 'warranty' : 'service'} records found.</div>`;
           return;
         }
 
-        if (isW) {
-          container.innerHTML = list.map(s => {
-            const left = daysRemaining(s.warrantyEnd);
-            const active = left >= 0;
-            const badge = active ? `<span class="badge green">Active</span>` : `<span class="badge red">Expired</span>`;
-            const daysTxt = active ? `${left} day${left === 1 ? '' : 's'} remaining` : `Expired ${Math.abs(left)}d ago`;
-            const waMsg = `MYPhone Warranty Card\nModel: ${s.model}\nService: ${s.complaint}\nDate: ${s.date}\nWarranty Until: ${s.warrantyEnd}${s.imei4 ? '\nIMEI Last 4: ' + s.imei4 : ''}\nMYPhone, Al Ansab, Muscat (+968 98449596)`;
-            return `<div class="card item-card">
-              <div class="row-between">
-                <div>
-                  <div style="font-size:15px;font-weight:800">${esc(s.model)}</div>
-                  <div style="font-size:12px;color:var(--text-secondary)">${esc(s.complaint)}</div>
+        box.innerHTML = list.map(s => {
+          const rem = s.hasWarranty ? daysRemaining(s.warrantyEnd) : -999;
+          const isAct = s.hasWarranty && rem >= 0;
+          const wBadge = s.hasWarranty
+            ? (isAct ? `<span class="badge green">Active &bull; ${rem}d left</span>` : `<span class="badge red">Expired</span>`)
+            : '';
+          const wInfo = s.hasWarranty ? `
+            <div class="info-box">
+              <div>Customer: <strong>${esc(s.customerName || '—')}</strong></div>
+              <div>Phone: <strong>${esc(s.customerPhone || '—')}</strong></div>
+              <div>IMEI Last 4: <strong>${esc(s.imei4 || '—')}</strong></div>
+              <div>Expiry: <strong>${esc(formatDisplayDate(s.warrantyEnd))}</strong></div>
+            </div>
+          ` : '';
+          const waCardText = `MYPhone Warranty Card\nModel: ${s.model}\nComplaint: ${s.complaint}\nDate: ${formatDisplayDate(s.date)}\nExpiry: ${formatDisplayDate(s.warrantyEnd)}\nAmount: ${fmtOMR(s.amount)} OMR`;
+
+          return `
+            <div class="card item-card">
+              <div class="row-between" style="align-items:flex-start">
+                <div style="min-width:0">
+                  <div style="font-size:11px;color:var(--text-secondary)">${s.no ? `<strong style="color:var(--primary-soft)">#${esc(s.no)}</strong> &bull; ` : ''}${esc(formatDisplayDate(s.date))}</div>
+                  <div style="font-size:15px;font-weight:800;color:#ffffff;margin-top:2px">${esc(s.model)}</div>
+                  <div style="font-size:12.5px;color:#cbd0e6;margin-top:1px">${esc(s.complaint)}</div>
                 </div>
-                ${badge}
-              </div>
-              <div class="info-box">
-                <div>Customer: <strong>${esc(s.customerName || 'Walk-in')}</strong></div>
-                <div>Phone: <strong>${esc(s.customerPhone || '—')}</strong></div>
-                <div>IMEI Last 4: <strong>${esc(s.imei4 || '—')}</strong></div>
-                <div>Expiry: <strong>${esc(formatDisplayDate(s.warrantyEnd))}</strong> (${daysTxt})</div>
-              </div>
-              <div class="card-actions">
-                ${s.customerPhone ? `<a href="tel:${esc(formatPhone968(s.customerPhone))}" class="act-pill call">Call</a>` : ''}
-                ${s.customerPhone ? `<a href="${waHref(s.customerPhone, waMsg)}" target="_blank" rel="noopener noreferrer" class="act-pill wa">WhatsApp Warranty Card</a>` : ''}
-              </div>
-            </div>`;
-          }).join('');
-        } else {
-          container.innerHTML = list.map(s => {
-            const wBadge = s.hasWarranty ? `<span class="badge ${daysRemaining(s.warrantyEnd) >= 0 ? 'green' : 'red'}">Warranty</span>` : '';
-            const waMsg = `Hello ${s.customerName || ''}, thank you for servicing your ${s.model} (${s.complaint}) at MYPhone, Al Ansab, Muscat. Amount: ${fmtOMR(s.amount)} OMR.`;
-            return `<div class="card item-card">
-              <div class="row-between">
-                <div>
-                  <div style="display:flex;align-items:center;gap:7px">
-                    <span style="font-size:15px;font-weight:800">${esc(s.model)}</span>
-                    ${wBadge}
-                  </div>
-                  <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">${esc(s.complaint)} &bull; ${esc(formatDisplayDate(s.date))}</div>
+                <div class="text-right" style="flex-shrink:0">
+                  <div style="font-size:15px;font-weight:800;color:var(--gold)">${esc(fmtOMR(s.amount))} <span style="font-size:10px;color:var(--text-muted)">OMR</span></div>
+                  <div style="margin-top:4px">${wBadge}</div>
                 </div>
-                <strong style="color:var(--gold);font-size:15px;white-space:nowrap">${fmtOMR(s.amount)} OMR</strong>
               </div>
+              ${wInfo}
               <div class="card-actions">
-                <button type="button" data-editsvc="${s.id}" class="act-pill blue">Edit</button>
-                ${s.customerPhone ? `<a href="${waHref(s.customerPhone, waMsg)}" target="_blank" rel="noopener noreferrer" class="act-pill wa">WhatsApp</a>` : ''}
-                ${state.isPriv ? `<button type="button" data-delsvc="${s.id}" class="act-pill del">Delete</button>` : ''}
+                <button type="button" data-editsvc="${esc(s.id)}" class="act-pill blue">Edit</button>
+                ${s.customerPhone ? `<a href="${waHref(s.customerPhone, waCardText)}" target="_blank" rel="noopener noreferrer" class="act-pill wa">WhatsApp</a>` : ''}
+                ${s.customerPhone ? `<a href="tel:${esc(s.customerPhone)}" class="act-pill call">Call</a>` : ''}
+                ${state.isPriv ? `<button type="button" data-delsvc="${esc(s.id)}" class="act-pill del">Delete</button>` : ''}
               </div>
-            </div>`;
-          }).join('');
-        }
+            </div>
+          `;
+        }).join('');
       }
 
-      // =========================================================================
-      // 11. RENDER SPARES
-      // =========================================================================
       function renderSpares() {
-        const dealers = [...new Set(state.spares.map(s => s.dealer).filter(Boolean))].sort();
-        $('dealer-list-dl').innerHTML = dealers.map(d => `<option value="${esc(d)}">`).join('');
+        const purch = state.spares.filter(s => s.type === 'PURCHASE').reduce((a, b) => a + (+b.amount || 0), 0);
+        const paid = state.spares.filter(s => s.type === 'PAYMENT').reduce((a, b) => a + (+b.amount || 0), 0);
+        $('sp-purch').textContent = fmtOMR(purch);
+        $('sp-paid').textContent = fmtOMR(paid);
+        $('sp-balance').textContent = fmtOMR(purch - paid);
 
+        const dealers = [...new Set(state.spares.map(s => s.dealer).filter(Boolean))].sort();
+        if ($('dealer-list-dl')) {
+          $('dealer-list-dl').innerHTML = dealers.map(d => `<option value="${esc(d)}"></option>`).join('');
+        }
         if (state.spareDealerFilter !== 'all' && !dealers.includes(state.spareDealerFilter)) {
           state.spareDealerFilter = 'all';
         }
@@ -3167,181 +2884,362 @@
         ].join('');
 
         const q = ($('sp-search-input').value || '').trim().toLowerCase();
-        const list = state.spares.filter(s => {
-          if (state.spareDealerFilter !== 'all' && s.dealer !== state.spareDealerFilter) return false;
-          if (!q) return true;
-          return [s.dealer, s.desc, s.date, s.type].some(v => String(v || '').toLowerCase().includes(q));
-        });
+        let list = [...state.spares];
+        if (state.spareDealerFilter !== 'all') list = list.filter(s => s.dealer === state.spareDealerFilter);
+        if (q) list = list.filter(s => (s.dealer || '').toLowerCase().includes(q) || (s.desc || '').toLowerCase().includes(q));
 
-        const purch = list.filter(s => s.type === 'PURCHASE').reduce((a, b) => a + (+b.amount || 0), 0);
-        const paid = list.filter(s => s.type === 'PAYMENT').reduce((a, b) => a + (+b.amount || 0), 0);
-        $('sp-purch').textContent = fmtOMR(purch);
-        $('sp-paid').textContent = fmtOMR(paid);
-        $('sp-balance').textContent = fmtOMR(purch - paid);
-
+        const box = $('spares-list');
         if (!list.length) {
-          $('spares-list').innerHTML = `<div class="card empty-state" style="grid-column:1/-1">No spare entries yet.</div>`;
+          box.innerHTML = `<div class="card empty-state">No spare entries found.</div>`;
           return;
         }
-        $('spares-list').innerHTML = list.map(s => `
-          <div class="card item-card">
-            <div class="row-between">
-              <div>
-                <div style="font-size:15px;font-weight:800">${esc(s.dealer)}</div>
-                <div style="font-size:12px;color:var(--text-secondary)">${esc(s.desc || '—')} &bull; ${esc(formatDisplayDate(s.date))}</div>
+        box.innerHTML = list.map(s => {
+          const isP = s.type === 'PURCHASE';
+          return `
+            <div class="card item-card">
+              <div class="row-between" style="align-items:flex-start">
+                <div style="min-width:0">
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <span class="badge ${isP ? 'amber' : 'green'}">${esc(s.type)}</span>
+                    <span style="font-size:11px;color:var(--text-secondary)">${esc(formatDisplayDate(s.date))}</span>
+                  </div>
+                  <div style="font-size:14.5px;font-weight:800;color:#ffffff;margin-top:4px">${esc(s.dealer)}</div>
+                  ${s.desc ? `<div style="font-size:12px;color:#cbd0e6;margin-top:2px">${esc(s.desc)}</div>` : ''}
+                </div>
+                <div style="font-size:15px;font-weight:800;color:${isP ? 'var(--amber)' : 'var(--emerald-soft)'}">
+                  ${isP ? '+' : '-'}${esc(fmtOMR(s.amount))} <span style="font-size:10px;color:var(--text-muted)">OMR</span>
+                </div>
               </div>
-              <div class="text-right">
-                <span class="badge ${s.type === 'PAYMENT' ? 'green' : 'amber'}">${s.type}</span>
-                <div style="font-size:15px;font-weight:800;margin-top:4px;color:${s.type === 'PAYMENT' ? 'var(--emerald-soft)' : 'var(--amber)'}">${fmtOMR(s.amount)} OMR</div>
+              <div class="card-actions">
+                <button type="button" data-editsp="${esc(s.id)}" class="act-pill blue">Edit</button>
+                ${state.isPriv ? `<button type="button" data-delsp="${esc(s.id)}" class="act-pill del">Delete</button>` : ''}
               </div>
             </div>
-            <div class="card-actions">
-              <button type="button" data-editsp="${s.id}" class="act-pill blue">Edit</button>
-              ${state.isPriv ? `<button type="button" data-delsp="${s.id}" class="act-pill del">Delete</button>` : ''}
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
-      // =========================================================================
-      // 12. RENDER JOB ENTRY (DELETE VISIBLE FOR BOTH 256660 AND 1122)
-      // =========================================================================
       function renderJobs() {
-        const q = $('job-search-input').value.trim().toLowerCase();
-        const list = state.jobs.filter(j => {
-          if (state.jobFilter !== 'All' && j.status !== state.jobFilter) return false;
-          if (!q) return true;
-          return [j.jobNo, j.customer, j.phone, j.model, j.complaint, (j.conditions || []).join(' ')].some(v => String(v || '').toLowerCase().includes(q));
-        });
+        const q = ($('job-search-input').value || '').trim().toLowerCase();
+        let list = [...state.jobs];
+        if (state.jobFilter !== 'All') list = list.filter(j => j.status === state.jobFilter);
+        if (q) {
+          list = list.filter(j =>
+            (j.jobNo || '').toLowerCase().includes(q) ||
+            (j.customer || '').toLowerCase().includes(q) ||
+            (j.phone || '').toLowerCase().includes(q) ||
+            (j.model || '').toLowerCase().includes(q) ||
+            (j.complaint || '').toLowerCase().includes(q)
+          );
+        }
         $('jobs-count').textContent = `${list.length} job${list.length === 1 ? '' : 's'}`;
-
+        const box = $('jobs-list');
         if (!list.length) {
-          $('jobs-list').innerHTML = `<div class="card empty-state" style="grid-column:1/-1">No jobs yet. Tap + New Job to create a customer job sheet.</div>`;
+          box.innerHTML = `<div class="card empty-state">No jobs found. Tap <strong>New Job</strong> to create a customer job sheet.</div>`;
           return;
         }
-        $('jobs-list').innerHTML = list.map(j => {
+        box.innerHTML = list.map(j => {
           const bal = Math.max(0, (+j.estimated || 0) - (+j.advance || 0));
-          const condStr = (j.conditions && j.conditions.length) ? j.conditions.join(', ') : 'Normal Condition';
-          return `<div class="card item-card">
-            <div class="row-between" style="align-items:flex-start">
-              <div>
-                <div style="display:flex;align-items:center;gap:8px">
-                  <span style="font-size:12px;font-weight:800;color:var(--gold)">${esc(j.jobNo)}</span>
-                  <span style="font-size:11.5px;color:var(--text-muted)">${esc(formatDisplayDate(j.date))}</span>
+          const statuses = ['Checking', 'Waiting for Spare', 'Ready', 'Completed'];
+          return `
+            <div class="card item-card">
+              <div class="row-between" style="align-items:flex-start">
+                <div style="min-width:0">
+                  <div style="font-size:11px;color:var(--text-secondary)">
+                    <strong style="color:var(--gold)">${esc(j.jobNo)}</strong> &bull; ${esc(formatDisplayDate(j.date))}
+                  </div>
+                  <div style="font-size:15px;font-weight:800;color:#ffffff;margin-top:2px">${esc(j.model)}</div>
+                  <div style="font-size:12.5px;color:#cbd0e6">${esc(j.complaint)}</div>
                 </div>
-                <div style="font-size:15.5px;font-weight:800;margin-top:2px">${esc(j.model)}</div>
-                <div style="font-size:12px;color:var(--text-secondary)">${esc(j.complaint)}</div>
+                <select data-jobstatus-sel="${esc(j.id)}" class="status-select">
+                  ${statuses.map(st => `<option value="${st}" ${j.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                </select>
               </div>
-              <select class="status-select" data-jobstatus-sel="${j.id}" aria-label="Job Status">
-                ${['Checking', 'Waiting for Spare', 'Ready', 'Completed'].map(st => `<option value="${st}" ${j.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-              </select>
+              <div class="info-box">
+                <div>Customer: <strong>${esc(j.customer)}</strong></div>
+                <div>Phone: <strong>${esc(j.phone)}</strong></div>
+                <div>Estimate: <strong>${esc(fmtOMR(j.estimated))} OMR</strong></div>
+                <div>Balance: <strong style="color:var(--gold)">${esc(fmtOMR(bal))} OMR</strong></div>
+              </div>
+              <div class="card-actions">
+                <button type="button" data-billjob="${esc(j.id)}" class="act-pill gold">Customer Bill PDF</button>
+                <button type="button" data-wajob="${esc(j.id)}" class="act-pill wa">WhatsApp</button>
+                ${j.status !== 'Completed' ? `<button type="button" data-completejob="${esc(j.id)}" class="act-pill blue">Complete &rarr; Service</button>` : ''}
+                <button type="button" data-editjob="${esc(j.id)}" class="act-pill">Edit</button>
+                <button type="button" data-deljob="${esc(j.id)}" class="act-pill del">Delete</button>
+              </div>
             </div>
-            <div class="info-box">
-              <div>Customer: <strong>${esc(j.customer)}</strong></div>
-              <div>Phone: <strong>${esc(j.phone)}</strong></div>
-              <div>Condition: <strong>${esc(condStr)}</strong></div>
-              <div>Est / Adv / Bal: <strong style="color:var(--gold)">${fmtOMR(j.estimated)} / ${fmtOMR(j.advance)} / ${fmtOMR(bal)}</strong></div>
-            </div>
-            <div class="card-actions">
-              <a href="tel:${esc(formatPhone968(j.phone))}" class="act-pill call">Call</a>
-              <button type="button" data-wajob="${j.id}" class="act-pill wa">WhatsApp</button>
-              <button type="button" data-billjob="${j.id}" class="act-pill gold">Customer Bill PDF</button>
-              <button type="button" data-completejob="${j.id}" class="act-pill blue">Complete &rarr; Service</button>
-              <button type="button" data-editjob="${j.id}" class="act-pill">Edit</button>
-              <button type="button" data-deljob="${j.id}" class="act-pill del">Delete</button>
-            </div>
-          </div>`;
+          `;
         }).join('');
       }
 
       // =========================================================================
-      // 13. DIRECT WHATSAPP MODAL (REAL <a> LINKS)
+      // 5. REVENUE ANALYTICS, SECRET VAULT, WHATSAPP & CUSTOMER BILL PDF
       // =========================================================================
+      function renderRevenueAnalytics(selectedKey = null) {
+        const mode = state.revMode;
+        $('rev-in-date').classList.toggle('hidden', mode !== 'daily');
+        $('rev-in-month').classList.toggle('hidden', mode !== 'monthly');
+        $('rev-in-year').classList.toggle('hidden', mode !== 'yearly');
+        $('rev-search-lbl').textContent = mode === 'daily' ? 'Search Specific Date' : (mode === 'monthly' ? 'Search Specific Month' : 'Search Specific Year');
+
+        const buckets = [];
+        const now = new Date();
+        if (mode === 'daily') {
+          $('rev-caption').textContent = 'Last 14 Days';
+          for (let i = 13; i >= 0; i--) {
+            const d = new Date(now);
+            d.setDate(d.getDate() - i);
+            const k = localISO(d);
+            const rows = state.services.filter(s => s.date === k);
+            buckets.push({ key: k, label: k.slice(8, 10) + '/' + k.slice(5, 7), fullLabel: formatDisplayDate(k), count: rows.length, total: rows.reduce((a, b) => a + (+b.amount || 0), 0) });
+          }
+        } else if (mode === 'monthly') {
+          $('rev-caption').textContent = 'Last 12 Months';
+          const mNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          for (let i = 11; i >= 0; i--) {
+            const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+            const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+            const rows = state.services.filter(s => (s.date || '').startsWith(k));
+            buckets.push({ key: k, label: mNames[d.getMonth()], fullLabel: `${mNames[d.getMonth()]} ${d.getFullYear()}`, count: rows.length, total: rows.reduce((a, b) => a + (+b.amount || 0), 0) });
+          }
+        } else {
+          $('rev-caption').textContent = 'Yearly Overview';
+          const curY = now.getFullYear();
+          for (let y = curY - 4; y <= curY; y++) {
+            const k = String(y);
+            const rows = state.services.filter(s => (s.date || '').startsWith(k));
+            buckets.push({ key: k, label: k, fullLabel: `Year ${k}`, count: rows.length, total: rows.reduce((a, b) => a + (+b.amount || 0), 0) });
+          }
+        }
+
+        const sumBuckets = buckets.reduce((a, b) => a + b.total, 0);
+        $('rev-total-pill').textContent = `${fmtOMR(sumBuckets)} OMR`;
+
+        const maxVal = Math.max(1, ...buckets.map(b => b.total));
+        const W = 540, H = 210, padL = 14, padR = 14, padT = 22, padB = 34;
+        const chartW = W - padL - padR;
+        const chartH = H - padT - padB;
+        const step = chartW / buckets.length;
+        const barW = Math.min(28, step * 0.62);
+
+        const barsSVG = buckets.map((b, i) => {
+          const bh = Math.max(4, (b.total / maxVal) * chartH);
+          const x = padL + i * step + (step - barW) / 2;
+          const y = padT + chartH - bh;
+          const active = selectedKey === b.key;
+          return `
+            <g class="svg-bar-group" data-bkey="${esc(b.key)}">
+              <rect class="bar-rect" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${active ? '#f5b83d' : '#3b6bff'}" />
+              <text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#a1a6c2" font-size="10" font-weight="600">${esc(b.label)}</text>
+            </g>
+          `;
+        }).join('');
+
+        $('rev-svg-wrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${barsSVG}</svg>`;
+
+        const targetKey = selectedKey || (mode === 'daily' ? ($('rev-in-date').value || todayISO()) : mode === 'monthly' ? ($('rev-in-month').value || monthISO()) : ($('rev-in-year').value || String(now.getFullYear())));
+        const matched = state.services.filter(s => (s.date || '').startsWith(targetKey));
+        $('rev-res-period').textContent = mode === 'daily' ? formatDisplayDate(targetKey) : targetKey;
+        $('rev-res-cnt').textContent = matched.length;
+        $('rev-res-amt').textContent = `${fmtOMR(matched.reduce((a, b) => a + (+b.amount || 0), 0))} OMR`;
+      }
+
+      function renderVault() {
+        if (!state.isPriv) return;
+        const totalEarned = state.services.reduce((a, b) => a + (+b.benefit || 0), 0);
+        const totalReceived = state.benefitPayouts.reduce((a, b) => a + (+b.amount || 0), 0);
+        const totalPending = Math.max(0, totalEarned - totalReceived);
+
+        $('v-total-earned').textContent = fmtOMR(totalEarned);
+        $('v-total-received').textContent = fmtOMR(totalReceived);
+        $('v-total-pending').textContent = fmtOMR(totalPending);
+        $('v-default-ben').value = fmtOMR(state.settings.defaultBenefit);
+
+        $('v-payout-list').innerHTML = state.benefitPayouts.length
+          ? state.benefitPayouts.map(p => `
+              <div class="row-between" style="padding:7px 10px;border-radius:10px;background:var(--bg-surface);font-size:12px">
+                <div>
+                  <strong style="color:var(--emerald-soft)">+${esc(fmtOMR(p.amount))} OMR</strong>
+                  <span style="color:var(--text-secondary);margin-left:6px">${esc(formatDisplayDate(p.date))}</span>
+                  ${p.note ? `<span style="color:var(--text-muted);margin-left:6px">&bull; ${esc(p.note)}</span>` : ''}
+                </div>
+                <button type="button" data-delpayout="${esc(p.id)}" style="color:var(--rose);font-weight:700;padding:2px 6px">&times;</button>
+              </div>
+            `).join('')
+          : `<div style="font-size:11.5px;color:var(--text-muted)">No received benefit entries logged yet.</div>`;
+
+        const tISO = todayISO();
+        const mISO = monthISO();
+        const yISO = tISO.slice(0, 4);
+        $('v-today-ben').textContent = fmtOMR(state.services.filter(s => s.date === tISO).reduce((a, b) => a + (+b.benefit || 0), 0));
+        $('v-month-ben').textContent = fmtOMR(state.services.filter(s => (s.date || '').startsWith(mISO)).reduce((a, b) => a + (+b.benefit || 0), 0));
+
+        $('v-custom-dates').classList.toggle('hidden', state.vaultPeriod !== 'custom');
+        const fVal = $('v-from').value || tISO;
+        const tVal = $('v-to').value || tISO;
+        const q = ($('v-search').value || '').trim().toLowerCase();
+
+        const inPeriod = d => {
+          if (state.vaultPeriod === 'today') return d === tISO;
+          if (state.vaultPeriod === 'month') return (d || '').startsWith(mISO);
+          if (state.vaultPeriod === 'year') return (d || '').startsWith(yISO);
+          if (state.vaultPeriod === 'custom') return d >= fVal && d <= tVal;
+          return true;
+        };
+
+        let pSvcs = state.services.filter(s => inPeriod(s.date));
+        const pSpares = state.spares.filter(s => inPeriod(s.date) && s.type === 'PURCHASE');
+        const revTot = pSvcs.reduce((a, b) => a + (+b.amount || 0), 0);
+        const benTot = pSvcs.reduce((a, b) => a + (+b.benefit || 0), 0);
+        const spTot = pSpares.reduce((a, b) => a + (+b.amount || 0), 0);
+
+        $('v-period-ben').textContent = fmtOMR(benTot);
+        $('v-rev-tot').textContent = `${fmtOMR(revTot)} OMR`;
+        $('v-sp-tot').textContent = `${fmtOMR(spTot)} OMR`;
+        $('v-net-tot').textContent = `${fmtOMR(revTot - spTot)} OMR`;
+
+        const mNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        const now = new Date();
+        const mBars = [];
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+          const rows = state.services.filter(s => (s.date || '').startsWith(k));
+          mBars.push({
+            label: mNames[d.getMonth()],
+            rev: rows.reduce((a, b) => a + (+b.amount || 0), 0),
+            ben: rows.reduce((a, b) => a + (+b.benefit || 0), 0)
+          });
+        }
+        const maxM = Math.max(1, ...mBars.map(x => Math.max(x.rev, x.ben)));
+        const W = 520, H = 190, chartH = 135, step = (W - 30) / 6;
+        $('v-svg-wrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${mBars.map((b, i) => {
+          const x = 15 + i * step + (step - 38) / 2;
+          const h1 = Math.max(3, (b.rev / maxM) * chartH);
+          const h2 = Math.max(3, (b.ben / maxM) * chartH);
+          return `
+            <rect x="${x}" y="${155 - h1}" width="16" height="${h1}" rx="4" fill="#3b6bff"/>
+            <rect x="${x + 20}" y="${155 - h2}" width="16" height="${h2}" rx="4" fill="#f5b83d"/>
+            <text x="${x + 18}" y="${H - 12}" text-anchor="middle" fill="#a1a6c2" font-size="10" font-weight="600">${b.label}</text>
+          `;
+        }).join('')}</svg>`;
+
+        if (q) pSvcs = pSvcs.filter(s => (s.model || '').toLowerCase().includes(q) || (s.complaint || '').toLowerCase().includes(q));
+        $('v-log-tbody').innerHTML = pSvcs.length
+          ? pSvcs.map(s => `
+              <tr>
+                <td>${esc(formatDisplayDate(s.date))}</td>
+                <td style="font-weight:700;color:#ffffff">${esc(s.model)}</td>
+                <td style="color:var(--text-secondary)">${esc(s.complaint)}</td>
+                <td style="text-align:right">${esc(fmtOMR(s.amount))}</td>
+                <td style="text-align:right"><input type="number" step="0.001" data-vben-id="${esc(s.id)}" class="vault-inline-in" value="${esc(fmtOMR(s.benefit))}" /></td>
+              </tr>
+            `).join('')
+          : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:16px">No records in this period</td></tr>`;
+      }
+
+      function exportPrivateVaultPDF() {
+        const earned = state.services.reduce((a, b) => a + (+b.benefit || 0), 0);
+        const received = state.benefitPayouts.reduce((a, b) => a + (+b.amount || 0), 0);
+        const pending = Math.max(0, earned - received);
+        openReportModal({
+          title: 'Private Benefit & Financial Report',
+          subtitle: `Earned: ${fmtOMR(earned)} | Received: ${fmtOMR(received)} | Pending: ${fmtOMR(pending)} OMR`,
+          filename: `MYPhone_Private_Benefit_${todayISO()}.pdf`,
+          headers: ['Date', 'Model', 'Complaint', 'Amount (OMR)', 'Benefit (OMR)'],
+          rows: state.services.map(s => [formatDisplayDate(s.date), s.model, s.complaint, fmtOMR(s.amount), fmtOMR(s.benefit)]),
+          summaryLines: [
+            `Total Earned Benefit: ${fmtOMR(earned)} OMR  |  Received: ${fmtOMR(received)} OMR`,
+            `Pending Benefit Balance: ${fmtOMR(pending)} OMR`
+          ]
+        });
+      }
+
       function openWhatsAppModal(job) {
         state.activeWaJob = job;
-        const bal = fmtOMR(Math.max(0, (+job.estimated || 0) - (+job.advance || 0)));
-        const rev = state.settings.reviewLink ? `\nPlease leave us a quick Google review: ${state.settings.reviewLink}` : '';
+        $('wa-sub').textContent = `${job.customer} (${job.phone}) • ${job.model}`;
+        const bal = Math.max(0, (+job.estimated || 0) - (+job.advance || 0));
+        const revLink = state.settings.reviewLink ? `\n\nWe would love your feedback! Please leave us a Google Review:\n${state.settings.reviewLink}` : '';
 
-        $('wa-sub').textContent = `${job.customer} • ${job.phone} (${job.jobNo})`;
-        $('wa-link-received').href = waHref(job.phone, `Hello ${job.customer}, your ${job.model} (${job.complaint}) has been received at MYPhone, Al Ansab, Muscat (+968 98449596). Job No: ${job.jobNo}.`);
-        $('wa-link-ready').href = waHref(job.phone, `Hello ${job.customer}, your ${job.model} (Job ${job.jobNo}) is ready for pickup at MYPhone, Al Ansab, Muscat. Balance Due: ${bal} OMR.`);
-        $('wa-link-review').href = waHref(job.phone, `Thank you ${job.customer} for choosing MYPhone, Al Ansab, Muscat! We hope your ${job.model} is working great.${rev}`);
+        const msg1 = `Hello ${job.customer},\nYour ${job.model} has been received at MYPhone (Sales & Service, Al Ansab, Muscat).\nJob No: ${job.jobNo}\nComplaint: ${job.complaint}\nEstimated: ${fmtOMR(job.estimated)} OMR\nContact: +968 98449596`;
+        const msg2 = `Hello ${job.customer},\nGood news! Your ${job.model} (${job.jobNo}) is READY for pickup at MYPhone, Al Ansab, Muscat.\nBalance Due: ${fmtOMR(bal)} OMR\nContact: +968 98449596`;
+        const msg3 = `Thank you for choosing MYPhone, ${job.customer}! We hope your ${job.model} is working great.${revLink}`;
 
+        $('wa-link-received').href = waHref(job.phone, msg1);
+        $('wa-link-ready').href = waHref(job.phone, msg2);
+        $('wa-link-review').href = waHref(job.phone, msg3);
         $('wa-custom-text').value = `Hello ${job.customer}, regarding your ${job.model} (${job.jobNo}) at MYPhone: `;
         $('wa-link-custom').href = waHref(job.phone, $('wa-custom-text').value);
         openModal('wa-modal');
       }
 
-      // =========================================================================
-      // 14. STANDARD B&W BILINGUAL A4 CUSTOMER BILL
-      // =========================================================================
-      function buildBillHTML(job) {
+      function openBillPreview(job = null) {
+        state.activeBillJob = job;
         const isBlank = !job;
-        const j = job || {
-          jobNo: '________________', date: '____ / ____ / 202__',
-          customer: '', phone: '+968 ', model: '', complaint: '',
-          conditions: [], estimated: '', advance: '', remarks: ''
-        };
-        const conds = Array.isArray(j.conditions) ? j.conditions : [];
-        const amtNum = parseFloat(j.estimated) || 0;
-        const advNum = parseFloat(j.advance) || 0;
-        const balNum = Math.max(0, amtNum - advNum);
-        const chk = name => (!isBlank && conds.includes(name)) ? '✓' : '&nbsp;';
+        const conds = new Set(job && Array.isArray(job.conditions) ? job.conditions : []);
+        const chk = name => conds.has(name) ? '✓' : '&nbsp;';
+        const est = job ? (+job.estimated || 0) : 0;
+        const adv = job ? (+job.advance || 0) : 0;
+        const bal = Math.max(0, est - adv);
 
-        return `
+        const rowsHTML = isBlank
+          ? `<tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr><tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr><tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr><tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr>`
+          : `<tr><td>${esc(job.model)} — ${esc(job.complaint)}</td><td class="num">${esc(fmtOMR(est))}</td></tr><tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr><tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr>`;
+
+        $('bill-paper-root').innerHTML = `
           <div>
             <table class="bp-masthead">
               <tbody>
                 <tr>
-                  <td style="width:52%">${getBillMonochromeLogoSVG()}</td>
-                  <td style="width:48%;text-align:right">
-                    <p class="bp-shop-name">MYPhone — Sales and Service</p>
-                    <p class="bp-shop-ar ar">ماي فون — بيع وصيانة الهواتف، الأنصب، مسقط</p>
-                    <p class="bp-shop-meta">Al Ansab, Muscat &nbsp;|&nbsp; +968 98449596</p>
+                  <td style="width:54%">
+                    ${getBillMonochromeLogoSVG()}
+                    <p style="margin:3px 0 0;font-size:9.5pt;font-weight:700">Sales and Service &nbsp;|&nbsp; <span class="ar">مبيعات وصيانة</span></p>
+                    <p style="margin:2px 0 0;font-size:9pt;color:#333333">Al Ansab, Muscat (<span class="ar">الأنصب، مسقط</span>) &bull; +968 98449596</p>
+                  </td>
+                  <td style="width:46%;text-align:right">
+                    <div style="font-size:13pt;font-weight:800;text-transform:uppercase">Job Sheet &amp; Bill</div>
+                    <div class="ar" style="font-size:11pt;margin-bottom:6px">بطاقة عمل وفاتورة صيانة</div>
+                    <div style="font-size:9.5pt"><strong>Job No / <span class="ar">رقم العمل</span>:</strong> ${isBlank ? '____________' : esc(job.jobNo)}</div>
+                    <div style="font-size:9.5pt;margin-top:2px"><strong>Date / <span class="ar">التاريخ</span>:</strong> ${isBlank ? '____/____/202_' : esc(formatDisplayDate(job.date))}</div>
                   </td>
                 </tr>
               </tbody>
             </table>
 
-            <div class="bp-title-bar">
-              <span>JOB SHEET &amp; SERVICE BILL</span>
-              <span class="ar">بطاقة عمل وفاتورة صيانة</span>
-            </div>
-
-            <div class="bp-meta-row">
-              <div><strong>Job No. / <span class="ar">رقم الطلب</span>:</strong> ${esc(j.jobNo)}</div>
-              <div><strong>Date / <span class="ar">التاريخ</span>:</strong> ${esc(isBlank ? j.date : formatDisplayDate(j.date))}</div>
-            </div>
-
             <div class="bp-sec-head">
-              <span>Customer &amp; Device Details</span>
+              <span>Customer &amp; Device Information</span>
               <span class="ar">بيانات العميل والجهاز</span>
             </div>
             <table class="bp-info-table">
               <tbody>
                 <tr>
                   <td class="bp-lbl">Customer Name<span class="ar">اسم العميل</span></td>
-                  <td class="bp-val">${esc(j.customer) || '&nbsp;'}</td>
-                  <td class="bp-lbl">Phone Number<span class="ar">رقم الهاتف</span></td>
-                  <td class="bp-val">${esc(j.phone) || '&nbsp;'}</td>
+                  <td class="bp-val">${isBlank ? '&nbsp;' : esc(job.customer)}</td>
+                  <td class="bp-lbl">Phone Model<span class="ar">موديل الهاتف</span></td>
+                  <td class="bp-val">${isBlank ? '&nbsp;' : esc(job.model)}</td>
                 </tr>
                 <tr>
-                  <td class="bp-lbl">Device Model<span class="ar">موديل الجهاز</span></td>
-                  <td class="bp-val">${esc(j.model) || '&nbsp;'}</td>
-                  <td class="bp-lbl">Complaint<span class="ar">العطل</span></td>
-                  <td class="bp-val">${esc(j.complaint) || '&nbsp;'}</td>
+                  <td class="bp-lbl">Phone Number<span class="ar">رقم الهاتف</span></td>
+                  <td class="bp-val">${isBlank ? '+968 ' : esc(job.phone)}</td>
+                  <td class="bp-lbl">IMEI / Passcode<span class="ar">رمز القفل / الرقم</span></td>
+                  <td class="bp-val">${isBlank ? '&nbsp;' : esc(job.passcode || '—')}</td>
+                </tr>
+                <tr>
+                  <td class="bp-lbl">Complaint<span class="ar">العطل / الشكوى</span></td>
+                  <td class="bp-val" colspan="3">${isBlank ? '&nbsp;' : esc(job.complaint)}</td>
                 </tr>
               </tbody>
             </table>
 
             <div class="bp-sec-head">
               <span>Device Condition</span>
-              <span class="ar">حالة الجهاز</span>
+              <span class="ar">حالة الجهاز عند الاستلام</span>
             </div>
             <table class="bp-cond-table">
               <tbody>
                 <tr>
-                  <td><span class="bp-chk">${chk('Dead')}</span><strong>Dead</strong><span class="bp-cond-ar ar">لا يعمل</span></td>
+                  <td><span class="bp-chk">${chk('Dead')}</span><strong>Dead</strong><span class="bp-cond-ar ar">لا يعمل / ميت</span></td>
                   <td><span class="bp-chk">${chk('Normal Condition')}</span><strong>Normal Condition</strong><span class="bp-cond-ar ar">حالة طبيعية</span></td>
                   <td><span class="bp-chk">${chk('Broken Condition')}</span><strong>Broken Condition</strong><span class="bp-cond-ar ar">حالة مكسورة</span></td>
                   <td><span class="bp-chk">${chk('Total Loss')}</span><strong>Total Loss</strong><span class="bp-cond-ar ar">تالف بالكامل</span></td>
@@ -3351,24 +3249,16 @@
 
             <div class="bp-sec-head">
               <span>Service &amp; Billing</span>
-              <span class="ar">الخدمة والفاتورة</span>
+              <span class="ar">تفاصيل الصيانة والفاتورة</span>
             </div>
             <table class="bp-bill-table">
               <thead>
                 <tr>
-                  <th>Service / Spare Description<span class="ar">وصف الخدمة / قطع الغيار</span></th>
-                  <th class="num">Amount (OMR)<span class="ar">المبلغ (ر.ع)</span></th>
+                  <th>Service / Spare Description <span class="ar">وصف الصيانة / قطع الغيار</span></th>
+                  <th class="num">Amount (OMR) <span class="ar">المبلغ (ر.ع)</span></th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td>${!isBlank ? esc(`${j.model} — ${j.complaint}`) : '&nbsp;'}</td>
-                  <td class="num">${!isBlank && amtNum > 0 ? fmtOMR(amtNum) : '&nbsp;'}</td>
-                </tr>
-                <tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
-                <tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
-                <tr><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
-              </tbody>
+              <tbody>${rowsHTML}</tbody>
             </table>
 
             <table class="bp-summary-table">
@@ -3376,28 +3266,16 @@
                 <tr>
                   <td style="width:54%;padding-right:14px">
                     <div class="bp-remarks-box">
-                      <div class="bp-remarks-head">
-                        <span>Remarks / Notes</span>
-                        <span class="ar">ملاحظات</span>
-                      </div>
-                      <div style="font-size:9.2pt;color:#111111">${esc(j.remarks) || '&nbsp;'}</div>
+                      <div class="bp-remarks-head"><span>Remarks / Notes</span><span class="ar">ملاحظات</span></div>
+                      <div>${isBlank ? '&nbsp;' : esc(job.remarks || '')}</div>
                     </div>
                   </td>
                   <td style="width:46%">
                     <table class="bp-totals-table">
                       <tbody>
-                        <tr>
-                          <td class="t-lbl">Total / <span class="ar">الإجمالي</span></td>
-                          <td class="t-val">${isBlank ? '&nbsp;' : fmtOMR(amtNum) + ' OMR'}</td>
-                        </tr>
-                        <tr>
-                          <td class="t-lbl">Advance / <span class="ar">المدفوع مقدماً</span></td>
-                          <td class="t-val">${isBlank ? '&nbsp;' : fmtOMR(advNum) + ' OMR'}</td>
-                        </tr>
-                        <tr class="bp-bal-row">
-                          <td>Balance Due / <span class="ar">المبلغ المتبقي</span></td>
-                          <td class="t-val">${isBlank ? '&nbsp;' : fmtOMR(balNum) + ' OMR'}</td>
-                        </tr>
+                        <tr><td class="t-lbl">Subtotal / <span class="ar">المجموع</span></td><td class="t-val">${fmtOMR(est)} OMR</td></tr>
+                        <tr><td class="t-lbl">Advance Paid / <span class="ar">المدفوع مقدماً</span></td><td class="t-val">${fmtOMR(adv)} OMR</td></tr>
+                        <tr class="bp-bal-row"><td>Balance Due / <span class="ar">المبلغ المتبقي</span></td><td class="t-val">${fmtOMR(bal)} OMR</td></tr>
                       </tbody>
                     </table>
                   </td>
@@ -3406,17 +3284,14 @@
             </table>
 
             <div class="bp-terms">
-              <div class="bp-terms-head">
-                <span>Terms &amp; Conditions</span>
-                <span class="ar">الشروط والأحكام</span>
-              </div>
+              <div class="bp-terms-head"><span>Terms &amp; Conditions</span><span class="ar">الشروط والأحكام</span></div>
               <table class="bp-terms-grid">
                 <tbody>
                   <tr>
                     <td>
                       <ol>
                         <li>Present this receipt when collecting your device or claiming warranty.</li>
-                        <li>Warranty covers replaced parts only; physical or liquid damage voids it.</li>
+                        <li>Warranty covers replaced parts only; physical or liquid damage voids warranty.</li>
                         <li>Please back up data; MYPhone is not liable for data loss during repair.</li>
                         <li>Devices uncollected for over 30 days are not under shop responsibility.</li>
                       </ol>
@@ -3437,18 +3312,8 @@
             <table class="bp-sig-table">
               <tbody>
                 <tr>
-                  <td>
-                    <div class="bp-sig-line">
-                      <span>Customer Signature</span>
-                      <span class="ar">توقيع العميل</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="bp-sig-line" style="margin-left:auto">
-                      <span>Technician Signature</span>
-                      <span class="ar">توقيع الفني</span>
-                    </div>
-                  </td>
+                  <td><div class="bp-sig-line"><span>Customer Signature</span><span class="ar">توقيع العميل</span></div></td>
+                  <td><div class="bp-sig-line" style="margin-left:auto"><span>MYPhone Signature</span><span class="ar">توقيع المحل</span></div></td>
                 </tr>
               </tbody>
             </table>
@@ -3456,19 +3321,14 @@
 
           <div class="bp-footer">
             <span>MYPhone — Sales and Service &bull; Al Ansab, Muscat &bull; +968 98449596</span>
-            <span>Thank you for choosing MYPhone</span>
+            <span>Page 1 of 1</span>
           </div>
         `;
-      }
-
-      function openBillPreview(job) {
-        state.activeBillJob = job || null;
-        $('bill-paper-root').innerHTML = buildBillHTML(job);
         openModal('bill-modal');
       }
 
       // =========================================================================
-      // 15. STANDARD REPORTS & PDF EXPORTS (NEVER INCLUDES BENEFIT)
+      // 6. STANDARD REPORTS & PDF EXPORTS (PREVIEW + DIRECT DOWNLOAD + PRINT)
       // =========================================================================
       function renderReports() {
         const dVal = $('rep-daily-date').value || todayISO();
@@ -3498,79 +3358,168 @@
         const paid = spRows.filter(s => s.type === 'PAYMENT').reduce((a, b) => a + (+b.amount || 0), 0);
         $('rep-spares-cnt').textContent = spRows.length;
         $('rep-spares-bal').textContent = `${fmtOMR(purch - paid)} OMR`;
+
+        const jSt = ($('rep-jobs-status') && $('rep-jobs-status').value) || 'All';
+        const jRows = jSt === 'All' ? state.jobs : state.jobs.filter(j => j.status === jSt);
+        if ($('rep-jobs-cnt')) $('rep-jobs-cnt').textContent = jRows.length;
+        if ($('rep-jobs-tot')) $('rep-jobs-tot').textContent = `${fmtOMR(jRows.reduce((a, b) => a + (+b.estimated || 0), 0))} OMR`;
       }
 
-      async function exportServicesPDF(rows, title, filename) {
-        if (!rows.length) { showToast('No records found for this period', 'error'); return; }
-        showToast('Generating PDF...', 'info');
+      function buildReportPaperHTML({ title, subtitle, headers, rows, summaryLines }) {
+        const ths = headers.map((h, idx) => `<th class="${idx === headers.length - 1 ? 'num' : ''}">${esc(h)}</th>`).join('');
+        const trs = rows.map(r => `<tr>${r.map((cell, idx) => `<td class="${idx === r.length - 1 ? 'num' : ''}" style="height:auto;padding:7px 10px">${esc(cell)}</td>`).join('')}</tr>`).join('');
+        const sumHTML = summaryLines.map(line => `<div style="font-size:10.5pt;font-weight:800;color:#111111;margin-top:4px">${esc(line)}</div>`).join('');
+
+        return `
+          <div>
+            <table class="bp-masthead">
+              <tbody>
+                <tr>
+                  <td style="width:52%">${getBillMonochromeLogoSVG()}</td>
+                  <td style="width:48%;text-align:right">
+                    <p class="bp-shop-name">MYPhone — Sales and Service</p>
+                    <p class="bp-shop-ar ar">ماي فون — بيع وصيانة الهواتف، الأنصب، مسقط</p>
+                    <p class="bp-shop-meta">Al Ansab, Muscat &nbsp;|&nbsp; +968 98449596</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="bp-title-bar">
+              <span>${esc(title.toUpperCase())}</span>
+              <span>${esc(formatDisplayDate(todayISO()))}</span>
+            </div>
+
+            <div class="bp-meta-row">
+              <div><strong>Period / Filter:</strong> ${esc(subtitle)}</div>
+              <div><strong>Total Records:</strong> ${rows.length}</div>
+            </div>
+
+            <table class="bp-bill-table">
+              <thead><tr>${ths}</tr></thead>
+              <tbody>${trs}</tbody>
+            </table>
+
+            <div style="margin-top:16px;padding:12px 14px;background:#f2f2f2;border:1.5px solid #222222;text-align:right">
+              ${sumHTML}
+            </div>
+          </div>
+
+          <div class="bp-footer">
+            <span>MYPhone — Sales and Service &bull; Al Ansab, Muscat &bull; +968 98449596</span>
+            <span>Generated on ${esc(formatDisplayDate(todayISO()))}</span>
+          </div>
+        `;
+      }
+
+      function savePdfBlobSafe(doc, filename) {
         try {
-          await ensureJsPDF();
-          const { jsPDF } = window.jspdf;
-          const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-          doc.setFontSize(15);
-          doc.text('MYPhone — Sales and Service', 14, 15);
-          doc.setFontSize(9.5);
-          doc.setTextColor(90);
-          doc.text(`${title}  |  Al Ansab, Muscat  |  +968 98449596`, 14, 21);
-
-          const total = rows.reduce((a, b) => a + (+b.amount || 0), 0);
-          doc.autoTable({
-            startY: 27,
-            head: [['Date', 'Model', 'Complaint', 'Amount (OMR)']],
-            body: rows.map(r => [r.date, r.model, r.complaint, fmtOMR(r.amount)]),
-            theme: 'grid',
-            headStyles: { fillColor: [242, 242, 242], textColor: [17, 17, 17], lineColor: [200, 200, 200], lineWidth: 0.2 },
-            styles: { fontSize: 9.5, textColor: [17, 17, 17] },
-            columnStyles: { 3: { halign: 'right' } }
-          });
-
-          // Grand Total printed once at the very end
-          const finalY = doc.lastAutoTable.finalY + 8;
-          doc.setFontSize(11);
-          doc.setTextColor(17, 17, 17);
-          doc.text(`Grand Total (${rows.length} Services): ${fmtOMR(total)} OMR`, 196, finalY, { align: 'right' });
-          doc.save(filename);
-          showToast('PDF downloaded', 'success');
+          const blob = doc.output('blob');
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          }, 1500);
         } catch (_) {
-          showToast('PDF export failed — check connection', 'error');
+          doc.save(filename);
         }
       }
 
-      async function exportSparesPDF() {
+      async function generateJsPdfDirect(cfg) {
+        await ensureJsPDF();
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        doc.setFontSize(15);
+        doc.text('MYPhone — Sales and Service', 14, 15);
+        doc.setFontSize(9.5);
+        doc.setTextColor(80);
+        doc.text(`${cfg.title} (${cfg.subtitle})  |  Al Ansab, Muscat  |  +968 98449596`, 14, 21);
+
+        const lastCol = cfg.headers.length - 1;
+        doc.autoTable({
+          startY: 27,
+          head: [cfg.headers],
+          body: cfg.rows,
+          theme: 'grid',
+          headStyles: { fillColor: [242, 242, 242], textColor: [17, 17, 17], lineColor: [180, 180, 180], lineWidth: 0.2 },
+          styles: { fontSize: 9, textColor: [17, 17, 17] },
+          columnStyles: { [lastCol]: { halign: 'right' } }
+        });
+
+        let y = doc.lastAutoTable.finalY + 8;
+        doc.setFontSize(10.5);
+        doc.setTextColor(17, 17, 17);
+        cfg.summaryLines.forEach(line => {
+          doc.text(line, 196, y, { align: 'right' });
+          y += 6;
+        });
+        savePdfBlobSafe(doc, cfg.filename);
+      }
+
+      function openReportModal(cfg) {
+        if (!cfg.rows.length) {
+          showToast('No records found for this report', 'error');
+          return;
+        }
+        state.activeReport = cfg;
+        $('rep-prev-title').textContent = cfg.title;
+        $('rep-prev-sub').textContent = `${cfg.subtitle} • ${cfg.rows.length} record(s)`;
+        $('rep-paper-root').innerHTML = buildReportPaperHTML(cfg);
+        openModal('report-preview-modal');
+      }
+
+      function exportServicesPDF(rows, title, filename) {
+        const total = rows.reduce((a, b) => a + (+b.amount || 0), 0);
+        openReportModal({
+          title,
+          subtitle: `${rows.length} Services`,
+          filename,
+          headers: ['Date', 'Model', 'Complaint', 'Amount (OMR)'],
+          rows: rows.map(r => [formatDisplayDate(r.date), r.model, r.complaint, fmtOMR(r.amount)]),
+          summaryLines: [`Grand Total (${rows.length} Services): ${fmtOMR(total)} OMR`]
+        });
+      }
+
+      function exportSparesPDF() {
         const dealer = $('rep-spares-dealer').value;
         const rows = dealer === 'all' ? state.spares : state.spares.filter(s => s.dealer === dealer);
-        if (!rows.length) { showToast('No spare entries found', 'error'); return; }
-        showToast('Generating Spares PDF...', 'info');
-        try {
-          await ensureJsPDF();
-          const { jsPDF } = window.jspdf;
-          const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-          doc.setFontSize(15);
-          doc.text('MYPhone — Spares Report', 14, 15);
-          doc.setFontSize(9.5);
-          doc.setTextColor(90);
-          doc.text(`Dealer: ${dealer === 'all' ? 'All Dealers' : dealer}  |  Al Ansab, Muscat`, 14, 21);
+        const purch = rows.filter(r => r.type === 'PURCHASE').reduce((a, b) => a + (+b.amount || 0), 0);
+        const paid = rows.filter(r => r.type === 'PAYMENT').reduce((a, b) => a + (+b.amount || 0), 0);
+        openReportModal({
+          title: 'Spares Ledger Report',
+          subtitle: dealer === 'all' ? 'All Dealers' : dealer,
+          filename: `MYPhone_Spares_${todayISO()}.pdf`,
+          headers: ['Date', 'Dealer', 'Description', 'Type', 'Amount (OMR)'],
+          rows: rows.map(r => [formatDisplayDate(r.date), r.dealer, r.desc || '-', r.type, fmtOMR(r.amount)]),
+          summaryLines: [
+            `Total Purchases: ${fmtOMR(purch)} OMR  |  Total Paid: ${fmtOMR(paid)} OMR`,
+            `Running Balance: ${fmtOMR(purch - paid)} OMR`
+          ]
+        });
+      }
 
-          const purch = rows.filter(r => r.type === 'PURCHASE').reduce((a, b) => a + (+b.amount || 0), 0);
-          const paid = rows.filter(r => r.type === 'PAYMENT').reduce((a, b) => a + (+b.amount || 0), 0);
-          doc.autoTable({
-            startY: 27,
-            head: [['Date', 'Dealer', 'Description', 'Type', 'Amount (OMR)']],
-            body: rows.map(r => [r.date, r.dealer, r.desc || '-', r.type, fmtOMR(r.amount)]),
-            theme: 'grid',
-            headStyles: { fillColor: [242, 242, 242], textColor: [17, 17, 17] },
-            columnStyles: { 4: { halign: 'right' } }
-          });
-
-          const y = doc.lastAutoTable.finalY + 8;
-          doc.setFontSize(10.5);
-          doc.setTextColor(17, 17, 17);
-          doc.text(`Purchases: ${fmtOMR(purch)} OMR  |  Paid: ${fmtOMR(paid)} OMR  |  Balance: ${fmtOMR(purch - paid)} OMR`, 196, y, { align: 'right' });
-          doc.save(`MYPhone_Spares_${todayISO()}.pdf`);
-          showToast('Spares PDF downloaded', 'success');
-        } catch (_) {
-          showToast('PDF export failed — check connection', 'error');
-        }
+      function exportJobsPDF() {
+        const st = ($('rep-jobs-status') && $('rep-jobs-status').value) || 'All';
+        const rows = st === 'All' ? state.jobs : state.jobs.filter(j => j.status === st);
+        const est = rows.reduce((a, b) => a + (+b.estimated || 0), 0);
+        const adv = rows.reduce((a, b) => a + (+b.advance || 0), 0);
+        openReportModal({
+          title: 'Job Entry Report',
+          subtitle: `Status: ${st}`,
+          filename: `MYPhone_Jobs_${todayISO()}.pdf`,
+          headers: ['Job No', 'Date', 'Customer', 'Model & Complaint', 'Status', 'Est (OMR)'],
+          rows: rows.map(j => [j.jobNo, formatDisplayDate(j.date), `${j.customer} (${j.phone})`, `${j.model} — ${j.complaint}`, j.status, fmtOMR(j.estimated)]),
+          summaryLines: [
+            `Total Estimated: ${fmtOMR(est)} OMR  |  Total Advance: ${fmtOMR(adv)} OMR`,
+            `Total Balance Due: ${fmtOMR(Math.max(0, est - adv))} OMR`
+          ]
+        });
       }
 
       function renderAll() {
@@ -3583,32 +3532,115 @@
       }
 
       // =========================================================================
-      // 16. MODAL OPENERS & EVENT LISTENERS
+      // 7. DARK NAVY MYPHONE APP LOGO, MONOCHROME BILL LOGO & PWA MANIFEST
       // =========================================================================
-      function getAppIconSVG(size = 84) {
-        return `<svg width="${size}" height="${size}" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MYPhone">
+      function getAppIconSVG(size = 88) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="myPhone">
           <defs>
-            <linearGradient id="mpBgGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#3b6bff"/>
-              <stop offset="100%" stop-color="#1c42d8"/>
+            <radialGradient id="mpNavyGlow" cx="52%" cy="46%" r="68%">
+              <stop offset="0%" stop-color="#11214a"/>
+              <stop offset="55%" stop-color="#081026"/>
+              <stop offset="100%" stop-color="#040814"/>
+            </radialGradient>
+            <linearGradient id="mpSilverM" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="70%" stop-color="#eef2f9"/>
+              <stop offset="100%" stop-color="#cfd8e8"/>
             </linearGradient>
-            <linearGradient id="mpPhoneGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f4f7ff"/>
-              <stop offset="100%" stop-color="#dce4ff"/>
+            <linearGradient id="mpGoldSwoosh" x1="0" y1="0.8" x2="1" y2="0.1">
+              <stop offset="0%" stop-color="#d5943a"/>
+              <stop offset="48%" stop-color="#f5c678"/>
+              <stop offset="72%" stop-color="#fff4d6"/>
+              <stop offset="100%" stop-color="#d99b44"/>
             </linearGradient>
-            <linearGradient id="mpGoldGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffd56b"/>
-              <stop offset="100%" stop-color="#eab328"/>
+            <linearGradient id="mpWhiteTail" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#cfd8e8"/>
+              <stop offset="50%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#e3eaf5"/>
             </linearGradient>
           </defs>
-          <rect x="32" y="32" width="960" height="960" rx="220" fill="url(#mpBgGrad)"/>
-          <rect x="304" y="156" width="416" height="712" rx="64" fill="url(#mpPhoneGrad)"/>
-          <rect x="462" y="196" width="100" height="16" rx="8" fill="#1c42d8" opacity="0.55"/>
-          <path d="M 374 585 L 374 472 C 374 416 414 398 452 398 C 484 398 512 418 512 472 L 512 585 M 512 472 C 512 416 552 398 590 398 C 626 398 650 418 650 472 L 650 585" fill="none" stroke="#2554f5" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="752" cy="752" r="136" fill="#090811"/>
-          <circle cx="752" cy="752" r="108" fill="url(#mpGoldGrad)"/>
-          <path d="M 702 756 L 736 790 L 806 716" fill="none" stroke="#090811" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="0" y="0" width="1024" height="1024" fill="url(#mpNavyGlow)"/>
+          <!-- Rounded white 'm' -->
+          <path d="M 134 574 L 134 480 C 134 434 166 416 196 416 C 226 416 250 434 250 480 L 250 574 M 250 480 C 250 434 282 416 312 416 C 342 416 366 434 366 480 L 366 574" fill="none" stroke="url(#mpSilverM)" stroke-width="44" stroke-linecap="butt" stroke-linejoin="round"/>
+          <!-- Metallic gold upper 'y' wing -->
+          <path d="M 380 426 C 414 422 436 432 456 472 C 520 442 606 392 718 352 C 614 402 526 472 452 504 C 430 462 410 434 380 426 Z" fill="url(#mpGoldSwoosh)"/>
+          <!-- Metallic white lower 'y' tail -->
+          <path d="M 526 468 C 474 522 426 568 370 644 C 396 566 446 508 526 468 Z" fill="url(#mpWhiteTail)"/>
+          <!-- Clean 'Phone' wordmark -->
+          <text x="612" y="546" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="94" font-weight="700" letter-spacing="-1.5" fill="url(#mpSilverM)">Phone</text>
         </svg>`;
+      }
+
+      function renderPngIconDataUrl(px) {
+        const canvas = document.createElement('canvas');
+        canvas.width = px;
+        canvas.height = px;
+        const ctx = canvas.getContext('2d');
+        const s = px / 1024;
+        ctx.scale(s, s);
+
+        const bgGrad = ctx.createRadialGradient(532, 470, 40, 512, 512, 720);
+        bgGrad.addColorStop(0, '#11214a');
+        bgGrad.addColorStop(0.55, '#081026');
+        bgGrad.addColorStop(1, '#040814');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 1024, 1024);
+
+        const silverGrad = ctx.createLinearGradient(0, 410, 0, 580);
+        silverGrad.addColorStop(0, '#ffffff');
+        silverGrad.addColorStop(0.7, '#eef2f9');
+        silverGrad.addColorStop(1, '#cfd8e8');
+
+        ctx.strokeStyle = silverGrad;
+        ctx.lineWidth = 44;
+        ctx.lineCap = 'butt';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(134, 574);
+        ctx.lineTo(134, 480);
+        ctx.bezierCurveTo(134, 434, 166, 416, 196, 416);
+        ctx.bezierCurveTo(226, 416, 250, 434, 250, 480);
+        ctx.lineTo(250, 574);
+        ctx.moveTo(250, 480);
+        ctx.bezierCurveTo(250, 434, 282, 416, 312, 416);
+        ctx.bezierCurveTo(342, 416, 366, 434, 366, 480);
+        ctx.lineTo(366, 574);
+        ctx.stroke();
+
+        const goldGrad = ctx.createLinearGradient(380, 490, 718, 352);
+        goldGrad.addColorStop(0, '#d5943a');
+        goldGrad.addColorStop(0.48, '#f5c678');
+        goldGrad.addColorStop(0.72, '#fff4d6');
+        goldGrad.addColorStop(1, '#d99b44');
+        ctx.fillStyle = goldGrad;
+        ctx.beginPath();
+        ctx.moveTo(380, 426);
+        ctx.bezierCurveTo(414, 422, 436, 432, 456, 472);
+        ctx.bezierCurveTo(520, 442, 606, 392, 718, 352);
+        ctx.bezierCurveTo(614, 402, 526, 472, 452, 504);
+        ctx.bezierCurveTo(430, 462, 410, 434, 380, 426);
+        ctx.closePath();
+        ctx.fill();
+
+        const tailGrad = ctx.createLinearGradient(370, 644, 526, 468);
+        tailGrad.addColorStop(0, '#cfd8e8');
+        tailGrad.addColorStop(0.5, '#ffffff');
+        tailGrad.addColorStop(1, '#e3eaf5');
+        ctx.fillStyle = tailGrad;
+        ctx.beginPath();
+        ctx.moveTo(526, 468);
+        ctx.bezierCurveTo(474, 522, 426, 568, 370, 644);
+        ctx.bezierCurveTo(396, 566, 446, 508, 526, 468);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = silverGrad;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.font = '700 94px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+        ctx.fillText('Phone', 612, 546);
+
+        return canvas.toDataURL('image/png');
       }
 
       function getBillMonochromeLogoSVG() {
@@ -3628,19 +3660,41 @@
       }
 
       function initLogos() {
-        const svgStr = getAppIconSVG(128);
         document.querySelectorAll('.app-logo-slot').forEach(slot => {
-          const sz = parseInt(slot.dataset.size, 10) || 36;
+          const sz = parseInt(slot.dataset.size, 10) || 38;
           slot.innerHTML = getAppIconSVG(sz);
         });
         try {
-          const blob = new Blob([svgStr], { type: 'image/svg+xml' });
-          const url = URL.createObjectURL(blob);
-          if ($('favicon-link')) $('favicon-link').href = url;
-          if ($('apple-touch-icon-link')) $('apple-touch-icon-link').href = url;
+          const png180 = renderPngIconDataUrl(180);
+          const png192 = renderPngIconDataUrl(192);
+          const png512 = renderPngIconDataUrl(512);
+
+          if ($('apple-touch-icon-link')) $('apple-touch-icon-link').href = png180;
+          if ($('favicon-link')) $('favicon-link').href = png192;
+          if ($('favicon-512-link')) $('favicon-512-link').href = png512;
+
+          const startUrl = window.location.href.split('#')[0];
+          const manifestObj = {
+            name: 'MYPhone WorkBook',
+            short_name: 'MYPhone',
+            start_url: startUrl,
+            scope: startUrl.replace(/[^/]*$/, ''),
+            display: 'standalone',
+            background_color: '#081026',
+            theme_color: '#081026',
+            icons: [
+              { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          if ($('manifest-link')) $('manifest-link').href = URL.createObjectURL(mBlob);
         } catch (_) {}
       }
 
+      // =========================================================================
+      // 8. MODAL OPENERS & EVENT BINDINGS
+      // =========================================================================
       function askDelete(text, onConfirm) {
         $('confirm-text').textContent = text;
         state.pendingDelete = onConfirm;
@@ -3730,11 +3784,11 @@
         document.querySelectorAll('.modal-backdrop').forEach(bg => bg.addEventListener('click', e => { if (e.target === bg) closeModal(bg.id); }));
         document.addEventListener('keydown', e => {
           if (e.key === 'Escape') {
-            document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+            document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
           }
         });
 
-        // SECRET TRIPLE-TAP ON MYPHONE LOGO (PIN 256660 ONLY, 3 TAPS WITHIN 800ms)
+        // SECRET TRIPLE-TAP ON MYPHONE LOGO (PIN 256660 ONLY, 3 TAPS WITHIN 1.2s)
         let tapCount = 0;
         let tapTimer = null;
         document.querySelectorAll('.vault-trigger').forEach(el => {
@@ -3751,7 +3805,7 @@
               renderVault();
               openModal('vault-modal');
             } else {
-              tapTimer = setTimeout(() => { tapCount = 0; }, 800);
+              tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
             }
           });
         });
@@ -3895,7 +3949,7 @@
         $('btn-clear-cache').addEventListener('click', () => {
           askDelete('Clear all local cache and reload from Google Sheet?', () => {
             localStorage.removeItem(KEYS.DATA);
-            state.services = []; state.spares = []; state.jobs = [];
+            state.services = []; state.spares = []; state.jobs = []; state.benefitPayouts = [];
             renderAll();
             closeModal('settings-modal');
             if (state.settings.scriptUrl) pullCloudData(false);
@@ -3964,6 +4018,7 @@
           const hasWarranty = $('svc-w-toggle').checked;
           const wDays = parseInt($('svc-w-dur').value, 10) || 30;
           const existing = editId ? state.services.find(s => s.id === editId) : null;
+          const defaultBen = parseFloat(state.settings.defaultBenefit) > 0 ? parseFloat(state.settings.defaultBenefit) : 0.500;
           const rec = {
             id: editId || uid(),
             no: existing ? existing.no : '',
@@ -3971,7 +4026,7 @@
             model: $('svc-model').value.trim(),
             complaint: $('svc-complaint').value.trim(),
             amount: fmtOMR($('svc-amount').value),
-            benefit: existing ? fmtOMR(existing.benefit) : fmtOMR(state.settings.defaultBenefit),
+            benefit: existing ? fmtOMR(parseFloat(existing.benefit) > 0 ? existing.benefit : defaultBen) : fmtOMR(defaultBen),
             hasWarranty,
             warrantyDays: hasWarranty ? wDays : 0,
             warrantyMonths: hasWarranty ? Math.round(wDays / 30) : 0,
@@ -4172,7 +4227,11 @@
         });
 
         // Customer Bill Print & PDF Download
-        $('btn-bill-print').addEventListener('click', () => window.print());
+        $('btn-bill-print').addEventListener('click', () => {
+          document.querySelectorAll('.print-active').forEach(el => el.classList.remove('print-active'));
+          $('bill-modal').classList.add('print-active');
+          window.print();
+        });
         $('btn-bill-download').addEventListener('click', async () => {
           const btn = $('btn-bill-download');
           const txt = $('btn-bill-dl-txt');
@@ -4186,10 +4245,47 @@
             const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
             pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 210, 297);
             const name = state.activeBillJob ? state.activeBillJob.jobNo : 'Blank';
-            pdf.save(`MYPhone_JobSheet_${name}.pdf`);
+            savePdfBlobSafe(pdf, `MYPhone_JobSheet_${name}.pdf`);
             showToast('Customer Bill PDF downloaded', 'success');
           } catch (_) {
-            showToast('Use Print / Save A4 PDF', 'error');
+            document.querySelectorAll('.print-active').forEach(el => el.classList.remove('print-active'));
+            $('bill-modal').classList.add('print-active');
+            window.print();
+          } finally {
+            btn.disabled = false;
+            txt.textContent = 'Download PDF';
+          }
+        });
+
+        // Report Preview Print & Direct PDF Download
+        $('btn-rep-print').addEventListener('click', () => {
+          document.querySelectorAll('.print-active').forEach(el => el.classList.remove('print-active'));
+          $('report-preview-modal').classList.add('print-active');
+          window.print();
+        });
+        $('btn-rep-download').addEventListener('click', async () => {
+          if (!state.activeReport) return;
+          const btn = $('btn-rep-download');
+          const txt = $('btn-rep-dl-txt');
+          btn.disabled = true;
+          txt.textContent = 'Generating...';
+          try {
+            await generateJsPdfDirect(state.activeReport);
+            showToast('Report PDF downloaded', 'success');
+          } catch (_) {
+            try {
+              await Promise.all([ensureJsPDF(), ensureHtml2Canvas()]);
+              const canvas = await window.html2canvas($('rep-paper-root'), { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+              const { jsPDF } = window.jspdf;
+              const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+              pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 210, 297);
+              savePdfBlobSafe(pdf, state.activeReport.filename);
+              showToast('Report PDF downloaded', 'success');
+            } catch (__) {
+              document.querySelectorAll('.print-active').forEach(el => el.classList.remove('print-active'));
+              $('report-preview-modal').classList.add('print-active');
+              window.print();
+            }
           } finally {
             btn.disabled = false;
             txt.textContent = 'Download PDF';
@@ -4197,12 +4293,12 @@
         });
 
         // Standard Reports
-        ['rep-daily-date', 'rep-monthly-val', 'rep-range-from', 'rep-range-to', 'rep-spares-dealer'].forEach(id => {
-          $(id).addEventListener('change', renderReports);
+        ['rep-daily-date', 'rep-monthly-val', 'rep-range-from', 'rep-range-to', 'rep-spares-dealer', 'rep-jobs-status'].forEach(id => {
+          if ($(id)) $(id).addEventListener('change', renderReports);
         });
         $('btn-pdf-daily').addEventListener('click', () => {
           const d = $('rep-daily-date').value || todayISO();
-          exportServicesPDF(state.services.filter(s => s.date === d), `Daily Report (${d})`, `MYPhone_Daily_${d}.pdf`);
+          exportServicesPDF(state.services.filter(s => s.date === d), `Daily Report (${formatDisplayDate(d)})`, `MYPhone_Daily_${d}.pdf`);
         });
         $('btn-pdf-monthly').addEventListener('click', () => {
           const m = $('rep-monthly-val').value || monthISO();
@@ -4211,9 +4307,10 @@
         $('btn-pdf-range').addEventListener('click', () => {
           const f = $('rep-range-from').value || todayISO();
           const t = $('rep-range-to').value || todayISO();
-          exportServicesPDF(state.services.filter(s => s.date >= f && s.date <= t), `Services Report (${f} to ${t})`, `MYPhone_Range_${f}_${t}.pdf`);
+          exportServicesPDF(state.services.filter(s => s.date >= f && s.date <= t), `Services Report (${formatDisplayDate(f)} to ${formatDisplayDate(t)})`, `MYPhone_Range_${f}_${t}.pdf`);
         });
         $('btn-pdf-spares').addEventListener('click', exportSparesPDF);
+        if ($('btn-pdf-jobs')) $('btn-pdf-jobs').addEventListener('click', exportJobsPDF);
 
         // Confirm delete
         $('btn-confirm-yes').addEventListener('click', () => {
@@ -4224,21 +4321,32 @@
       }
 
       // =========================================================================
-      // 17. INITIALIZATION
+      // 9. BOOTSTRAP APPLICATION
       // =========================================================================
-      initLogos();
-      loadLocal();
-      $('rep-daily-date').value = todayISO();
-      $('rep-monthly-val').value = monthISO();
-      $('rep-range-from').value = addDays(todayISO(), -7);
-      $('rep-range-to').value = todayISO();
-      updateClock();
-      setInterval(updateClock, 1000);
-      bindEvents();
+      function boot() {
+        initLogos();
+        loadLocal();
 
-      if (state.pin === '256660' || state.pin === '1122') {
-        enterApp();
-        if (state.settings.scriptUrl) pullCloudData(true);
+        $('rep-daily-date').value = todayISO();
+        $('rep-monthly-val').value = monthISO();
+        $('rep-range-from').value = addDays(todayISO(), -7);
+        $('rep-range-to').value = todayISO();
+
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        bindEvents();
+
+        if (state.pin === '256660' || state.pin === '1122') {
+          enterApp();
+          if (state.settings.scriptUrl) pullCloudData(true);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
       }
     })();
   </script>
