@@ -387,17 +387,31 @@
     @media (min-width: 900px) { .main-col { padding-bottom: 1.5rem; } }
 
     .topbar {
-      position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.55rem;
-      padding: 0.55rem 1rem; background: var(--surface); backdrop-filter: var(--blur);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 60;
+      height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 0 12px; background: rgba(11, 14, 24, 0.96);
+      border-bottom: 1px solid var(--border); overflow: hidden;
     }
+    [data-theme="porcelain-silk"] .topbar { background: rgba(255, 255, 255, 0.96); }
+    .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
+    .sync-dot.off { background: var(--warn); }
     .global-search-wrap { position: relative; flex: 1; max-width: 390px; display: flex; align-items: center; }
     .global-search-wrap .ico { position: absolute; left: 0.68rem; color: var(--text-muted); pointer-events: none; }
     .global-search-wrap input { padding-left: 2.15rem; padding-right: 2.1rem; border-radius: 999px; }
     .kbd-hint {
       position: absolute; right: 0.55rem; font-size: 0.65rem; font-family: var(--font-mono);
       padding: 0.08rem 0.35rem; border-radius: 5px; border: 1px solid var(--border-strong); color: var(--text-muted);
+    }
+    #btn-mob-search { display: none; }
+    @media (max-width: 767px) {
+      .global-search-wrap, #pill-hz, #sync-ms-txt { display: none !important; }
+      #btn-mob-search { display: inline-flex; }
+      #btn-top-new-job .new-job-long { display: none; }
+    }
+    @media (min-width: 900px) {
+      #mob-logo-mount { display: none !important; }
     }
 
     .main-content { width: 100%; max-width: 1460px; margin: 0 auto; padding: 1rem 1.1rem; flex: 1; }
@@ -439,7 +453,8 @@
     .clock-hm { font-family: var(--font-display); font-size: clamp(2.4rem, 5.5vw, 3.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
     .clock-sec { font-size: clamp(1.05rem, 2.2vw, 1.45rem); font-weight: 700; color: var(--accent); }
     .clock-ampm {
-      font-size: 0.74rem; font-weight: 700; padding: 0.16rem 0.5rem; border-radius: 999px;
+      align-self: center; height: auto; line-height: 1.2;
+      font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
       background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent);
     }
     .week-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.38rem; margin-top: 1.1rem; }
@@ -633,20 +648,25 @@
     <div class="main-col">
       <!-- Top Command Bar -->
       <header class="topbar">
-        <div class="flex items-center gap-15 flex-1 min-w-0">
-          <div id="mob-logo-mount" class="shrink-0" style="width:30px;height:30px;cursor:pointer;"></div>
+        <div class="topbar-left">
+          <div id="mob-logo-mount" class="shrink-0" style="width:34px;height:34px;cursor:pointer;line-height:0;"></div>
+          <button type="button" id="pill-sync" class="chip mono shrink-0" title="Old Data Sync &amp; Import Center" style="padding:0.24rem 0.62rem;">
+            <span id="sync-dot" class="sync-dot"></span>
+            <span id="sync-label">Synced</span>
+            <span id="sync-ms-txt" class="text-muted">• 0.6ms</span>
+          </button>
           <div class="global-search-wrap">
             <span class="ico" data-ico="search"></span>
             <input id="global-scan-input" type="search" class="input" placeholder="Search Job, Customer, or scan encrypted barcode..." />
             <span class="kbd-hint">/</span>
           </div>
         </div>
-        <div class="flex items-center gap-15 shrink-0">
-          <button type="button" id="pill-sync" class="chip mono" title="Hyper-Sync Control Center"><span class="ico text-ok" data-ico="wifi"></span><span id="sync-label">Synced • 0.6ms</span></button>
-          <button type="button" id="btn-theme-swatch" class="btn btn-icon" title="Switch Theme"><span class="ico" data-ico="palette"></span></button>
-          <button type="button" id="pill-hz" class="chip mono" title="Cycle Refresh Rate">Auto Hz</button>
-          <button type="button" id="btn-top-new-job" class="btn btn-primary btn-xs"><span class="ico" data-ico="plus"></span><span>New Job</span></button>
-          <button type="button" id="btn-lock-app" class="btn btn-icon" title="Lock App"><span class="ico" data-ico="lock"></span></button>
+        <div class="topbar-right">
+          <button type="button" id="btn-mob-search" class="btn btn-icon shrink-0" title="Search / Scan"><span class="ico" data-ico="search"></span></button>
+          <button type="button" id="btn-theme-swatch" class="btn btn-icon shrink-0" title="Switch Theme"><span class="ico" data-ico="palette"></span></button>
+          <button type="button" id="pill-hz" class="chip mono shrink-0" title="Cycle Refresh Rate">Auto Hz</button>
+          <button type="button" id="btn-top-new-job" class="btn btn-primary btn-xs shrink-0"><span class="ico" data-ico="plus"></span><span><span class="new-job-long">New </span>Job</span></button>
+          <button type="button" id="btn-lock-app" class="btn btn-icon shrink-0" title="Lock App"><span class="ico" data-ico="lock"></span></button>
         </div>
       </header>
 
@@ -701,8 +721,8 @@
             <button type="button" class="action-tile" data-qa="vault"><span class="ico ico-lg text-accent" data-ico="key"></span><div><div class="font-semibold text-sm">Password Vault</div><div class="text-xs text-muted">PIN protected</div></div></button>
           </div>
 
-          <!-- Compact 4-Pill Live Shop Pulse Bar -->
-          <div id="home-pulse-bar" class="grid grid-4"></div>
+          <!-- Compact Live Shop Pulse Bar + Sync / Import Old Data -->
+          <div id="home-pulse-bar" class="grid grid-3"></div>
         </section>
 
         <!-- ==================== TAB 2: SERVICE ==================== -->
@@ -975,68 +995,72 @@
         <!-- Row 1: 3 Columns -->
         <div class="job-r1">
           <div><label class="field-label">Customer Name *</label><input id="mj-cust" class="input" placeholder="Full name" required /></div>
-          <div><label class="field-label">Phone (+968)</label><input id="mj-phone" type="tel" class="input mono" placeholder="9XXX XXXX" /></div>
+          <div><label class="field-label">Phone (+968)</label><input id="mj-phone" class="input mono" placeholder="9XXX XXXX" /></div>
           <div><label class="field-label">IMEI / Passcode</label><input id="mj-imei" class="input mono" placeholder="Optional" /></div>
         </div>
-
-        <!-- Row 2: 2 Columns with inline + Quick popovers -->
+        <!-- Row 2: Model & Complaint with inline +Quick Popovers -->
         <div class="job-r2">
           <div class="pop-anchor">
-            <div class="field-label"><span>Phone Model *</span><button type="button" id="btn-qmod-pop" class="chip" style="padding:0.08rem 0.45rem;font-size:0.65rem;">+ Quick</button></div>
-            <input id="mj-model" list="dl-models" class="input" placeholder="e.g. iPhone 15 Pro Max" required />
-            <datalist id="dl-models"></datalist>
+            <label class="field-label"><span>Phone Model *</span><button type="button" id="btn-qmod-pop" class="chip" style="padding:0.08rem 0.45rem;font-size:0.64rem;">+ Quick</button></label>
+            <input id="mj-model" class="input" placeholder="e.g. iPhone 15 Pro Max" required />
             <div id="pop-models" class="quick-pop hidden"><div id="pop-models-grid" class="quick-pop-grid"></div></div>
           </div>
           <div class="pop-anchor">
-            <div class="field-label"><span>Complaint *</span><button type="button" id="btn-qcomp-pop" class="chip" style="padding:0.08rem 0.45rem;font-size:0.65rem;">+ Quick</button></div>
+            <label class="field-label"><span>Complaint *</span><button type="button" id="btn-qcomp-pop" class="chip" style="padding:0.08rem 0.45rem;font-size:0.64rem;">+ Quick</button></label>
             <input id="mj-complaint" class="input" placeholder="e.g. Cracked Display / No Power" required />
             <div id="pop-comps" class="quick-pop hidden"><div id="pop-comps-grid" class="quick-pop-grid"></div></div>
           </div>
         </div>
-
-        <!-- Row 3: 3 Columns (Condition Popover, Inline Accessories, Link Stock) -->
+        <!-- Row 3: Collapsible Device Condition, Accessories & Linked Stock -->
         <div class="job-r3">
           <div class="pop-anchor">
-            <div class="field-label"><span>Device Condition</span><span id="mj-auto-badge" class="hidden text-accent">Auto</span></div>
+            <label class="field-label"><span>Device Condition</span><span id="mj-auto-badge" class="badge badge-info hidden" style="padding:0.04rem 0.38rem;font-size:0.6rem;">Auto</span></label>
             <button type="button" id="mj-cond-trigger" class="cond-trigger">
-              <div id="mj-cond-summary" class="flex items-center gap-1 truncate min-w-0"></div>
+              <span id="mj-cond-summary" class="text-xs truncate">Normal Condition</span>
               <span class="ico shrink-0" data-ico="chevronDown"></span>
             </button>
-            <div id="mj-cond-pop" class="quick-pop hidden space-y-15" style="min-width:340px;">
+            <div id="mj-cond-pop" class="quick-pop hidden space-y-15" style="min-width:290px;">
               <div id="mj-cond-grid" class="cond-grid"></div>
-              <div class="flex gap-1"><input id="mj-custom-cond" class="input" placeholder="Custom condition..." /><button type="button" id="mj-add-cond" class="btn btn-xs">Add</button></div>
+              <div class="flex gap-1">
+                <input id="mj-custom-cond" class="input" placeholder="Custom condition..." style="padding:0.28rem 0.5rem;font-size:0.72rem;" />
+                <button type="button" id="mj-add-cond" class="btn btn-primary btn-xs">Add</button>
+              </div>
             </div>
           </div>
           <div>
             <label class="field-label">Accessories</label>
-            <div id="mj-acc-wrap" class="flex items-center gap-1" style="height:36px;"></div>
+            <div id="mj-acc-wrap" class="flex items-center gap-1 wrap"></div>
           </div>
           <div>
-            <label class="field-label">Link Spare (-1 Qty)</label>
+            <label class="field-label">Link Stock (-1 Qty)</label>
             <select id="mj-link-stock" class="select"></select>
           </div>
         </div>
-
-        <!-- Row 4: 4 Columns (Financials) -->
+        <!-- Row 4: Financials (OMR) -->
         <div class="job-r4">
-          <div><label class="field-label">Amount (OMR)</label><input id="mj-est" type="number" step="0.001" min="0" class="input mono" placeholder="0.000" /></div>
-          <div><label class="field-label">Advance (OMR)</label><input id="mj-adv" type="number" step="0.001" min="0" class="input mono" placeholder="0.000" /></div>
+          <div><label class="field-label">Amount (OMR)</label><input id="mj-est" type="number" step="0.001" min="0" value="0.000" class="input mono" /></div>
+          <div><label class="field-label">Advance (OMR)</label><input id="mj-adv" type="number" step="0.001" min="0" value="0.000" class="input mono" /></div>
           <div><label class="field-label">Balance Due</label><div id="mj-bal" class="bal-glow mono">0.000 OMR</div></div>
-          <div><label class="field-label">Spare Cost</label><input id="mj-scost" type="number" step="0.001" min="0" class="input mono" placeholder="0.000" /></div>
+          <div><label class="field-label">Spare Cost</label><input id="mj-scost" type="number" step="0.001" min="0" value="0.000" class="input mono" /></div>
         </div>
-
-        <!-- Row 5: 4 Columns (Warranty, Tech, Status, Remarks) -->
+        <!-- Row 5: Warranty, Technician, Status, Remarks -->
         <div class="job-r4">
           <div>
             <label class="field-label">Warranty</label>
-            <select id="mj-war" class="select"><option value="0">No Warranty</option><option value="7">7 Days</option><option value="15">15 Days</option><option value="30" selected>30 Days</option><option value="90">90 Days</option><option value="180">6 Months</option></select>
+            <select id="mj-war" class="select">
+              <option value="0">No Warranty</option><option value="7">7 Days</option><option value="15">15 Days</option>
+              <option value="30" selected>30 Days</option><option value="90">90 Days</option><option value="180">6 Months</option>
+            </select>
           </div>
           <div><label class="field-label">Technician</label><select id="mj-tech" class="select"></select></div>
           <div>
             <label class="field-label">Status</label>
-            <select id="mj-status" class="select"><option>Checking</option><option>In Progress</option><option>Waiting Parts</option><option>Ready</option><option>Completed</option><option>Delivered</option><option>Cancelled</option></select>
+            <select id="mj-status" class="select">
+              <option>Checking</option><option>In Progress</option><option>Waiting Parts</option>
+              <option>Ready</option><option>Completed</option><option>Delivered</option><option>Cancelled</option>
+            </select>
           </div>
-          <div><label class="field-label">Remarks</label><input id="mj-remarks" class="input" placeholder="Notes..." /></div>
+          <div><label class="field-label">Remarks</label><input id="mj-remarks" class="input" placeholder="Optional notes..." /></div>
         </div>
       </div>
 
@@ -1049,32 +1073,106 @@
     </form>
   </div>
 
-  <!-- Hyper-Sync & Offline Control Center Modal -->
+  <!-- Mobile Quick Search & Barcode Lookup Modal -->
+  <div id="modal-mob-search" class="modal-backdrop hidden">
+    <form id="form-mob-search" class="modal-box" style="width:min(94vw,420px);">
+      <div class="modal-hdr">
+        <span class="font-bold font-disp text-base">Quick Search / Barcode</span>
+        <button type="button" class="close-modal btn btn-icon">&times;</button>
+      </div>
+      <div class="modal-body space-y-2">
+        <input id="mob-scan-input" type="search" class="input" placeholder="Job No, Customer, Phone, or Encrypted Barcode..." required />
+        <div class="text-xs text-sec">Encrypted MYPhone barcode labels are auto-decrypted on lookup.</div>
+      </div>
+      <div class="modal-ftr">
+        <button type="button" class="close-modal btn btn-xs">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-xs">Search</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Old Data Sync & Import Center Modal -->
   <div id="modal-sync" class="modal-backdrop hidden">
-    <div class="modal-box">
+    <div class="modal-box modal-wide">
       <div class="modal-hdr">
         <div class="flex items-center gap-15">
           <span class="ico text-ok" data-ico="wifi"></span>
-          <span class="font-bold font-disp text-base">Hyper-Sync &amp; Offline Control</span>
+          <span class="font-bold font-disp text-base">Old Data Sync &amp; Import Center</span>
         </div>
         <button type="button" class="close-modal btn btn-icon">&times;</button>
       </div>
       <div class="modal-body space-y-2">
-        <div class="grid grid-3">
-          <div class="surface-box card-pad"><div class="text-xs text-sec">Local Write</div><div class="mono font-bold text-ok" id="sync-ms">0.6ms</div></div>
-          <div class="surface-box card-pad"><div class="text-xs text-sec">Delta Queue</div><div class="mono font-bold text-accent" id="sync-qlen">0</div></div>
-          <div class="surface-box card-pad"><div class="text-xs text-sec">Cloud Mode</div><div class="mono font-bold" id="sync-cmode">GS Turbo</div></div>
+        <div class="subtab-bar" id="sync-subtabs">
+          <button type="button" data-synsub="cloud" class="subtab-btn active">Live Cloud Pull &amp; Sync</button>
+          <button type="button" data-synsub="bulk" class="subtab-btn">Bulk Old-Data Entry</button>
+          <button type="button" data-synsub="paste" class="subtab-btn">Paste Sheet / CSV / JSON</button>
         </div>
-        <label class="surface-box card-pad flex items-center justify-between" style="cursor:pointer;">
-          <div>
-            <div class="text-sm font-semibold">Simulate Offline Mode</div>
-            <div class="text-xs text-sec">Queue changes locally and auto-flush when reconnected</div>
+
+        <!-- Tab 1: Live Cloud Pull & Hyper-Sync -->
+        <div id="syn-pane-cloud" class="space-y-2">
+          <div class="grid grid-3">
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Local Write</div><div class="mono font-bold text-ok" id="sync-ms">0.6ms</div></div>
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Delta Queue</div><div class="mono font-bold text-accent" id="sync-qlen">0</div></div>
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Cloud Engine</div><div class="mono font-bold" id="sync-cmode">GS Turbo</div></div>
           </div>
-          <input id="sync-sim-offline" type="checkbox" />
-        </label>
+          <div class="surface-box card-pad space-y-2">
+            <label class="field-label">Google Apps Script Web App URL (Pre-Configured)</label>
+            <input id="sync-gs-quick" class="input mono" />
+            <div class="flex items-center gap-15 wrap">
+              <button type="button" id="btn-pull-cloud" class="btn btn-primary btn-xs">1-Click Pull Old Data from Sheet</button>
+              <button type="button" id="btn-force-sync" class="btn btn-ok btn-xs">Push &amp; Sync Now</button>
+              <span id="sync-pull-status" class="text-xs text-sec"></span>
+            </div>
+          </div>
+          <label class="surface-box card-pad flex items-center justify-between" style="cursor:pointer;">
+            <div>
+              <div class="text-sm font-semibold">Simulate Offline Mode</div>
+              <div class="text-xs text-sec">Queue changes locally and auto-flush when reconnected</div>
+            </div>
+            <input id="sync-sim-offline" type="checkbox" />
+          </label>
+        </div>
+
+        <!-- Tab 2: Fast Bulk Old-Data Entry Sheet -->
+        <div id="syn-pane-bulk" class="hidden space-y-2">
+          <div class="flex items-center justify-between wrap gap-2">
+            <select id="bulk-target" class="select" style="width:auto;">
+              <option value="jobs">Old Jobs &amp; Services</option>
+              <option value="stocks">Old Stock Inventory</option>
+              <option value="dealers">Old Dealer Balances</option>
+            </select>
+            <div class="flex gap-1">
+              <button type="button" id="btn-bulk-addrow" class="btn btn-xs">+ Add Row</button>
+              <button type="button" id="btn-bulk-save" class="btn btn-primary btn-xs">Save All Old Data</button>
+            </div>
+          </div>
+          <div class="surface-box overflow-x">
+            <table class="data-tbl" id="bulk-table"></table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Paste from Google Sheets / Excel & Upload CSV / JSON -->
+        <div id="syn-pane-paste" class="hidden space-y-2">
+          <div class="flex items-center justify-between wrap gap-2">
+            <select id="paste-target" class="select" style="width:auto;">
+              <option value="jobs">Jobs &amp; Services</option>
+              <option value="stocks">Stock Inventory</option>
+              <option value="dealers">Dealer Ledger</option>
+              <option value="json">Full JSON Backup</option>
+            </select>
+            <label class="btn btn-xs" style="cursor:pointer;">Upload .CSV / .JSON<input id="inp-import-any" type="file" accept=".csv,.json,.txt" class="hidden" /></label>
+          </div>
+          <textarea id="paste-box" class="input mono" rows="4" placeholder="Copy rows directly from Google Sheets or Excel (Tab or Comma separated) and paste here..."></textarea>
+          <div id="paste-preview-wrap" class="surface-box overflow-x hidden">
+            <table class="data-tbl" id="paste-preview-tbl"></table>
+          </div>
+          <div class="flex items-center justify-between">
+            <span id="paste-count" class="text-xs text-sec">0 rows detected</span>
+            <button type="button" id="btn-paste-import" class="btn btn-primary btn-xs">Import into WorkBook</button>
+          </div>
+        </div>
       </div>
       <div class="modal-ftr">
-        <button type="button" id="btn-force-sync" class="btn btn-primary btn-xs">Force Sync Now</button>
         <button type="button" class="close-modal btn btn-xs">Close</button>
       </div>
     </div>
@@ -1511,7 +1609,9 @@
             settings: {
               theme: 'obsidian-aurora', accent: '#6366F1', font: 'space', scale: 'auto', hz: 'auto', turbo: false, fpsHud: false,
               shopName: 'MYPhone', shopPhone: '+968 9123 4567', shopLoc: 'Al Ansab, Muscat, Oman',
-              billFmt: 'A4', stealthBarcode: false, syncMode: 'gs', gsUrl: '', fbUrl: '', offlineSim: false, benefitRate: 0.500,
+              billFmt: 'A4', stealthBarcode: false, syncMode: 'gs',
+              gsUrl: 'https://script.google.com/macros/s/AKfycbxpRw45QqjiZmu58CepaIeIuOi-EEUKPUXMStG3XQSUbkHPGYoJYpY66CtBQLYLrTaDwQ/exec',
+              fbUrl: '', offlineSim: false, benefitRate: 0.500,
               techs: ['Abuthahir', 'Technician 1', 'Chip-Level Tech'],
               models: ['iPhone 15 Pro Max', 'iPhone 14 Pro', 'iPhone 13', 'Samsung S24 Ultra', 'Redmi Note 13', 'iPhone 12'],
               complaints: ['No Power / Dead', 'Cracked Display', 'Glass Change', 'Battery Drain', 'Charging IC', 'CPU Reballing', 'Water Damage', 'Face ID', 'Audio / Mic', 'Back Glass']
@@ -1575,50 +1675,244 @@
 
         function updateSyncPill() {
           const lbl = document.getElementById('sync-label');
+          const msTxt = document.getElementById('sync-ms-txt');
+          const dot = document.getElementById('sync-dot');
           if (!lbl) return;
-          if (state.settings.offlineSim || !navigator.onLine) lbl.textContent = `Offline Queued (${deltaQueue.length})`;
-          else lbl.textContent = `Synced • ${lastWriteMs}ms`;
+          const isOff = state.settings.offlineSim || !navigator.onLine;
+          lbl.textContent = isOff ? `Offline (${deltaQueue.length})` : 'Synced';
+          if (msTxt) msTxt.textContent = isOff ? '' : `• ${lastWriteMs}ms`;
+          if (dot) dot.classList.toggle('off', isOff);
           const msEl = document.getElementById('sync-ms'), qEl = document.getElementById('sync-qlen'), mEl = document.getElementById('sync-cmode');
           if (msEl) msEl.textContent = `${lastWriteMs}ms`;
           if (qEl) qEl.textContent = String(deltaQueue.length);
           if (mEl) mEl.textContent = state.settings.syncMode === 'fb' ? 'Firebase' : (state.settings.syncMode === 'dual' ? 'Dual Mirror' : 'GS Turbo');
         }
 
-        function flushCloudDeltas(useBeacon = false) {
-          if (state.settings.offlineSim || !navigator.onLine || !deltaQueue.length) { updateSyncPill(); return; }
-          const payload = JSON.stringify({ ts: Date.now(), deltas: deltaQueue.slice(), snapshot: state });
-          const { syncMode, gsUrl, fbUrl } = state.settings;
-          const urls = [];
-          if ((syncMode === 'gs' || syncMode === 'dual') && gsUrl) urls.push({ url: gsUrl, method: 'POST' });
-          if ((syncMode === 'fb' || syncMode === 'dual') && fbUrl) urls.push({ url: fbUrl, method: 'PATCH' });
-          if (urls.length) {
-            urls.forEach(u => {
-              if (useBeacon && navigator.sendBeacon) { try { navigator.sendBeacon(u.url, payload); } catch (e) {} }
-              else { fetch(u.url, { method: u.method, body: payload, keepalive: true }).catch(() => {}); }
+        function pickField(obj, keys, def = '') {
+          if (!obj || typeof obj !== 'object') return def;
+          for (const k of keys) {
+            if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') return obj[k];
+          }
+          const lower = {};
+          Object.keys(obj).forEach(k => { lower[k.toLowerCase().replace(/[^a-z0-9]/g, '')] = obj[k]; });
+          for (const k of keys) {
+            const nk = k.toLowerCase().replace(/[^a-z0-9]/g, '');
+            if (lower[nk] !== undefined && lower[nk] !== null && String(lower[nk]).trim() !== '') return lower[nk];
+          }
+          return def;
+        }
+
+        function mergeLegacyPayload(raw) {
+          if (!raw || typeof raw !== 'object') return 0;
+          let added = 0;
+          const today = getMuscatNow().iso;
+
+          const jobArr = raw['WORK DATA'] || raw.services || raw.JOBS || raw.jobs || (Array.isArray(raw) ? raw : []);
+          if (Array.isArray(jobArr)) {
+            jobArr.forEach((r, idx) => {
+              const id = String(pickField(r, ['Job No', 'jobNo', 'JobID', 'jobId', 'id'], '')).trim() || ('JOB-' + String(state.nextJobSeq + idx).padStart(3, '0'));
+              if (state.jobs.some(j => j.id === id)) return;
+              const est = parseFloat(pickField(r, ['Amount', 'Estimated', 'amount', 'estimated', 'Price'], 0)) || 0;
+              const adv = parseFloat(pickField(r, ['Advance', 'advance', 'Paid'], 0)) || 0;
+              const status = String(pickField(r, ['Status', 'status'], 'Delivered'));
+              const dateVal = String(pickField(r, ['Date', 'date'], today)).slice(0, 10);
+              state.jobs.push({
+                id,
+                date: /^\d{4}-\d{2}-\d{2}$/.test(dateVal) ? dateVal : today,
+                customer: String(pickField(r, ['Customer', 'Customer Name', 'customer', 'Name'], 'Walk-in')),
+                phone: String(pickField(r, ['Phone', 'Phone Number', 'phone', 'Mobile'], '')),
+                model: String(pickField(r, ['Model', 'Phone Model', 'model', 'Device'], 'Mobile')),
+                imei: String(pickField(r, ['IMEI', 'imei', 'Passcode'], '')),
+                complaint: String(pickField(r, ['Complaint', 'Repair Type', 'complaint', 'Issue'], 'Service')),
+                conditions: ['Normal Condition'],
+                accessories: [],
+                linkedStock: '',
+                estimated: est,
+                advance: status === 'Delivered' ? est : adv,
+                balance: status === 'Delivered' ? 0 : Math.max(0, est - adv),
+                spareCost: parseFloat(pickField(r, ['Spare Cost', 'spareCost', 'Cost', 'cost'], 0)) || 0,
+                warranty: parseInt(pickField(r, ['Warranty', 'warranty'], 30), 10) || 0,
+                tech: String(pickField(r, ['Technician', 'tech', 'Staff'], state.settings.techs[0])),
+                status,
+                remarks: String(pickField(r, ['Remarks', 'remarks', 'Notes'], ''))
+              });
+              const m = id.match(/(\d+)$/);
+              if (m) state.nextJobSeq = Math.max(state.nextJobSeq, parseInt(m[1], 10) + 1);
+              added++;
             });
           }
-          deltaQueue = []; updateSyncPill();
+
+          const stkArr = raw.STOCK || raw.stock || raw.stocks || raw.SPARES || raw.spares || [];
+          if (Array.isArray(stkArr)) {
+            stkArr.forEach((r, idx) => {
+              const name = String(pickField(r, ['Item', 'Name', 'Item Name', 'name', 'Model'], '')).trim();
+              if (!name) return;
+              const sku = String(pickField(r, ['SKU', 'sku', 'Barcode', 'Code'], 'SKU-' + (1000 + idx)));
+              if (state.stocks.some(s => s.sku === sku && s.name === name)) return;
+              const folder = String(pickField(r, ['Folder', 'Category', 'folder'], 'Display'));
+              if (!state.folders.includes(folder)) state.folders.push(folder);
+              state.stocks.push({
+                id: 'STK-' + Date.now() + '-' + idx,
+                folder, sku, name,
+                qty: parseInt(pickField(r, ['Qty', 'qty', 'Quantity'], 1), 10) || 1,
+                min: parseInt(pickField(r, ['Min', 'min'], 2), 10) || 2,
+                cost: parseFloat(pickField(r, ['Cost', 'cost'], 0)) || 0,
+                sell: parseFloat(pickField(r, ['Sell', 'Price', 'sell'], 0)) || 0
+              });
+              added++;
+            });
+          }
+
+          const dlrArr = raw.DEALERS || raw.dealers || [];
+          if (Array.isArray(dlrArr)) {
+            dlrArr.forEach((r, idx) => {
+              const name = String(pickField(r, ['Dealer', 'Name', 'name'], '')).trim();
+              if (!name || state.dealers.some(d => d.name.toLowerCase() === name.toLowerCase())) return;
+              state.dealers.push({
+                id: 'DLR-' + Date.now() + '-' + idx,
+                name,
+                area: String(pickField(r, ['Area', 'area', 'Location'], 'Muscat')),
+                phone: String(pickField(r, ['Phone', 'phone'], '')),
+                opening: parseFloat(pickField(r, ['Opening', 'Balance', 'opening'], 0)) || 0
+              });
+              added++;
+            });
+          }
+
+          const benArr = raw.BENEFIT_LOG || raw.benefitLogs || raw.benefitPayouts || [];
+          if (Array.isArray(benArr)) {
+            benArr.forEach((r, idx) => {
+              const amt = parseFloat(pickField(r, ['Amount', 'amount'], 0)) || 0;
+              if (!amt) return;
+              state.benefitPayouts.push({
+                id: 'BEN-' + Date.now() + '-' + idx,
+                date: String(pickField(r, ['Date', 'date'], today)).slice(0, 10),
+                type: String(pickField(r, ['Type', 'type'], 'RECEIVED')).toUpperCase(),
+                amount: amt,
+                note: String(pickField(r, ['Note', 'Notes', 'note'], 'Synced'))
+              });
+              added++;
+            });
+          }
+
+          if (added > 0) {
+            state = sanitizeAndRepairData(state);
+            saveState('cloud-pull');
+            renderAll();
+          }
+          return added;
         }
 
-        function saveState(deltaTag = 'update') {
-          const t0 = performance.now();
-          const str = JSON.stringify(state);
-          try { localStorage.setItem(STORAGE_KEY, str); } catch (e) {}
-          if (idb) { try { idb.transaction('kv', 'readwrite').objectStore('kv').put(str, 'state'); } catch (e) {} }
-          if (BC) { try { BC.postMessage({ type: 'SYNC', ts: Date.now() }); } catch (e) {} }
-          lastWriteMs = Math.max(0.2, +(performance.now() - t0).toFixed(1));
-          deltaQueue.push({ tag: deltaTag, ts: Date.now() });
-          updateSyncPill();
-          clearTimeout(batchTimer);
-          batchTimer = setTimeout(() => flushCloudDeltas(false), 50);
+        async function pullOldDataFromCloud(silent = false) {
+          const url = (state.settings.gsUrl || '').trim();
+          const stEl = document.getElementById('sync-pull-status');
+          if (!url || state.settings.offlineSim || !navigator.onLine) {
+            if (!silent && stEl) stEl.textContent = 'Offline or no URL configured';
+            return 0;
+          }
+          if (!silent && stEl) stEl.textContent = 'Pulling from Google Sheet...';
+          try {
+            let res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=getAll');
+            if (!res.ok) res = await fetch(url);
+            const data = await res.json();
+            const count = mergeLegacyPayload(data);
+            if (stEl) stEl.textContent = count > 0 ? `Synced ${count} records` : 'Connected (0 new records)';
+            if (count > 0) toast(`Synced ${count} old records from Sheet`);
+            else if (!silent) toast('Sheet checked — up to date');
+            return count;
+          } catch (err) {
+            if (!silent && stEl) stEl.textContent = 'CORS/Network blocked — use Paste Sheet or Bulk Entry';
+            return 0;
+          }
         }
-        if (BC) BC.onmessage = () => { state = loadState(); renderAll(); };
-        window.addEventListener('online', () => { flushCloudDeltas(false); toast('Online — Synced'); });
-        window.addEventListener('pagehide', () => flushCloudDeltas(true));
-        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushCloudDeltas(true); });
+
+        function buildServiceLabelHTML(j) {
+          const code = encryptCode(j.id);
+          const stealth = !!state.settings.stealthBarcode;
+          return `<div class="thermal-label" style="width:38mm;height:25mm;padding:1.2mm 1.6mm;background:#fff;color:#000;border:1px dashed #cbd5e1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;overflow:hidden;">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:6.5px;font-weight:800;line-height:1;">
+              <span>${esc(state.settings.shopName || 'MYPhone')}</span>
+              <span style="font-family:monospace;">${stealth ? '' : esc(j.id)}</span>
+            </div>
+            <div style="width:100%;text-align:center;font-size:6.2px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1;">${esc(j.customer || j.model)}</div>
+            <div style="width:94%;line-height:0;">${renderCode39SVG(code, 22)}</div>
+            <div style="width:100%;text-align:center;font-size:6.2px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1;">${esc(j.complaint || j.model)}</div>
+          </div>`;
+        }
 
         /* =====================================================================
-           4. 8 THEMES, SMOOTHNESS ENGINE & FPS HUD
+           4. 0MS OFFLINE-FIRST HYPER-SYNC ENGINE
+           ===================================================================== */
+        function saveState(tag = 'update') {
+          const t0 = performance.now();
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {}
+          if (idb) {
+            try {
+              const tx = idb.transaction('kv', 'readwrite');
+              tx.objectStore('kv').put(state, STORAGE_KEY);
+            } catch (e) {}
+          }
+          lastWriteMs = Math.max(0.2, +(performance.now() - t0).toFixed(1));
+          if (BC) {
+            try { BC.postMessage({ type: 'sync', tag, ts: Date.now() }); } catch (e) {}
+          }
+          deltaQueue.push({ tag, ts: Date.now() });
+          updateSyncPill();
+          clearTimeout(batchTimer);
+          if (!state.settings.offlineSim && navigator.onLine) {
+            batchTimer = setTimeout(() => flushCloudDeltas(false), 60);
+          }
+        }
+
+        function flushCloudDeltas(useBeacon = false) {
+          if (!deltaQueue.length || state.settings.offlineSim || !navigator.onLine) {
+            updateSyncPill();
+            return;
+          }
+          const payload = JSON.stringify({ action: 'syncSnapshot', snapshot: state, deltas: deltaQueue.length, ts: Date.now() });
+          const mode = state.settings.syncMode || 'gs';
+          const gsUrl = (state.settings.gsUrl || '').trim();
+          const fbUrl = (state.settings.fbUrl || '').trim();
+
+          const sendTarget = (url, method = 'POST') => {
+            if (!url) return;
+            try {
+              if (useBeacon && navigator.sendBeacon && method === 'POST') {
+                navigator.sendBeacon(url, new Blob([payload], { type: 'text/plain;charset=UTF-8' }));
+              } else {
+                fetch(url, {
+                  method,
+                  mode: method === 'POST' ? 'no-cors' : 'cors',
+                  keepalive: true,
+                  headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                  body: payload
+                }).catch(() => {});
+              }
+            } catch (e) {}
+          };
+
+          if ((mode === 'gs' || mode === 'dual') && gsUrl) sendTarget(gsUrl, 'POST');
+          if ((mode === 'fb' || mode === 'dual') && fbUrl) sendTarget(fbUrl, 'PUT');
+          deltaQueue = [];
+          updateSyncPill();
+        }
+
+        if (BC) {
+          BC.onmessage = (e) => {
+            if (e.data && e.data.type === 'sync') {
+              state = loadState();
+              if (currentUser) renderAll();
+            }
+          };
+        }
+        window.addEventListener('online', () => { flushCloudDeltas(false); updateSyncPill(); });
+        window.addEventListener('offline', () => updateSyncPill());
+        window.addEventListener('beforeunload', () => flushCloudDeltas(true));
+
+        /* =====================================================================
+           5. THEMES, DISPLAY ENGINE (60/120/144/240Hz) & FPS HUD
            ===================================================================== */
         const THEMES = [
           ['obsidian-aurora', 'Obsidian Aurora 2060', '#6366F1'],
@@ -1627,186 +1921,264 @@
           ['rose-gold', 'Rose Gold Velvet', '#E17055'],
           ['emerald-cyber', 'Emerald Cyber Luxe', '#10B981'],
           ['hyper-violet', 'Hyper Neon Violet', '#8B5CF6'],
-          ['porcelain-silk', 'Porcelain Silk (Light)', '#EC4899'],
+          ['porcelain-silk', 'Porcelain Silk', '#EC4899'],
           ['amoled-stealth', 'AMOLED Stealth', '#3B82F6']
         ];
 
-        let fpsRaf = null, fpsF = 0, fpsL = performance.now();
-        function runFps(now) {
-          fpsF++;
-          if (now - fpsL >= 500) {
-            document.getElementById('fps-hud').textContent = `${Math.round((fpsF * 1000) / (now - fpsL))} FPS • ${state.settings.hz === 'auto' ? 'Auto' : state.settings.hz + 'Hz'}`;
-            fpsF = 0; fpsL = now;
+        let fpsRaf = null, fpsFrames = 0, fpsLast = performance.now();
+        function runFpsLoop(now) {
+          fpsFrames++;
+          if (now - fpsLast >= 500) {
+            const fps = Math.round((fpsFrames * 1000) / (now - fpsLast));
+            document.getElementById('fps-hud').textContent = `${fps} FPS`;
+            fpsFrames = 0;
+            fpsLast = now;
           }
-          fpsRaf = requestAnimationFrame(runFps);
+          fpsRaf = requestAnimationFrame(runFpsLoop);
         }
 
         function applySettings() {
-          const s = state.settings, r = document.documentElement;
-          r.setAttribute('data-theme', s.theme); r.setAttribute('data-font', s.font);
-          r.setAttribute('data-scale', s.scale); r.setAttribute('data-hz', s.hz);
-          r.setAttribute('data-turbo', s.turbo ? 'true' : 'false');
-          document.getElementById('pill-hz').textContent = s.hz === 'auto' ? 'Auto Hz' : `${s.hz} Hz`;
-          document.getElementById('sb-shop-name').textContent = s.shopName || 'MYPhone';
-          const hud = document.getElementById('fps-hud');
-          if (s.fpsHud) { hud.classList.remove('hidden'); if (!fpsRaf) fpsRaf = requestAnimationFrame(runFps); }
-          else { hud.classList.add('hidden'); if (fpsRaf) { cancelAnimationFrame(fpsRaf); fpsRaf = null; } }
+          const s = state.settings;
+          const root = document.documentElement;
+          root.dataset.theme = s.theme || 'obsidian-aurora';
+          root.dataset.font = s.font || 'space';
+          root.dataset.scale = s.scale || 'auto';
+          root.dataset.hz = s.hz || 'auto';
+          root.dataset.turbo = s.turbo ? 'true' : 'false';
+          if (s.accent) root.style.setProperty('--accent', s.accent);
+          const sbName = document.getElementById('sb-shop-name');
+          if (sbName) sbName.textContent = s.shopName || 'MYPhone';
+          const hzBtn = document.getElementById('pill-hz');
+          if (hzBtn) hzBtn.textContent = s.hz === 'auto' ? 'Auto Hz' : `${s.hz} Hz`;
+
           document.getElementById('theme-popover').innerHTML = THEMES.map(([id, name, col]) =>
-            `<button type="button" data-pick-theme="${id}" class="theme-swatch-row ${s.theme === id ? 'active' : ''}"><span>${name}</span><span class="swatch-dot" style="background:${col};"></span></button>`
+            `<button type="button" data-pick-theme="${id}" class="theme-swatch-row ${s.theme === id ? 'active' : ''}">
+              <span>${esc(name)}</span><span class="swatch-dot" style="background:${col};"></span>
+            </button>`
           ).join('');
+
+          const hud = document.getElementById('fps-hud');
+          if (s.fpsHud) {
+            hud.classList.remove('hidden');
+            if (!fpsRaf) { fpsFrames = 0; fpsLast = performance.now(); fpsRaf = requestAnimationFrame(runFpsLoop); }
+          } else {
+            hud.classList.add('hidden');
+            if (fpsRaf) { cancelAnimationFrame(fpsRaf); fpsRaf = null; }
+          }
           updateSyncPill();
         }
 
         /* =====================================================================
-           5. HOME CLOCK, PULSE & REVENUE EXPLORER
+           6. HOME CLOCK, PULSE BAR & REVENUE EXPLORER
            ===================================================================== */
         function renderHomeClock() {
-          const m = getMuscatNow();
-          document.getElementById('home-hm').textContent = m.hm;
-          document.getElementById('home-sec').textContent = m.sec;
-          document.getElementById('home-ampm').textContent = m.ampm;
-          document.getElementById('home-day').textContent = m.dayName;
-          document.getElementById('home-date').textContent = `${m.fullDate} • Asia/Muscat`;
-          const names = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-          const base = new Date(m.iso + 'T00:00:00'), st = new Date(base); st.setDate(base.getDate() - m.weekdayIdx);
-          let html = '';
-          for (let i = 0; i < 7; i++) {
-            const d = new Date(st); d.setDate(st.getDate() + i);
-            html += `<div class="week-day ${i === m.weekdayIdx ? 'today' : ''}"><span>${names[i]}</span><b>${String(d.getDate()).padStart(2, '0')}</b></div>`;
-          }
-          document.getElementById('home-week-strip').innerHTML = html;
+          const n = getMuscatNow();
+          document.getElementById('home-hm').textContent = n.hm;
+          document.getElementById('home-sec').textContent = n.sec;
+          document.getElementById('home-ampm').textContent = n.ampm;
+          document.getElementById('home-day').textContent = n.dayName;
+          document.getElementById('home-date').textContent = `${n.fullDate} • Asia/Muscat`;
+
+          const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+          const base = new Date(n.iso + 'T00:00:00');
+          const sun = new Date(base);
+          sun.setDate(base.getDate() - n.weekdayIdx);
+          document.getElementById('home-week-strip').innerHTML = days.map((lbl, i) => {
+            const d = new Date(sun);
+            d.setDate(sun.getDate() + i);
+            const num = String(d.getDate()).padStart(2, '0');
+            return `<div class="week-day ${i === n.weekdayIdx ? 'today' : ''}"><span>${lbl}</span><b>${num}</b></div>`;
+          }).join('');
         }
 
         function renderHomePulse() {
           const active = state.jobs.filter(j => ['Checking', 'In Progress', 'Waiting Parts'].includes(j.status)).length;
           const ready = state.jobs.filter(j => j.status === 'Ready').length;
-          const low = state.stocks.filter(s => s.qty <= s.min).length;
-          const payable = state.dealers.reduce((a, d) => a + Math.max(0, calcDealerStats(d.id).balance), 0);
           document.getElementById('home-pulse-bar').innerHTML = `
             <button type="button" class="pulse-pill" data-pulse="active"><span class="text-xs text-sec">Active Jobs</span><span class="badge badge-info mono">${active}</span></button>
             <button type="button" class="pulse-pill" data-pulse="ready"><span class="text-xs text-sec">Ready for Pickup</span><span class="badge badge-ok mono">${ready}</span></button>
-            <button type="button" class="pulse-pill" data-pulse="low"><span class="text-xs text-sec">Low Stock Alerts</span><span class="badge ${low > 0 ? 'badge-warn' : 'badge-ok'} mono">${low}</span></button>
-            <button type="button" class="pulse-pill" data-pulse="payable"><span class="text-xs text-sec">Dealer Balance Due</span><span class="badge badge-warn mono">${fmtOMR(payable)}</span></button>`;
+            <button type="button" class="pulse-pill" data-pulse="olddata" style="border-color:var(--accent-border);background:var(--accent-soft);"><span class="text-xs font-semibold text-accent">Sync / Import Old Data</span><span class="ico text-accent" data-ico="wifi"></span></button>`;
+          hydrateIcons(document.getElementById('home-pulse-bar'));
         }
 
-        function renderSVGBarChart(items) {
-          if (!items.length) return '<div class="text-xs text-muted text-center">No data</div>';
-          const max = Math.max(1, ...items.map(x => x.val)), w = 520, h = 136, bw = Math.max(20, Math.floor((w - 20) / items.length) - 8);
-          let bars = '';
-          items.forEach((it, i) => {
-            const bh = Math.max(4, Math.round((it.val / max) * 90)), x = 12 + i * (bw + 8), y = 108 - bh;
-            bars += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="var(--accent)" opacity="0.9"/>
-              <text x="${x + bw / 2}" y="125" text-anchor="middle" fill="var(--text-muted)" font-size="9">${esc(it.label.slice(0, 8))}</text>
-              <text x="${x + bw / 2}" y="${y - 4}" text-anchor="middle" fill="var(--text)" font-size="8.5">${it.val.toFixed(1)}</text>`;
-          });
-          return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${bars}</svg>`;
+        function renderBarChartSVG(entries) {
+          if (!entries.length) return '<div class="text-xs text-muted text-center" style="padding:1.2rem;">No data for chart</div>';
+          const maxV = Math.max(1, ...entries.map(e => e.value));
+          const w = 640, h = 150, pad = 24;
+          const bw = Math.max(14, Math.min(44, Math.floor((w - pad * 2) / entries.length) - 8));
+          const step = (w - pad * 2) / entries.length;
+          const bars = entries.map((e, i) => {
+            const bh = Math.max(3, Math.round((e.value / maxV) * (h - 46)));
+            const x = pad + i * step + (step - bw) / 2;
+            const y = h - 24 - bh;
+            return `<g>
+              <rect x="${x.toFixed(1)}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="var(--accent)" opacity="0.88"/>
+              <text x="${(x + bw / 2).toFixed(1)}" y="${y - 4}" text-anchor="middle" fill="var(--text-sec)" font-size="9" font-family="monospace">${e.value.toFixed(1)}</text>
+              <text x="${(x + bw / 2).toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="var(--text-muted)" font-size="9">${esc(e.label)}</text>
+            </g>`;
+          }).join('');
+          return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="150">${bars}</svg>`;
         }
 
         function renderRevenueExplorer(period = 'monthly') {
           const today = getMuscatNow().iso;
-          let from = document.getElementById('rev-from').value, to = document.getElementById('rev-to').value;
-          if (!from || !to) {
-            to = today;
-            if (period === 'daily') from = today; else if (period === 'weekly') from = shiftIso(6);
-            else if (period === 'yearly') from = today.slice(0, 4) + '-01-01'; else from = today.slice(0, 7) + '-01';
-          }
-          const jobs = state.jobs.filter(j => j.date >= from && j.date <= to && j.status !== 'Cancelled');
-          const rev = jobs.reduce((a, j) => a + j.estimated, 0), cost = jobs.reduce((a, j) => a + (j.spareCost || 0), 0);
+          const cf = document.getElementById('rev-from').value;
+          const ct = document.getElementById('rev-to').value;
+          let from = today.slice(0, 7) + '-01', to = today;
+          if (cf && ct) { from = cf; to = ct; }
+          else if (period === 'daily') { from = today; to = today; }
+          else if (period === 'weekly') { from = shiftIso(6); to = today; }
+          else if (period === 'yearly') { from = today.slice(0, 4) + '-01-01'; to = today; }
+
+          const list = state.jobs.filter(j => j.date >= from && j.date <= to && j.status !== 'Cancelled');
+          const rev = list.reduce((a, b) => a + (Number(b.estimated) || 0), 0);
+          const col = list.reduce((a, b) => a + (Number(b.advance) || 0), 0);
+          const cost = list.reduce((a, b) => a + (Number(b.spareCost) || 0), 0);
+          const profit = rev - cost;
+
           document.getElementById('rev-kpis').innerHTML = `
-            <div class="surface-box card-pad"><div class="text-xs text-sec">Jobs</div><div class="text-lg font-bold mono">${jobs.length}</div></div>
-            <div class="surface-box card-pad"><div class="text-xs text-sec">Revenue</div><div class="text-lg font-bold mono text-accent">${fmtOMR(rev)}</div></div>
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Total Billed (${list.length})</div><div class="text-lg font-bold mono text-accent">${fmtOMR(rev)}</div></div>
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Collected</div><div class="text-lg font-bold mono text-ok">${fmtOMR(col)}</div></div>
             <div class="surface-box card-pad"><div class="text-xs text-sec">Spare Cost</div><div class="text-lg font-bold mono text-warn">${fmtOMR(cost)}</div></div>
-            <div class="surface-box card-pad"><div class="text-xs text-sec">Net Profit</div><div class="text-lg font-bold mono text-ok">${fmtOMR(rev - cost)}</div></div>`;
-          const byD = {}; jobs.forEach(j => { byD[j.date] = (byD[j.date] || 0) + j.estimated; });
-          document.getElementById('rev-chart').innerHTML = renderSVGBarChart(Object.keys(byD).sort().slice(-10).map(k => ({ label: k.slice(5), val: byD[k] })));
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Net Profit</div><div class="text-lg font-bold mono ${profit >= 0 ? 'text-ok' : 'text-err'}">${fmtOMR(profit)}</div></div>
+          `;
+
+          const grp = {};
+          list.forEach(j => {
+            const key = period === 'yearly' ? j.date.slice(0, 7) : j.date.slice(5);
+            grp[key] = (grp[key] || 0) + (Number(j.estimated) || 0);
+          });
+          const chartEntries = Object.keys(grp).sort().slice(-12).map(k => ({ label: k, value: grp[k] }));
+          document.getElementById('rev-chart').innerHTML = renderBarChartSVG(chartEntries);
         }
 
         /* =====================================================================
-           6. SERVICE & SINGLE-SCREEN NEW JOB ENTRY MODAL
+           7. SERVICE BENCH, NEW JOB ENTRY & WARRANTY CHECK
            ===================================================================== */
-        const ALL_CONDITIONS = ['Normal Condition', 'Dead', 'Broken Screen', 'Cracked Back', 'Bent Frame', 'Water Damage', 'No Display', 'Touch Issue', 'No Charging', 'Boot Loop', 'Network Issue', 'Camera Fault', 'Audio/Mic', 'Face ID Fault', 'Screws Missing', 'Opened Before', 'SIM Missing', 'Total Loss'];
-        const COND_MAP = [
-          { c: ['Dead'], k: ['dead', 'no power'] }, { c: ['Broken Screen', 'No Display'], k: ['display', 'screen', 'crack', 'glass'] },
-          { c: ['Cracked Back'], k: ['back glass'] }, { c: ['Water Damage'], k: ['water', 'liquid'] },
-          { c: ['No Charging'], k: ['charg'] }, { c: ['Audio/Mic'], k: ['mic', 'audio', 'speaker'] }, { c: ['Face ID Fault'], k: ['face id'] }
+        const ALL_CONDITIONS = [
+          'Normal Condition', 'Dead / No Power', 'Broken Glass', 'No Display / Black Screen',
+          'Touch Issue', 'Water / Liquid Damage', 'Battery Swollen', 'Charging Issue',
+          'Frame Bent', 'Back Glass Cracked', 'Camera Issue', 'Face ID / Touch ID Issue',
+          'Mic / Audio Issue', 'Network / No Service', 'Software / Bootloop',
+          'Previously Repaired', 'Missing Screws', 'Total Loss'
         ];
-        const ACC_LIST = ['SIM Tray', 'Case', 'Cable', 'Box'];
-        const SVC_STATUSES = ['Checking', 'In Progress', 'Waiting Parts', 'Ready', 'Completed', 'Delivered', 'Cancelled'];
-        let mjConds = new Set(['Normal Condition']), mjAcc = new Set(), svcFilterSt = 'ALL';
+        const COND_MAP = [
+          { k: ['dead', 'no power', 'short', 'cpu', 'motherboard'], c: ['Dead / No Power'] },
+          { k: ['crack', 'glass', 'broken', 'screen'], c: ['Broken Glass'] },
+          { k: ['no display', 'black', 'lcd', 'oled', 'line', 'green'], c: ['No Display / Black Screen'] },
+          { k: ['touch', 'ghost'], c: ['Touch Issue'] },
+          { k: ['water', 'liquid', 'wet', 'rain'], c: ['Water / Liquid Damage'] },
+          { k: ['battery', 'drain', 'swell', 'swollen'], c: ['Battery Swollen'] },
+          { k: ['charg', 'port', 'usb', 'type-c', 'lightning'], c: ['Charging Issue'] },
+          { k: ['back', 'housing', 'body'], c: ['Back Glass Cracked'] },
+          { k: ['camera', 'lens', 'blur'], c: ['Camera Issue'] },
+          { k: ['face id', 'faceid', 'touch id', 'finger'], c: ['Face ID / Touch ID Issue'] },
+          { k: ['mic', 'speaker', 'audio', 'ear', 'sound'], c: ['Mic / Audio Issue'] },
+          { k: ['network', 'signal', 'sim', 'wifi', 'baseband'], c: ['Network / No Service'] },
+          { k: ['hang', 'logo', 'boot', 'software', 'flash'], c: ['Software / Bootloop'] }
+        ];
+        const ALL_ACC = ['SIM Tray', 'Case', 'Cable', 'SD Card'];
+        let mjConds = new Set(['Normal Condition']);
+        let mjAcc = new Set();
+        let svcFilterSt = 'ALL';
 
         function renderJobModalConds() {
-          document.getElementById('mj-cond-grid').innerHTML = ALL_CONDITIONS.map(c =>
-            `<label class="cond-tile ${mjConds.has(c) ? 'checked' : ''}"><input type="checkbox" data-mcond="${esc(c)}" ${mjConds.has(c) ? 'checked' : ''} /><span>${esc(c)}</span></label>`
-          ).join('');
           const arr = Array.from(mjConds);
-          document.getElementById('mj-cond-summary').innerHTML = arr.length
-            ? arr.slice(0, 2).map(c => `<span class="badge">${esc(c)}</span>`).join('') + (arr.length > 2 ? `<span class="badge">+${arr.length - 2}</span>` : '')
-            : '<span class="text-xs text-muted">Normal Condition</span>';
+          document.getElementById('mj-cond-summary').textContent = arr.length ? arr.join(', ') : 'Normal Condition';
+          document.getElementById('mj-cond-grid').innerHTML = ALL_CONDITIONS.map(c => {
+            const on = mjConds.has(c);
+            return `<label class="cond-tile ${on ? 'checked' : ''}"><input type="checkbox" data-mcond="${esc(c)}" ${on ? 'checked' : ''}/><span>${esc(c)}</span></label>`;
+          }).join('');
         }
+
         function renderJobModalAcc() {
-          document.getElementById('mj-acc-wrap').innerHTML = ACC_LIST.map(a =>
-            `<button type="button" data-macc="${esc(a)}" class="chip ${mjAcc.has(a) ? 'active' : ''}" style="padding:0.2rem 0.48rem;font-size:0.68rem;">${esc(a)}</button>`
+          document.getElementById('mj-acc-wrap').innerHTML = ALL_ACC.map(a =>
+            `<button type="button" data-macc="${esc(a)}" class="chip ${mjAcc.has(a) ? 'active' : ''}" style="padding:0.2rem 0.5rem;font-size:0.68rem;">${esc(a)}</button>`
           ).join('');
         }
+
         function updateJobModalBal() {
-          const est = parseFloat(document.getElementById('mj-est').value) || 0, adv = parseFloat(document.getElementById('mj-adv').value) || 0;
+          const est = parseFloat(document.getElementById('mj-est').value) || 0;
+          const adv = parseFloat(document.getElementById('mj-adv').value) || 0;
           document.getElementById('mj-bal').textContent = fmtOMR(Math.max(0, est - adv));
         }
 
         function openJobModal(editId = null) {
-          document.getElementById('form-job').reset();
-          document.getElementById('mj-edit-id').value = editId || '';
-          document.getElementById('dl-models').innerHTML = state.settings.models.map(m => `<option value="${esc(m)}"></option>`).join('');
-          document.getElementById('pop-models-grid').innerHTML = state.settings.models.map(m => `<button type="button" class="chip" data-qmod="${esc(m)}">${esc(m)}</button>`).join('');
-          document.getElementById('pop-comps-grid').innerHTML = state.settings.complaints.map(c => `<button type="button" class="chip" data-qcomp="${esc(c)}">${esc(c)}</button>`).join('');
-          document.getElementById('mj-tech').innerHTML = state.settings.techs.map(t => `<option>${esc(t)}</option>`).join('');
-          document.getElementById('mj-link-stock').innerHTML = `<option value="">-- None --</option>` + state.stocks.filter(s => s.qty > 0).map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${s.qty})</option>`).join('');
-          ['pop-models', 'pop-comps', 'mj-cond-pop', 'mj-auto-badge'].forEach(id => document.getElementById(id).classList.add('hidden'));
+          const j = editId ? state.jobs.find(x => x.id === editId) : null;
+          document.getElementById('mj-title').textContent = j ? `Edit ${j.id}` : 'New Job Entry';
+          document.getElementById('mj-edit-id').value = j ? j.id : '';
+          document.getElementById('mj-no').value = j ? j.id : ('JOB-' + String(state.nextJobSeq).padStart(3, '0'));
+          document.getElementById('mj-date').value = j ? j.date : getMuscatNow().iso;
+          document.getElementById('mj-cust').value = j ? j.customer : '';
+          document.getElementById('mj-phone').value = j ? j.phone : '';
+          document.getElementById('mj-imei').value = j ? j.imei : '';
+          document.getElementById('mj-model').value = j ? j.model : '';
+          document.getElementById('mj-complaint').value = j ? j.complaint : '';
+          document.getElementById('mj-est').value = (j ? j.estimated : 0).toFixed(3);
+          document.getElementById('mj-adv').value = (j ? j.advance : 0).toFixed(3);
+          document.getElementById('mj-scost').value = (j ? j.spareCost : 0).toFixed(3);
+          document.getElementById('mj-war').value = String(j ? j.warranty : 30);
+          document.getElementById('mj-status').value = j ? j.status : 'Checking';
+          document.getElementById('mj-remarks').value = j ? j.remarks : '';
 
-          if (editId) {
-            const j = state.jobs.find(x => x.id === editId); if (!j) return;
-            document.getElementById('mj-title').textContent = 'Edit Job';
-            document.getElementById('mj-no').value = j.id; document.getElementById('mj-date').value = j.date;
-            document.getElementById('mj-cust').value = j.customer; document.getElementById('mj-phone').value = j.phone || '';
-            document.getElementById('mj-model').value = j.model; document.getElementById('mj-imei').value = j.imei || '';
-            document.getElementById('mj-complaint').value = j.complaint;
-            document.getElementById('mj-est').value = j.estimated.toFixed(3); document.getElementById('mj-adv').value = j.advance.toFixed(3);
-            document.getElementById('mj-scost').value = (j.spareCost || 0).toFixed(3); document.getElementById('mj-war').value = String(j.warranty || 0);
-            document.getElementById('mj-tech').value = j.tech || state.settings.techs[0]; document.getElementById('mj-status').value = j.status;
-            document.getElementById('mj-remarks').value = j.remarks || '';
-            mjConds = new Set(j.conditions || ['Normal Condition']); mjAcc = new Set(j.accessories || []);
-          } else {
-            document.getElementById('mj-title').textContent = 'New Job Entry';
-            document.getElementById('mj-no').value = 'JOB-' + String(state.nextJobSeq).padStart(3, '0');
-            document.getElementById('mj-date').value = getMuscatNow().iso;
-            mjConds = new Set(['Normal Condition']); mjAcc = new Set();
-          }
-          renderJobModalConds(); renderJobModalAcc(); updateJobModalBal();
+          document.getElementById('pop-models-grid').innerHTML = (state.settings.models || []).map(m =>
+            `<button type="button" class="chip" data-qmod="${esc(m)}">${esc(m)}</button>`
+          ).join('');
+          document.getElementById('pop-comps-grid').innerHTML = (state.settings.complaints || []).map(c =>
+            `<button type="button" class="chip" data-qcomp="${esc(c)}">${esc(c)}</button>`
+          ).join('');
+          document.getElementById('mj-tech').innerHTML = (state.settings.techs || ['Abuthahir']).map(t =>
+            `<option value="${esc(t)}" ${j && j.tech === t ? 'selected' : ''}>${esc(t)}</option>`
+          ).join('');
+          document.getElementById('mj-link-stock').innerHTML = `<option value="">-- None --</option>` + state.stocks.filter(s => s.qty > 0).map(s =>
+            `<option value="${esc(s.id)}" ${j && j.linkedStock === s.id ? 'selected' : ''}>${esc(s.name)} (${s.qty})</option>`
+          ).join('');
+
+          mjConds = new Set(j && j.conditions && j.conditions.length ? j.conditions : ['Normal Condition']);
+          mjAcc = new Set(j && j.accessories ? j.accessories : []);
+          document.getElementById('mj-auto-badge').classList.add('hidden');
+          ['pop-models', 'pop-comps', 'mj-cond-pop'].forEach(id => document.getElementById(id).classList.add('hidden'));
+          renderJobModalConds();
+          renderJobModalAcc();
+          updateJobModalBal();
           document.getElementById('modal-job').classList.remove('hidden');
+          setTimeout(() => document.getElementById('mj-cust').focus(), 40);
         }
 
         function renderServiceTable() {
-          const counts = { ALL: state.jobs.length };
-          SVC_STATUSES.forEach(s => counts[s] = state.jobs.filter(j => j.status === s).length);
-          document.getElementById('svc-status-pills').innerHTML = ['ALL', ...SVC_STATUSES].map(s =>
-            `<button type="button" data-svcf="${esc(s)}" class="chip ${svcFilterSt === s ? 'active' : ''}">${s === 'ALL' ? 'All' : esc(s)} (${counts[s] || 0})</button>`
+          const statuses = ['ALL', 'Checking', 'In Progress', 'Waiting Parts', 'Ready', 'Completed', 'Delivered', 'Cancelled'];
+          document.getElementById('svc-status-pills').innerHTML = statuses.map(st =>
+            `<button type="button" data-svcf="${st}" class="chip ${svcFilterSt === st ? 'active' : ''}">${st === 'ALL' ? 'All' : st}</button>`
           ).join('');
-          const rawQ = (document.getElementById('svc-search').value || '').trim();
-          const decQ = decryptCode(rawQ);
-          const q = (decQ || rawQ).toLowerCase();
-          const list = state.jobs.filter(j => (svcFilterSt === 'ALL' || j.status === svcFilterSt) && (!q || `${j.id} ${j.customer} ${j.phone} ${j.model} ${j.complaint}`.toLowerCase().includes(q)));
-          const opts = (cur) => SVC_STATUSES.map(s => `<option ${s === cur ? 'selected' : ''}>${esc(s)}</option>`).join('');
-          document.getElementById('svc-tbody').innerHTML = list.length ? list.map(j => `
+
+          const q = (document.getElementById('svc-search').value || '').trim().toLowerCase();
+          const dec = q ? (decryptCode(q) || '').toLowerCase() : '';
+          const rows = state.jobs.filter(j => {
+            if (svcFilterSt !== 'ALL' && j.status !== svcFilterSt) return false;
+            if (!q) return true;
+            const hay = `${j.id} ${j.customer} ${j.phone} ${j.model} ${j.complaint} ${j.imei}`.toLowerCase();
+            return hay.includes(q) || (dec && hay.includes(dec));
+          });
+
+          const opts = ['Checking', 'In Progress', 'Waiting Parts', 'Ready', 'Completed', 'Delivered', 'Cancelled'];
+          document.getElementById('svc-tbody').innerHTML = rows.length ? rows.map(j => `
             <tr>
               <td class="mono font-bold text-accent">${esc(j.id)}</td>
               <td class="mono text-sec">${esc(j.date)}</td>
-              <td><b>${esc(j.customer)}</b> <span class="text-sec">&bull; ${esc(j.model)}</span></td>
-              <td class="truncate" style="max-width:170px;">${esc(j.complaint)}</td>
-              <td class="mono text-right"><b>${fmtOMR(j.estimated, false)}</b> <span class="${j.balance > 0 ? 'text-warn' : 'text-ok'}">/ ${fmtOMR(j.balance, false)}</span></td>
-              <td><select class="select" data-jst="${esc(j.id)}" style="padding:0.18rem 0.4rem;font-size:0.72rem;width:auto;">${opts(j.status)}</select></td>
+              <td><div class="font-semibold">${esc(j.customer)}</div><div class="text-xs text-sec">${esc(j.model)} ${j.phone ? '• ' + esc(j.phone) : ''}</div></td>
+              <td><div>${esc(j.complaint)}</div><div class="text-xs text-muted">${esc((j.conditions || []).join(', '))}</div></td>
+              <td class="mono text-right">
+                <div class="font-bold">${fmtOMR(j.estimated, false)}</div>
+                <div class="text-xs ${j.balance > 0 ? 'text-warn' : 'text-ok'}">Bal: ${fmtOMR(j.balance, false)}</div>
+              </td>
+              <td>
+                <select class="select" data-jst="${esc(j.id)}" style="width:auto;padding:0.24rem 0.45rem;font-size:0.72rem;">
+                  ${opts.map(o => `<option value="${o}" ${j.status === o ? 'selected' : ''}>${o}</option>`).join('')}
+                </select>
+              </td>
               <td>
                 <div class="flex items-center gap-1">
-                  ${j.status !== 'Delivered' ? `<button type="button" class="btn btn-ok btn-xs" data-collect-job="${esc(j.id)}" title="Collect & Close">✓</button>` : ''}
+                  ${j.status !== 'Delivered' ? `<button type="button" class="btn btn-ok btn-xs" data-collect-job="${esc(j.id)}">Collect</button>` : ''}
                   <button type="button" class="btn btn-xs" data-print-lbl="${esc(j.id)}">LBL</button>
                   <button type="button" class="btn btn-xs" data-print-bill="${esc(j.id)}">Bill</button>
                   <button type="button" class="btn btn-xs" data-wa-job="${esc(j.id)}">WA</button>
@@ -1814,216 +2186,371 @@
                   <button type="button" class="btn btn-err btn-xs" data-del-job="${esc(j.id)}">Del</button>
                 </div>
               </td>
-            </tr>`).join('') : `<tr><td colspan="7" class="text-center text-muted" style="padding:1.4rem;">No jobs found</td></tr>`;
+            </tr>
+          `).join('') : `<tr><td colspan="7" class="text-center text-muted" style="padding:1.5rem;">No service jobs found. Click "+ New Job Entry" to add one.</td></tr>`;
         }
 
         function renderWarrantyModal() {
-          const q = (document.getElementById('war-search').value || '').toLowerCase(), today = getMuscatNow().iso;
-          const list = state.jobs.filter(j => (j.warranty || 0) > 0 && (!q || `${j.id} ${j.customer} ${j.phone} ${j.imei} ${j.model}`.toLowerCase().includes(q)));
-          document.getElementById('war-results').innerHTML = list.map(j => {
-            const rem = Math.max(0, j.warranty - Math.max(0, daysBetween(j.date, today)));
-            const pct = Math.min(100, Math.round((rem / j.warranty) * 100));
+          const q = (document.getElementById('war-search').value || '').trim().toLowerCase();
+          const dec = q ? (decryptCode(q) || '').toLowerCase() : '';
+          const today = getMuscatNow().iso;
+          const list = state.jobs.filter(j => {
+            if (!q) return true;
+            const hay = `${j.id} ${j.customer} ${j.phone} ${j.model} ${j.imei}`.toLowerCase();
+            return hay.includes(q) || (dec && hay.includes(dec));
+          });
+          document.getElementById('war-results').innerHTML = list.length ? list.map(j => {
+            const wDays = Number(j.warranty) || 0;
+            const elapsed = Math.max(0, daysBetween(j.date, today));
+            const rem = Math.max(0, wDays - elapsed);
+            const pct = wDays > 0 ? Math.min(100, Math.round((rem / wDays) * 100)) : 0;
+            const badge = wDays === 0 ? '<span class="badge">No Warranty</span>' : (rem > 0 ? `<span class="badge badge-ok">${rem}d Left</span>` : '<span class="badge badge-err">Expired</span>');
             return `<div class="surface-box card-pad space-y-15">
-              <div class="flex justify-between"><b>${esc(j.id)} &bull; ${esc(j.model)}</b><span class="badge ${rem > 0 ? 'badge-ok' : 'badge-err'}">${rem > 0 ? rem + 'd Left' : 'Expired'}</span></div>
-              <div class="text-xs text-sec">${esc(j.customer)} (+968 ${esc(j.phone || '-')}) &bull; ${esc(j.complaint)}</div>
-              <div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>
+              <div class="flex items-center justify-between"><b class="mono text-accent">${esc(j.id)}</b>${badge}</div>
+              <div class="text-sm font-semibold">${esc(j.customer)} — ${esc(j.model)}</div>
+              <div class="text-xs text-sec">${esc(j.complaint)} &bull; ${esc(j.date)} (${wDays}d)</div>
+              ${wDays > 0 ? `<div class="prog-track"><div class="prog-fill" style="width:${pct}%;"></div></div>` : ''}
             </div>`;
-          }).join('') || '<div class="text-xs text-muted">No warranty records found</div>';
+          }).join('') : '<div class="text-xs text-muted">No matching warranty records</div>';
         }
 
         /* =====================================================================
-           7. SPARES & DEALERS KHATABOOK
+           8. SPARES, STOCK FOLDERS, DEALERS KHATABOOK & REPORTS HUB
            ===================================================================== */
-        let activeFolder = null, activeDealerId = null;
+        let activeFolder = null;
         function renderStockFolders() {
           document.getElementById('stk-folder-grid').innerHTML = state.folders.map(f => {
             const items = state.stocks.filter(s => s.folder === f);
-            const val = items.reduce((a, b) => a + b.qty * b.cost, 0);
-            const low = items.filter(b => b.qty <= b.min).length;
-            return `<button type="button" class="action-tile" data-open-fld="${esc(f)}">
-              <div class="flex items-center justify-between w-full"><span class="font-bold text-sm">${esc(f)}</span>${low > 0 ? `<span class="badge badge-warn">${low} Low</span>` : `<span class="badge mono">${items.length}</span>`}</div>
-              <div class="text-xs text-sec mono">${items.reduce((a, b) => a + b.qty, 0)} Units &bull; ${fmtOMR(val, false)}</div>
+            const qty = items.reduce((a, b) => a + (Number(b.qty) || 0), 0);
+            const low = items.filter(s => s.qty <= s.min).length;
+            return `<button type="button" data-open-fld="${esc(f)}" class="action-tile">
+              <div class="flex items-center justify-between w-full">
+                <span class="ico ico-lg text-accent" data-ico="folder"></span>
+                ${low > 0 ? `<span class="badge badge-warn">${low} Low</span>` : `<span class="badge mono">${qty} pcs</span>`}
+              </div>
+              <div><div class="font-bold text-sm">${esc(f)}</div><div class="text-xs text-muted">${items.length} SKUs</div></div>
             </button>`;
           }).join('');
+          hydrateIcons(document.getElementById('stk-folder-grid'));
         }
+
         function renderStockDetail() {
           if (!activeFolder) return;
           document.getElementById('stk-folder-title').textContent = activeFolder;
-          const q = (document.getElementById('stk-search').value || '').toLowerCase();
+          const q = (document.getElementById('stk-search').value || '').trim().toLowerCase();
           const list = state.stocks.filter(s => s.folder === activeFolder && (!q || `${s.sku} ${s.name}`.toLowerCase().includes(q)));
-          document.getElementById('stk-tbody').innerHTML = list.map(s => `
-            <tr>
-              <td class="mono text-sec">${esc(s.sku || '-')}</td><td class="font-semibold">${esc(s.name)}</td>
-              <td><div class="flex items-center gap-1"><button type="button" class="btn btn-xs" data-sadj="${esc(s.id)}:-1">−</button><b class="mono">${s.qty}</b><button type="button" class="btn btn-xs" data-sadj="${esc(s.id)}:1">+</button></div></td>
-              <td class="mono text-right">${fmtOMR(s.cost, false)}</td><td class="mono text-right text-accent">${fmtOMR(s.sell, false)}</td>
-              <td class="mono text-right text-ok">${fmtOMR(s.sell - s.cost, false)}</td>
-              <td><div class="flex gap-1"><button type="button" class="btn btn-xs" data-slbl="${esc(s.id)}">LBL</button><button type="button" class="btn btn-xs" data-sedit="${esc(s.id)}">Edit</button><button type="button" class="btn btn-err btn-xs" data-sdel="${esc(s.id)}">Del</button></div></td>
-            </tr>`).join('') || `<tr><td colspan="7" class="text-center text-muted" style="padding:1.2rem;">Empty folder</td></tr>`;
+          document.getElementById('stk-tbody').innerHTML = list.length ? list.map(s => {
+            const prof = (Number(s.sell) || 0) - (Number(s.cost) || 0);
+            return `<tr>
+              <td class="mono text-sec">${esc(s.sku)}</td>
+              <td class="font-semibold">${esc(s.name)}</td>
+              <td>
+                <div class="flex items-center gap-1">
+                  <button type="button" class="btn btn-xs" data-sadj="${esc(s.id)}:-1">-</button>
+                  <span class="badge ${s.qty <= s.min ? 'badge-warn' : 'badge-ok'} mono">${s.qty}</span>
+                  <button type="button" class="btn btn-xs" data-sadj="${esc(s.id)}:1">+</button>
+                </div>
+              </td>
+              <td class="mono text-right">${fmtOMR(s.cost, false)}</td>
+              <td class="mono text-right font-bold">${fmtOMR(s.sell, false)}</td>
+              <td class="mono text-right text-ok">${fmtOMR(prof, false)}</td>
+              <td>
+                <div class="flex items-center gap-1">
+                  <button type="button" class="btn btn-xs" data-slbl="${esc(s.id)}">LBL</button>
+                  <button type="button" class="btn btn-xs" data-sedit="${esc(s.id)}">Edit</button>
+                  <button type="button" class="btn btn-err btn-xs" data-sdel="${esc(s.id)}">Del</button>
+                </div>
+              </td>
+            </tr>`;
+          }).join('') : `<tr><td colspan="7" class="text-center text-muted" style="padding:1.2rem;">No stock items in ${esc(activeFolder)}</td></tr>`;
         }
-        function renderUsageLog() {
-          document.getElementById('usage-tbody').innerHTML = state.usageLog.map(u => `<tr><td class="mono">${esc(u.date)}</td><td><span class="badge">${esc(u.type)}</span></td><td>${esc(u.item)}</td><td class="mono">${esc(u.ref)}</td><td class="mono">${u.qty}</td><td class="mono text-right">${fmtOMR(u.cost, false)}</td><td class="text-sec">${esc(u.notes)}</td></tr>`).join('');
-        }
+
         function openStockModal(editId = null) {
-          document.getElementById('form-stock').reset(); document.getElementById('ms-edit-id').value = editId || '';
-          document.getElementById('ms-folder').innerHTML = state.folders.map(f => `<option>${esc(f)}</option>`).join('');
-          if (editId) {
-            const s = state.stocks.find(x => x.id === editId); if (!s) return;
-            document.getElementById('ms-title').textContent = 'Edit Stock';
-            document.getElementById('ms-folder').value = s.folder; document.getElementById('ms-sku').value = s.sku;
-            document.getElementById('ms-name').value = s.name; document.getElementById('ms-qty').value = s.qty;
-            document.getElementById('ms-min').value = s.min; document.getElementById('ms-cost').value = s.cost.toFixed(3); document.getElementById('ms-sell').value = s.sell.toFixed(3);
-          } else if (activeFolder) document.getElementById('ms-folder').value = activeFolder;
+          const s = editId ? state.stocks.find(x => x.id === editId) : null;
+          document.getElementById('ms-title').textContent = s ? 'Edit Stock Item' : 'Add Stock Item';
+          document.getElementById('ms-edit-id').value = s ? s.id : '';
+          document.getElementById('ms-folder').innerHTML = state.folders.map(f =>
+            `<option value="${esc(f)}" ${(s ? s.folder : activeFolder) === f ? 'selected' : ''}>${esc(f)}</option>`
+          ).join('');
+          document.getElementById('ms-sku').value = s ? s.sku : '';
+          document.getElementById('ms-name').value = s ? s.name : '';
+          document.getElementById('ms-qty').value = s ? s.qty : 1;
+          document.getElementById('ms-min').value = s ? s.min : 2;
+          document.getElementById('ms-cost').value = (s ? s.cost : 0).toFixed(3);
+          document.getElementById('ms-sell').value = (s ? s.sell : 0).toFixed(3);
           document.getElementById('modal-stock').classList.remove('hidden');
         }
 
+        function renderUsageLog() {
+          document.getElementById('usage-tbody').innerHTML = state.usageLog.length ? state.usageLog.map(u => `
+            <tr>
+              <td class="mono text-sec">${esc(u.date)}</td>
+              <td><span class="badge ${u.type.includes('Return') ? 'badge-warn' : 'badge-info'}">${esc(u.type)}</span></td>
+              <td class="font-semibold">${esc(u.item)}</td>
+              <td class="mono">${esc(u.ref)}</td>
+              <td class="mono">${u.qty}</td>
+              <td class="mono text-right">${fmtOMR(u.cost, false)}</td>
+              <td class="text-sec">${esc(u.notes)}</td>
+            </tr>
+          `).join('') : `<tr><td colspan="7" class="text-center text-muted" style="padding:1.2rem;">No spare usage or return logs yet</td></tr>`;
+        }
+
+        let activeDealerId = null;
         function calcDealerStats(dealerId) {
           const d = state.dealers.find(x => x.id === dealerId) || { opening: 0 };
           const txs = state.dealerTx.filter(t => t.dealerId === dealerId);
-          let billed = 0, paid = 0, returned = 0, refund = 0;
-          txs.forEach(t => { const a = Number(t.amount) || 0; if (t.type === 'BILL') billed += a; else if (t.type === 'PAYMENT') paid += a; else if (t.type === 'RETURN') returned += a; else if (t.type === 'REFUND') refund += a; });
-          const balance = (Number(d.opening) || 0) + billed - paid - returned + refund;
-          return { opening: Number(d.opening) || 0, billed, paid, returned, refund, balance, status: balance > 0.0005 ? 'Pending' : (balance < -0.0005 ? 'Credit' : 'Settled'), txs };
+          let billed = 0, paid = 0, returned = 0, refunded = 0;
+          txs.forEach(t => {
+            const a = Number(t.amount) || 0;
+            if (t.type === 'BILL') billed += a;
+            else if (t.type === 'PAYMENT') paid += a;
+            else if (t.type === 'RETURN') returned += a;
+            else if (t.type === 'REFUND') refunded += a;
+          });
+          const opening = Number(d.opening) || 0;
+          const balance = opening + billed + refunded - paid - returned;
+          return { opening, billed, paid, returned, refunded, balance, txs };
         }
+
         function renderDealersDirectory() {
-          const q = (document.getElementById('dlr-search').value || '').toLowerCase();
+          const q = (document.getElementById('dlr-search').value || '').trim().toLowerCase();
           const list = state.dealers.filter(d => !q || `${d.name} ${d.area} ${d.phone}`.toLowerCase().includes(q));
-          document.getElementById('dlr-grid').innerHTML = list.map(d => {
+          document.getElementById('dlr-grid').innerHTML = list.length ? list.map(d => {
             const st = calcDealerStats(d.id);
             return `<div class="card card-pad space-y-2">
-              <div class="flex justify-between"><div><div class="font-bold text-sm">${esc(d.name)}</div><div class="text-xs text-sec">${esc(d.area || 'Muscat')}</div></div><span class="badge ${st.status === 'Pending' ? 'badge-warn' : 'badge-ok'}">${st.status}</span></div>
-              <div class="grid grid-3 text-xs mono"><div>Billed<br/><b>${fmtOMR(st.billed, false)}</b></div><div>Paid/Ret<br/><b class="text-ok">${fmtOMR(st.paid + st.returned, false)}</b></div><div class="text-right">Balance<br/><b class="text-accent">${fmtOMR(st.balance, false)}</b></div></div>
-              <div class="flex gap-1 wrap"><button type="button" class="btn btn-xs" data-q-dtx="${esc(d.id)}:BILL">+ Bill</button><button type="button" class="btn btn-ok btn-xs" data-q-dtx="${esc(d.id)}:PAYMENT">+ Pay</button><button type="button" class="btn btn-warn btn-xs" data-q-dtx="${esc(d.id)}:RETURN">+ Ret</button><button type="button" class="btn btn-primary btn-xs" data-open-dlr="${esc(d.id)}">Passbook</button></div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0"><div class="font-bold text-sm truncate">${esc(d.name)}</div><div class="text-xs text-sec truncate">${esc(d.area || 'Muscat')} ${d.phone ? '• ' + esc(d.phone) : ''}</div></div>
+                <span class="badge ${st.balance > 0 ? 'badge-warn' : 'badge-ok'} mono">${fmtOMR(st.balance)}</span>
+              </div>
+              <div class="flex items-center gap-1 wrap">
+                <button type="button" class="btn btn-primary btn-xs" data-open-dlr="${esc(d.id)}">Passbook</button>
+                <button type="button" class="btn btn-xs" data-q-dtx="${esc(d.id)}:BILL">+ Bill</button>
+                <button type="button" class="btn btn-ok btn-xs" data-q-dtx="${esc(d.id)}:PAYMENT">+ Pay</button>
+                <button type="button" class="btn btn-warn btn-xs" data-q-dtx="${esc(d.id)}:RETURN">+ Return</button>
+              </div>
             </div>`;
-          }).join('');
+          }).join('') : '<div class="card card-pad text-xs text-muted">No dealers added yet. Click "+ Add Dealer" to create one.</div>';
         }
+
         function openDealerPassbook(dealerId) {
-          activeDealerId = dealerId;
           const d = state.dealers.find(x => x.id === dealerId); if (!d) return;
+          activeDealerId = dealerId;
           const st = calcDealerStats(dealerId);
-          document.getElementById('dlr-dir-view').classList.add('hidden'); document.getElementById('dlr-passbook-view').classList.remove('hidden');
-          document.getElementById('pb-name').textContent = d.name; document.getElementById('pb-sub').textContent = `${d.area || 'Muscat'} • +968 ${d.phone || '-'}`;
+          document.getElementById('dlr-dir-view').classList.add('hidden');
+          document.getElementById('dlr-passbook-view').classList.remove('hidden');
+          document.getElementById('pb-name').textContent = d.name;
+          document.getElementById('pb-sub').textContent = `${d.area || 'Muscat'} • ${d.phone || 'No phone'} • Opening: ${fmtOMR(st.opening)}`;
           document.getElementById('pb-kpis').innerHTML = `
-            <div class="card card-pad"><div class="text-xs text-sec">Total Bills</div><div class="mono font-bold">${fmtOMR(st.billed)}</div></div>
-            <div class="card card-pad"><div class="text-xs text-sec">Payments</div><div class="mono font-bold text-ok">${fmtOMR(st.paid)}</div></div>
-            <div class="card card-pad"><div class="text-xs text-sec">Returns</div><div class="mono font-bold text-warn">${fmtOMR(st.returned)}</div></div>
-            <div class="card card-pad"><div class="text-xs text-sec">Balance</div><div class="mono font-bold text-accent">${fmtOMR(st.balance)}</div></div>`;
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Total Billed</div><div class="font-bold mono">${fmtOMR(st.billed)}</div></div>
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Paid Given</div><div class="font-bold mono text-ok">${fmtOMR(st.paid)}</div></div>
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Returns</div><div class="font-bold mono text-warn">${fmtOMR(st.returned)}</div></div>
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Net Balance</div><div class="font-bold mono ${st.balance > 0 ? 'text-warn' : 'text-ok'}">${fmtOMR(st.balance)}</div></div>
+          `;
           let run = st.opening;
-          document.getElementById('pb-tbody').innerHTML = st.txs.slice().sort((a, b) => a.date.localeCompare(b.date)).map(t => {
-            const a = Number(t.amount) || 0, deb = t.type === 'BILL' || t.type === 'REFUND'; run += deb ? a : -a;
-            return `<tr><td class="mono">${esc(t.date)}</td><td><span class="badge">${esc(t.type)}</span></td><td class="mono">${esc(t.ref || '-')}</td><td>${esc(t.notes || '-')}</td><td class="mono text-right">${deb ? fmtOMR(a, false) : '-'}</td><td class="mono text-right text-ok">${!deb ? fmtOMR(a, false) : '-'}</td><td class="mono text-right font-bold text-accent">${fmtOMR(run, false)}</td><td><button type="button" class="btn btn-err btn-xs" data-dtx-del="${esc(t.id)}">Del</button></td></tr>`;
-          }).join('');
+          const sorted = st.txs.slice().sort((a, b) => a.date.localeCompare(b.date));
+          document.getElementById('pb-tbody').innerHTML = sorted.length ? sorted.map(t => {
+            const a = Number(t.amount) || 0, deb = t.type === 'BILL' || t.type === 'REFUND';
+            run += deb ? a : -a;
+            return `<tr>
+              <td class="mono text-sec">${esc(t.date)}</td>
+              <td><span class="badge ${t.type === 'BILL' ? 'badge-info' : (t.type === 'PAYMENT' ? 'badge-ok' : 'badge-warn')}">${esc(t.type)}</span></td>
+              <td class="mono">${esc(t.ref || '-')}</td>
+              <td>${esc(t.notes || t.mode || '-')}</td>
+              <td class="mono text-right">${deb ? fmtOMR(a, false) : '-'}</td>
+              <td class="mono text-right text-ok">${!deb ? fmtOMR(a, false) : '-'}</td>
+              <td class="mono text-right font-bold">${fmtOMR(run, false)}</td>
+              <td><button type="button" class="btn btn-err btn-xs" data-dtx-del="${esc(t.id)}">Del</button></td>
+            </tr>`;
+          }).join('') : `<tr><td colspan="8" class="text-center text-muted" style="padding:1rem;">No transactions recorded</td></tr>`;
         }
-        function renderDealerRegister() {
-          const sel = document.getElementById('reg-dealer'), cur = sel.value || 'ALL';
-          sel.innerHTML = `<option value="ALL">All Dealers</option>` + state.dealers.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join(''); sel.value = cur;
-          const typ = document.getElementById('reg-type').value;
-          document.getElementById('reg-tbody').innerHTML = state.dealerTx.filter(t => (cur === 'ALL' || t.dealerId === cur) && (typ === 'ALL' || t.type === typ)).map(t => {
-            const d = state.dealers.find(x => x.id === t.dealerId);
-            return `<tr><td class="mono">${esc(t.date)}</td><td><b>${esc(d ? d.name : '-')}</b></td><td><span class="badge">${esc(t.type)}</span></td><td class="mono">${esc(t.ref || '-')}</td><td>${esc(t.mode || '-')}</td><td class="mono text-right font-bold">${fmtOMR(t.amount, false)}</td><td>${esc(t.notes || '-')}</td></tr>`;
-          }).join('');
-        }
-        function openDtxModal(preType = 'BILL', preDealer = null) {
-          document.getElementById('form-dtx').reset();
-          document.getElementById('mdtx-dealer').innerHTML = state.dealers.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');
-          if (preDealer) document.getElementById('mdtx-dealer').value = preDealer;
-          document.getElementById('mdtx-type').value = preType; document.getElementById('mdtx-date').value = getMuscatNow().iso;
+
+        function openDtxModal(type = 'BILL', dealerId = null) {
+          if (!state.dealers.length) { toast('Add a dealer first'); return; }
+          document.getElementById('mdtx-dealer').innerHTML = state.dealers.map(d =>
+            `<option value="${esc(d.id)}" ${d.id === dealerId ? 'selected' : ''}>${esc(d.name)}</option>`
+          ).join('');
+          document.getElementById('mdtx-type').value = type;
+          document.getElementById('mdtx-date').value = getMuscatNow().iso;
+          document.getElementById('mdtx-ref').value = '';
+          document.getElementById('mdtx-amt').value = '';
+          document.getElementById('mdtx-notes').value = '';
           document.getElementById('modal-dtx').classList.remove('hidden');
         }
 
-        /* =====================================================================
-           8. BOX-BY-BOX REPORTS HUB & DUAL 38x25MM LABELS / BILLS
-           ===================================================================== */
+        function renderDealerRegister() {
+          const sel = document.getElementById('reg-dealer');
+          const cur = sel.value || 'ALL';
+          sel.innerHTML = `<option value="ALL">All Dealers</option>` + state.dealers.map(d => `<option value="${esc(d.id)}" ${cur === d.id ? 'selected' : ''}>${esc(d.name)}</option>`).join('');
+          const dFilt = sel.value, tFilt = document.getElementById('reg-type').value;
+          const list = state.dealerTx.filter(t => (dFilt === 'ALL' || t.dealerId === dFilt) && (tFilt === 'ALL' || t.type === tFilt));
+          document.getElementById('reg-tbody').innerHTML = list.length ? list.map(t => {
+            const d = state.dealers.find(x => x.id === t.dealerId);
+            return `<tr>
+              <td class="mono text-sec">${esc(t.date)}</td>
+              <td class="font-semibold">${esc(d ? d.name : 'Unknown')}</td>
+              <td><span class="badge">${esc(t.type)}</span></td>
+              <td class="mono">${esc(t.ref || '-')}</td>
+              <td>${esc(t.mode || '-')}</td>
+              <td class="mono text-right font-bold">${fmtOMR(t.amount, false)}</td>
+              <td class="text-sec">${esc(t.notes || '-')}</td>
+            </tr>`;
+          }).join('') : `<tr><td colspan="7" class="text-center text-muted" style="padding:1.2rem;">No dealer entries yet</td></tr>`;
+        }
+
         let repPeriod = 'month', activeReportBox = null;
         function getReportRange() {
-          const t = getMuscatNow().iso, cf = document.getElementById('rep-from').value, ct = document.getElementById('rep-to').value;
+          const t = getMuscatNow().iso;
+          const cf = document.getElementById('rep-from').value, ct = document.getElementById('rep-to').value;
           if (cf && ct) return { from: cf, to: ct };
           if (repPeriod === 'today') return { from: t, to: t };
           if (repPeriod === 'yesterday') { const y = shiftIso(1); return { from: y, to: y }; }
           if (repPeriod === 'week') return { from: shiftIso(6), to: t };
-          if (repPeriod === 'lastmonth') return { from: shiftIso(60), to: shiftIso(30) };
+          if (repPeriod === 'lastmonth') {
+            const d = new Date(t + 'T00:00:00'); d.setDate(1); d.setMonth(d.getMonth() - 1);
+            const from = d.toISOString().slice(0, 10);
+            const end = new Date(d.getFullYear(), d.getMonth() + 1, 0).toISOString().slice(0, 10);
+            return { from, to: end };
+          }
           if (repPeriod === 'year') return { from: t.slice(0, 4) + '-01-01', to: t };
           if (repPeriod === 'all') return { from: '2000-01-01', to: '2099-12-31' };
           return { from: t.slice(0, 7) + '-01', to: t };
         }
+
         function renderReportsHub() {
-          const { from, to } = getReportRange(), jobs = state.jobs.filter(j => j.date >= from && j.date <= to);
-          const rev = jobs.reduce((a, j) => a + j.estimated, 0), cost = jobs.reduce((a, j) => a + (j.spareCost || 0), 0);
+          const { from, to } = getReportRange();
+          const jobs = state.jobs.filter(j => j.date >= from && j.date <= to);
+          const activeJobs = jobs.filter(j => !['Delivered', 'Cancelled'].includes(j.status));
+          const rev = jobs.reduce((a, b) => a + (Number(b.estimated) || 0), 0);
+          const stkVal = state.stocks.reduce((a, b) => a + (Number(b.qty) || 0) * (Number(b.cost) || 0), 0);
+          const dBal = state.dealers.reduce((a, d) => a + calcDealerStats(d.id).balance, 0);
+          const dTxs = state.dealerTx.filter(t => t.date >= from && t.date <= to);
+
           const boxes = [
-            { id: 'service', title: 'Services & Jobs Report', sub: 'Jobs, revenue, balance & tech status', metric: fmtOMR(rev) },
-            { id: 'daily', title: 'Daily Shop Summary', sub: 'Day-by-day job intake & collections', metric: `${jobs.length} Jobs` },
-            { id: 'stock', title: 'Spares & Stock Report', sub: 'Inventory valuation & profit margin', metric: fmtOMR(state.stocks.reduce((a, s) => a + s.qty * s.cost, 0)) },
-            { id: 'dealers', title: 'Dealer Bills & Returns Report', sub: 'Purchases, payments & pending balances', metric: fmtOMR(state.dealers.reduce((a, d) => a + Math.max(0, calcDealerStats(d.id).balance), 0)) },
-            { id: 'pnl', title: 'Financial & Profit Analytics', sub: 'Revenue vs Cost vs Net Profit SVG Chart', metric: fmtOMR(rev - cost) },
-            { id: 'master', title: 'All-in-One Master Sheet', sub: 'Unified pivot table + CSV / WhatsApp', metric: `${jobs.length + state.dealerTx.length} Rows` }
+            ['services', 'Services Report', `${jobs.length} records`, fmtOMR(rev), 'wrench'],
+            ['jobs', 'Active Jobs Report', `${activeJobs.length} open`, `${jobs.filter(j => j.status === 'Ready').length} Ready`, 'plusSquare'],
+            ['spares', 'Spares & Stock Report', `${state.stocks.length} SKUs`, fmtOMR(stkVal), 'layers'],
+            ['dealers', 'Dealer Ledger Report', `${dTxs.length} entries`, fmtOMR(dBal), 'users'],
+            ['financial', 'Financial Summary', 'Revenue & Profit', fmtOMR(rev), 'trendingUp'],
+            ['master', 'All-in-One Master Sheet', 'Pivot & Group-By', `${jobs.length + dTxs.length} rows`, 'barChart']
           ];
-          document.getElementById('rep-hub-grid').innerHTML = boxes.map(b => `<button type="button" class="action-tile" data-repbox="${b.id}"><div class="flex justify-between w-full"><span class="font-bold text-sm">${b.title}</span><span class="badge badge-info mono">${b.metric}</span></div><div class="text-xs text-sec">${b.sub}</div></button>`).join('');
+          document.getElementById('rep-hub-grid').innerHTML = boxes.map(([k, title, sub, val, ico]) => `
+            <button type="button" data-repbox="${k}" class="action-tile">
+              <div class="flex items-center justify-between w-full">
+                <span class="ico ico-lg text-accent" data-ico="${ico}"></span>
+                <span class="badge badge-info mono">${esc(val)}</span>
+              </div>
+              <div><div class="font-bold font-disp text-sm">${esc(title)}</div><div class="text-xs text-muted">${esc(sub)}</div></div>
+            </button>
+          `).join('');
+          hydrateIcons(document.getElementById('rep-hub-grid'));
         }
-        function openReportBox(id) {
-          activeReportBox = id;
-          document.getElementById('rep-hub-grid').classList.add('hidden'); document.getElementById('rep-detail-view').classList.remove('hidden');
-          document.getElementById('rep-pivot-sel').classList.toggle('hidden', id !== 'master'); document.getElementById('rep-detail-chart').classList.add('hidden');
-          const { from, to } = getReportRange(), jobs = state.jobs.filter(j => j.date >= from && j.date <= to);
-          const tbl = document.getElementById('rep-detail-table'), kpis = document.getElementById('rep-detail-kpis');
-          if (id === 'service' || id === 'daily' || id === 'pnl') {
-            document.getElementById('rep-detail-title').textContent = id === 'pnl' ? 'Financial & Profit Analytics' : (id === 'daily' ? 'Daily Shop Summary' : 'Services & Jobs Report');
-            const rev = jobs.reduce((a, j) => a + j.estimated, 0), cost = jobs.reduce((a, j) => a + (j.spareCost || 0), 0);
-            kpis.innerHTML = `<div class="card card-pad"><div class="text-xs text-sec">Jobs</div><div class="mono font-bold">${jobs.length}</div></div><div class="card card-pad"><div class="text-xs text-sec">Revenue</div><div class="mono font-bold text-accent">${fmtOMR(rev)}</div></div><div class="card card-pad"><div class="text-xs text-sec">Spare Cost</div><div class="mono font-bold text-warn">${fmtOMR(cost)}</div></div><div class="card card-pad"><div class="text-xs text-sec">Net Profit</div><div class="mono font-bold text-ok">${fmtOMR(rev - cost)}</div></div>`;
-            if (id === 'pnl') { const ch = document.getElementById('rep-detail-chart'); ch.classList.remove('hidden'); ch.innerHTML = renderSVGBarChart([{ label: 'Revenue', val: rev }, { label: 'Cost', val: cost }, { label: 'Profit', val: Math.max(0, rev - cost) }]); }
-            tbl.innerHTML = `<thead><tr><th>Job</th><th>Date</th><th>Model</th><th>Status</th><th class="text-right">Rev</th><th class="text-right">Cost</th><th class="text-right">Profit</th></tr></thead><tbody>${jobs.map(j => `<tr><td class="mono">${esc(j.id)}</td><td class="mono">${esc(j.date)}</td><td>${esc(j.model)}</td><td>${esc(j.status)}</td><td class="mono text-right">${fmtOMR(j.estimated, false)}</td><td class="mono text-right">${fmtOMR(j.spareCost, false)}</td><td class="mono text-right text-ok">${fmtOMR(j.estimated - (j.spareCost || 0), false)}</td></tr>`).join('')}</tbody>`;
-          } else if (id === 'stock') {
-            document.getElementById('rep-detail-title').textContent = 'Spares & Stock Report';
-            const tc = state.stocks.reduce((a, s) => a + s.qty * s.cost, 0), ts = state.stocks.reduce((a, s) => a + s.qty * s.sell, 0);
-            kpis.innerHTML = `<div class="card card-pad"><div class="text-xs text-sec">SKUs</div><div class="mono font-bold">${state.stocks.length}</div></div><div class="card card-pad"><div class="text-xs text-sec">Total Cost</div><div class="mono font-bold">${fmtOMR(tc)}</div></div><div class="card card-pad"><div class="text-xs text-sec">Retail Value</div><div class="mono font-bold text-accent">${fmtOMR(ts)}</div></div><div class="card card-pad"><div class="text-xs text-sec">Est Profit</div><div class="mono font-bold text-ok">${fmtOMR(ts - tc)}</div></div>`;
-            tbl.innerHTML = `<thead><tr><th>Folder</th><th>Item</th><th>Qty</th><th class="text-right">Cost</th><th class="text-right">Sell</th><th class="text-right">Value</th></tr></thead><tbody>${state.stocks.map(s => `<tr><td>${esc(s.folder)}</td><td>${esc(s.name)}</td><td class="mono">${s.qty}</td><td class="mono text-right">${fmtOMR(s.cost, false)}</td><td class="mono text-right">${fmtOMR(s.sell, false)}</td><td class="mono text-right text-accent">${fmtOMR(s.qty * s.cost, false)}</td></tr>`).join('')}</tbody>`;
-          } else if (id === 'dealers') {
-            document.getElementById('rep-detail-title').textContent = 'Dealer Bills & Returns Report';
-            const rows = state.dealers.map(d => ({ d, ...calcDealerStats(d.id) }));
-            kpis.innerHTML = `<div class="card card-pad"><div class="text-xs text-sec">Dealers</div><div class="mono font-bold">${rows.length}</div></div><div class="card card-pad"><div class="text-xs text-sec">Billed</div><div class="mono font-bold">${fmtOMR(rows.reduce((a, r) => a + r.billed, 0))}</div></div><div class="card card-pad"><div class="text-xs text-sec">Paid</div><div class="mono font-bold text-ok">${fmtOMR(rows.reduce((a, r) => a + r.paid, 0))}</div></div><div class="card card-pad"><div class="text-xs text-sec">Payable</div><div class="mono font-bold text-warn">${fmtOMR(rows.reduce((a, r) => a + Math.max(0, r.balance), 0))}</div></div>`;
-            tbl.innerHTML = `<thead><tr><th>Dealer</th><th class="text-right">Billed</th><th class="text-right">Paid</th><th class="text-right">Returns</th><th class="text-right">Balance</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${esc(r.d.name)}</b></td><td class="mono text-right">${fmtOMR(r.billed, false)}</td><td class="mono text-right text-ok">${fmtOMR(r.paid, false)}</td><td class="mono text-right text-warn">${fmtOMR(r.returned, false)}</td><td class="mono text-right font-bold text-accent">${fmtOMR(r.balance, false)}</td><td><span class="badge">${r.status}</span></td></tr>`).join('')}</tbody>`;
+
+        function openReportBox(boxKey) {
+          activeReportBox = boxKey;
+          const { from, to } = getReportRange();
+          document.getElementById('rep-hub-grid').classList.add('hidden');
+          document.getElementById('rep-detail-view').classList.remove('hidden');
+          const pivSel = document.getElementById('rep-pivot-sel');
+          pivSel.classList.toggle('hidden', boxKey !== 'master');
+          const chartEl = document.getElementById('rep-detail-chart');
+          chartEl.classList.add('hidden');
+
+          const jobs = state.jobs.filter(j => j.date >= from && j.date <= to);
+          const dTxs = state.dealerTx.filter(t => t.date >= from && t.date <= to);
+          const kpiEl = document.getElementById('rep-detail-kpis');
+          const tblEl = document.getElementById('rep-detail-table');
+          const titleMap = { services: 'Services Report', jobs: 'Active Jobs Report', spares: 'Spares & Stock Report', dealers: 'Dealer Ledger Report', financial: 'Financial Summary', master: 'All-in-One Master Sheet' };
+          document.getElementById('rep-detail-title').textContent = `${titleMap[boxKey] || 'Report'} (${from} → ${to})`;
+
+          if (boxKey === 'services' || boxKey === 'jobs') {
+            const list = boxKey === 'jobs' ? jobs.filter(j => !['Delivered', 'Cancelled'].includes(j.status)) : jobs;
+            const tot = list.reduce((a, b) => a + b.estimated, 0), bal = list.reduce((a, b) => a + b.balance, 0);
+            kpiEl.innerHTML = `
+              <div class="card card-pad"><div class="text-xs text-sec">Jobs</div><div class="font-bold mono text-lg">${list.length}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Total Amount</div><div class="font-bold mono text-lg text-accent">${fmtOMR(tot)}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Collected</div><div class="font-bold mono text-lg text-ok">${fmtOMR(tot - bal)}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Balance Due</div><div class="font-bold mono text-lg text-warn">${fmtOMR(bal)}</div></div>`;
+            tblEl.innerHTML = `<thead><tr><th>Job</th><th>Date</th><th>Customer</th><th>Model</th><th>Complaint</th><th>Status</th><th class="text-right">Amount</th><th class="text-right">Balance</th></tr></thead>
+              <tbody>${list.map(j => `<tr><td class="mono">${esc(j.id)}</td><td class="mono">${esc(j.date)}</td><td>${esc(j.customer)}</td><td>${esc(j.model)}</td><td>${esc(j.complaint)}</td><td>${esc(j.status)}</td><td class="mono text-right">${fmtOMR(j.estimated, false)}</td><td class="mono text-right">${fmtOMR(j.balance, false)}</td></tr>`).join('') || '<tr><td colspan="8" class="text-center text-muted">No rows</td></tr>'}</tbody>`;
+          } else if (boxKey === 'spares') {
+            const qty = state.stocks.reduce((a, b) => a + b.qty, 0);
+            const cost = state.stocks.reduce((a, b) => a + b.qty * b.cost, 0);
+            const sell = state.stocks.reduce((a, b) => a + b.qty * b.sell, 0);
+            kpiEl.innerHTML = `
+              <div class="card card-pad"><div class="text-xs text-sec">Total SKUs</div><div class="font-bold mono text-lg">${state.stocks.length}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Total Units</div><div class="font-bold mono text-lg">${qty}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Stock Cost</div><div class="font-bold mono text-lg text-warn">${fmtOMR(cost)}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Retail Value</div><div class="font-bold mono text-lg text-ok">${fmtOMR(sell)}</div></div>`;
+            tblEl.innerHTML = `<thead><tr><th>Folder</th><th>SKU</th><th>Item</th><th class="text-right">Qty</th><th class="text-right">Cost</th><th class="text-right">Sell</th><th class="text-right">Stock Value</th></tr></thead>
+              <tbody>${state.stocks.map(s => `<tr><td>${esc(s.folder)}</td><td class="mono">${esc(s.sku)}</td><td>${esc(s.name)}</td><td class="mono text-right">${s.qty}</td><td class="mono text-right">${fmtOMR(s.cost, false)}</td><td class="mono text-right">${fmtOMR(s.sell, false)}</td><td class="mono text-right">${fmtOMR(s.qty * s.cost, false)}</td></tr>`).join('') || '<tr><td colspan="7" class="text-center text-muted">No stock</td></tr>'}</tbody>`;
+          } else if (boxKey === 'dealers') {
+            const billed = dTxs.filter(t => t.type === 'BILL').reduce((a, b) => a + b.amount, 0);
+            const paid = dTxs.filter(t => t.type === 'PAYMENT').reduce((a, b) => a + b.amount, 0);
+            const ret = dTxs.filter(t => t.type === 'RETURN').reduce((a, b) => a + b.amount, 0);
+            const bal = state.dealers.reduce((a, d) => a + calcDealerStats(d.id).balance, 0);
+            kpiEl.innerHTML = `
+              <div class="card card-pad"><div class="text-xs text-sec">Billed (Period)</div><div class="font-bold mono text-lg">${fmtOMR(billed)}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Paid (Period)</div><div class="font-bold mono text-lg text-ok">${fmtOMR(paid)}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Returns</div><div class="font-bold mono text-lg text-warn">${fmtOMR(ret)}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Total Payable</div><div class="font-bold mono text-lg text-accent">${fmtOMR(bal)}</div></div>`;
+            tblEl.innerHTML = `<thead><tr><th>Dealer</th><th>Area</th><th class="text-right">Opening</th><th class="text-right">Billed</th><th class="text-right">Paid</th><th class="text-right">Returns</th><th class="text-right">Balance</th></tr></thead>
+              <tbody>${state.dealers.map(d => { const s = calcDealerStats(d.id); return `<tr><td class="font-semibold">${esc(d.name)}</td><td>${esc(d.area)}</td><td class="mono text-right">${fmtOMR(s.opening, false)}</td><td class="mono text-right">${fmtOMR(s.billed, false)}</td><td class="mono text-right">${fmtOMR(s.paid, false)}</td><td class="mono text-right">${fmtOMR(s.returned, false)}</td><td class="mono text-right font-bold">${fmtOMR(s.balance, false)}</td></tr>`; }).join('') || '<tr><td colspan="7" class="text-center text-muted">No dealers</td></tr>'}</tbody>`;
+          } else if (boxKey === 'financial') {
+            const rev = jobs.reduce((a, b) => a + b.estimated, 0);
+            const cost = jobs.reduce((a, b) => a + b.spareCost, 0);
+            const dPaid = dTxs.filter(t => t.type === 'PAYMENT').reduce((a, b) => a + b.amount, 0);
+            kpiEl.innerHTML = `
+              <div class="card card-pad"><div class="text-xs text-sec">Service Revenue</div><div class="font-bold mono text-lg text-accent">${fmtOMR(rev)}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Spare Cost</div><div class="font-bold mono text-lg text-warn">${fmtOMR(cost)}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Gross Profit</div><div class="font-bold mono text-lg text-ok">${fmtOMR(rev - cost)}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Dealer Payouts</div><div class="font-bold mono text-lg">${fmtOMR(dPaid)}</div></div>`;
+            const byDate = {};
+            jobs.forEach(j => { byDate[j.date] = (byDate[j.date] || 0) + j.estimated; });
+            chartEl.classList.remove('hidden');
+            chartEl.innerHTML = renderBarChartSVG(Object.keys(byDate).sort().map(d => ({ label: d.slice(5), value: byDate[d] })));
+            tblEl.innerHTML = `<thead><tr><th>Date</th><th class="text-right">Jobs</th><th class="text-right">Revenue</th><th class="text-right">Spare Cost</th><th class="text-right">Profit</th></tr></thead>
+              <tbody>${Object.keys(byDate).sort().reverse().map(d => {
+                const dj = jobs.filter(x => x.date === d);
+                const r = dj.reduce((a, b) => a + b.estimated, 0), c = dj.reduce((a, b) => a + b.spareCost, 0);
+                return `<tr><td class="mono">${esc(d)}</td><td class="mono text-right">${dj.length}</td><td class="mono text-right">${fmtOMR(r, false)}</td><td class="mono text-right">${fmtOMR(c, false)}</td><td class="mono text-right text-ok">${fmtOMR(r - c, false)}</td></tr>`;
+              }).join('') || '<tr><td colspan="5" class="text-center text-muted">No financial entries</td></tr>'}</tbody>`;
           } else {
-            document.getElementById('rep-detail-title').textContent = 'All-in-One Master Sheet';
-            const pv = document.getElementById('rep-pivot-sel').value;
-            const uni = [
-              ...jobs.map(j => ({ date: j.date, category: 'Service', party: j.tech || 'Shop', desc: `${j.id} ${j.model}`, status: j.status, amt: j.estimated })),
-              ...state.dealerTx.filter(t => t.date >= from && t.date <= to).map(t => ({ date: t.date, category: 'Dealer ' + t.type, party: (state.dealers.find(d => d.id === t.dealerId) || {}).name || '-', desc: `${t.ref} ${t.notes}`, status: t.mode, amt: t.amount }))
-            ];
-            kpis.innerHTML = `<div class="card card-pad"><div class="text-xs text-sec">Rows</div><div class="mono font-bold">${uni.length}</div></div><div class="card card-pad"><div class="text-xs text-sec">Volume</div><div class="mono font-bold text-accent">${fmtOMR(uni.reduce((a, u) => a + u.amt, 0))}</div></div>`;
-            if (pv === 'flat') tbl.innerHTML = `<thead><tr><th>Date</th><th>Category</th><th>Party</th><th>Desc</th><th>Status</th><th class="text-right">OMR</th></tr></thead><tbody>${uni.map(u => `<tr><td class="mono">${esc(u.date)}</td><td>${esc(u.category)}</td><td>${esc(u.party)}</td><td>${esc(u.desc)}</td><td>${esc(u.status)}</td><td class="mono text-right font-bold">${fmtOMR(u.amt, false)}</td></tr>`).join('')}</tbody>`;
-            else {
-              const grp = {};
-              uni.forEach(u => {
-                const key = u[pv] || 'Other';
-                if (!grp[key]) grp[key] = { count: 0, total: 0 };
-                grp[key].count++;
-                grp[key].total += u.amt;
+            const unified = [
+              ...jobs.map(j => ({ date: j.date, category: 'Service', ref: j.id, party: j.tech || 'Shop', detail: `${j.customer} — ${j.model} (${j.complaint})`, status: j.status, amount: j.estimated })),
+              ...dTxs.map(t => { const d = state.dealers.find(x => x.id === t.dealerId); return { date: t.date, category: 'Dealer ' + t.type, ref: t.ref || '-', party: d ? d.name : 'Dealer', detail: t.notes || t.mode || '-', status: t.type, amount: t.amount }; })
+            ].sort((a, b) => b.date.localeCompare(a.date));
+            const sum = unified.reduce((a, b) => a + b.amount, 0);
+            kpiEl.innerHTML = `
+              <div class="card card-pad"><div class="text-xs text-sec">Unified Rows</div><div class="font-bold mono text-lg">${unified.length}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Services</div><div class="font-bold mono text-lg">${jobs.length}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Dealer Entries</div><div class="font-bold mono text-lg">${dTxs.length}</div></div>
+              <div class="card card-pad"><div class="text-xs text-sec">Combined Value</div><div class="font-bold mono text-lg text-accent">${fmtOMR(sum)}</div></div>`;
+            const piv = pivSel.value || 'flat';
+            if (piv === 'flat') {
+              tblEl.innerHTML = `<thead><tr><th>Date</th><th>Category</th><th>Ref</th><th>Party</th><th>Details</th><th>Status</th><th class="text-right">Amount</th></tr></thead>
+                <tbody>${unified.map(u => `<tr><td class="mono">${esc(u.date)}</td><td>${esc(u.category)}</td><td class="mono">${esc(u.ref)}</td><td>${esc(u.party)}</td><td>${esc(u.detail)}</td><td>${esc(u.status)}</td><td class="mono text-right">${fmtOMR(u.amount, false)}</td></tr>`).join('') || '<tr><td colspan="7" class="text-center text-muted">No rows</td></tr>'}</tbody>`;
+            } else {
+              const g = {};
+              unified.forEach(u => {
+                const k = u[piv] || 'Other';
+                if (!g[k]) g[k] = { count: 0, total: 0 };
+                g[k].count++; g[k].total += u.amount;
               });
-              const keys = Object.keys(grp).sort();
-              tbl.innerHTML = `<thead><tr><th>${esc(pv.toUpperCase())}</th><th class="text-right">Count</th><th class="text-right">Total (OMR)</th></tr></thead><tbody>${keys.map(k => `<tr><td class="font-semibold">${esc(k)}</td><td class="mono text-right">${grp[k].count}</td><td class="mono text-right font-bold text-accent">${fmtOMR(grp[k].total, false)}</td></tr>`).join('')}</tbody>`;
+              tblEl.innerHTML = `<thead><tr><th>Group (${esc(piv)})</th><th class="text-right">Records</th><th class="text-right">Total (OMR)</th></tr></thead>
+                <tbody>${Object.keys(g).sort().map(k => `<tr><td class="font-semibold">${esc(k)}</td><td class="mono text-right">${g[k].count}</td><td class="mono text-right font-bold">${fmtOMR(g[k].total, false)}</td></tr>`).join('') || '<tr><td colspan="3" class="text-center text-muted">No rows</td></tr>'}</tbody>`;
             }
           }
         }
 
-        function buildServiceLabelHTML(j) {
-          const code = encryptCode(j.id);
-          const stealth = !!state.settings.stealthBarcode;
-          return `<div class="thermal-label" style="width:38mm;height:25mm;padding:1.2mm 1.6mm;background:#fff;color:#000;border:1px dashed #cbd5e1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;overflow:hidden;">
-            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:7px;font-weight:700;line-height:1;">
-              <span>${esc(state.settings.shopName || 'MYPhone')}</span>
-              <span style="font-family:monospace;">${esc(j.id)}</span>
-            </div>
-            ${stealth ? '' : `<div style="width:100%;text-align:center;font-size:6.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${esc(j.customer || '')}</div>`}
-            <div style="width:94%;line-height:0;">${renderCode39SVG(code, 26)}</div>
-            <div style="width:100%;text-align:center;font-size:6.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${stealth ? esc(code) : esc(j.complaint || j.model)}</div>
-          </div>`;
-        }
-
+        /* =====================================================================
+           9. THERMAL LABELS, BILLING PDF & LABEL STUDIO
+           ===================================================================== */
         function buildSpareLabelHTML(s) {
-          const sku = s.sku || s.id;
           return `<div class="thermal-label" style="width:38mm;height:25mm;padding:1.2mm 1.6mm;background:#fff;color:#000;border:1px dashed #cbd5e1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-family:Arial,sans-serif;overflow:hidden;">
-            <div style="width:100%;text-align:center;font-size:7.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${esc(s.name)}</div>
-            <div style="width:94%;line-height:0;">${renderCode39SVG(sku, 26)}</div>
-            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:7.5px;font-weight:800;line-height:1;">
-              <span style="font-size:6px;font-family:monospace;font-weight:600;">${esc(sku)}</span>
+            <div style="width:100%;text-align:center;font-size:7.2px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${esc(s.name)}</div>
+            <div style="width:94%;line-height:0;">${renderCode39SVG(s.sku || s.id, 22)}</div>
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:7.5px;font-weight:800;font-family:monospace;line-height:1;">
+              <span style="font-size:6px;font-weight:600;">${esc(s.sku || '')}</span>
               <span>${fmtOMR(s.sell)}</span>
             </div>
           </div>`;
@@ -2031,64 +2558,192 @@
 
         function printHTML(html) {
           const stage = document.getElementById('print-stage');
+          if (!stage) return;
           stage.innerHTML = html;
           stage.classList.remove('hidden');
           setTimeout(() => {
             window.print();
-            setTimeout(() => { stage.classList.add('hidden'); stage.innerHTML = ''; }, 300);
+            setTimeout(() => {
+              stage.classList.add('hidden');
+              stage.innerHTML = '';
+            }, 300);
           }, 80);
         }
 
         function printServiceBill(j) {
           const fmt = state.settings.billFmt || 'A4';
-          const maxW = fmt === '80MM' ? '76mm' : (fmt === 'A5' || fmt === 'HALF' ? '144mm' : '195mm');
-          const html = `<div class="print-doc" style="max-width:${maxW};margin:0 auto;color:#000;font-family:Arial,sans-serif;">
+          const isThermal = fmt === '80MM';
+          const widthStyle = isThermal ? 'max-width:74mm;margin:0 auto;font-size:11px;' : (fmt === 'A5' || fmt === 'HALF' ? 'max-width:148mm;margin:0 auto;' : 'max-width:190mm;margin:0 auto;');
+          const html = `<div class="print-doc" style="${widthStyle}">
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:10px;">
-              <div style="display:flex;align-items:center;gap:8px;">
-                ${getBrandLogoSVG(42)}
-                <div>
-                  <div style="font-size:16px;font-weight:800;">${esc(state.settings.shopName || 'MYPhone')}</div>
-                  <div style="font-size:10px;color:#475569;">${esc(state.settings.shopLoc || '')} &bull; ${esc(state.settings.shopPhone || '')}</div>
-                </div>
+              <div>
+                <div style="font-size:${isThermal ? '15px' : '20px'};font-weight:800;">${esc(state.settings.shopName || 'MYPhone')}</div>
+                <div style="font-size:11px;color:#475569;">${esc(state.settings.shopLoc || '')} ${state.settings.shopPhone ? '• ' + esc(state.settings.shopPhone) : ''}</div>
               </div>
-              <div style="text-align:right;font-size:11px;">
-                <div style="font-weight:800;font-size:13px;">SERVICE INVOICE</div>
-                <div><b>Job:</b> ${esc(j.id)}</div>
-                <div><b>Date:</b> ${esc(j.date)}</div>
+              <div style="text-align:right;">
+                <div style="font-weight:800;font-family:monospace;font-size:${isThermal ? '12px' : '15px'};">${esc(j.id)}</div>
+                <div style="font-size:11px;">Date: ${esc(j.date)}</div>
               </div>
             </div>
             <table>
-              <tr><th style="width:26%;">Customer</th><td>${esc(j.customer)}</td><th style="width:20%;">Phone</th><td>+968 ${esc(j.phone || '-')}</td></tr>
-              <tr><th>Phone Model</th><td>${esc(j.model)}</td><th>IMEI / Code</th><td>${esc(j.imei || '-')}</td></tr>
-              <tr><th>Complaint</th><td colspan="3">${esc(j.complaint)}</td></tr>
-              <tr><th>Condition</th><td>${esc((j.conditions || []).join(', ') || 'Normal')}</td><th>Accessories</th><td>${esc((j.accessories || []).join(', ') || 'None')}</td></tr>
-              <tr><th>Warranty</th><td>${j.warranty > 0 ? j.warranty + ' Days' : 'No Warranty'}</td><th>Status</th><td><b>${esc(j.status)}</b></td></tr>
+              <tbody>
+                <tr><th>Customer</th><td>${esc(j.customer)}</td><th>Phone</th><td>${esc(j.phone || '-')}</td></tr>
+                <tr><th>Model</th><td>${esc(j.model)}</td><th>IMEI / Lock</th><td>${esc(j.imei || '-')}</td></tr>
+                <tr><th>Complaint</th><td colspan="3">${esc(j.complaint)}</td></tr>
+                <tr><th>Condition</th><td colspan="3">${esc((j.conditions || []).join(', ') || 'Normal Condition')}</td></tr>
+                <tr><th>Warranty</th><td>${j.warranty > 0 ? j.warranty + ' Days' : 'No Warranty'}</td><th>Status</th><td><b>${esc(j.status)}</b></td></tr>
+              </tbody>
             </table>
             <table style="margin-top:10px;">
-              <tr><th>Service Amount</th><th style="text-align:right;">Advance Paid</th><th style="text-align:right;">Balance Due</th></tr>
-              <tr>
-                <td style="font-weight:700;">${fmtOMR(j.estimated)}</td>
-                <td style="text-align:right;">${fmtOMR(j.advance)}</td>
-                <td style="text-align:right;font-weight:800;font-size:13px;">${fmtOMR(j.balance)}</td>
-              </tr>
+              <thead><tr><th>Service Amount</th><th>Advance Paid</th><th>Balance Due</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td style="font-family:monospace;font-weight:700;">${fmtOMR(j.estimated)}</td>
+                  <td style="font-family:monospace;">${fmtOMR(j.advance)}</td>
+                  <td style="font-family:monospace;font-weight:800;">${fmtOMR(j.balance)}</td>
+                </tr>
+              </tbody>
             </table>
-            ${j.remarks ? `<div style="margin-top:8px;font-size:10px;"><b>Remarks:</b> ${esc(j.remarks)}</div>` : ''}
-            <div style="margin-top:14px;display:flex;justify-content:space-between;font-size:10px;color:#475569;">
-              <span>Thank you for choosing ${esc(state.settings.shopName || 'MYPhone')}!</span>
-              <span>Customer Signature: ___________________</span>
-            </div>
+            ${j.remarks ? `<p style="font-size:11px;margin-top:8px;"><b>Remarks:</b> ${esc(j.remarks)}</p>` : ''}
+            <p style="font-size:10px;color:#64748b;margin-top:12px;text-align:center;">Thank you for choosing ${esc(state.settings.shopName || 'MYPhone')} • Terms &amp; warranty apply on repaired part only.</p>
           </div>`;
           printHTML(html);
         }
 
+        function updateStudioPreviews() {
+          const jid = document.getElementById('stu-job-sel').value;
+          const sid = document.getElementById('stu-stk-sel').value;
+          const job = state.jobs.find(x => x.id === jid) || { id: 'JOB-001', customer: 'Sample Customer', model: 'iPhone 15 Pro', complaint: 'Display Change' };
+          const stk = state.stocks.find(x => x.id === sid) || { sku: 'SKU-1001', name: 'iPhone 15 OLED Display', sell: 25.000 };
+          document.getElementById('stu-svc-preview').innerHTML = buildServiceLabelHTML(job);
+          document.getElementById('stu-stk-preview').innerHTML = buildSpareLabelHTML(stk);
+        }
+
+        function openStudioModal() {
+          const jSel = document.getElementById('stu-job-sel');
+          const sSel = document.getElementById('stu-stk-sel');
+          jSel.innerHTML = state.jobs.length
+            ? state.jobs.map(j => `<option value="${esc(j.id)}">${esc(j.id)} — ${esc(j.customer)} (${esc(j.model)})</option>`).join('')
+            : '<option value="">Sample Preview (Add a job first)</option>';
+          sSel.innerHTML = state.stocks.length
+            ? state.stocks.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${fmtOMR(s.sell)})</option>`).join('')
+            : '<option value="">Sample Preview (Add stock first)</option>';
+          updateStudioPreviews();
+          document.getElementById('modal-studio').classList.remove('hidden');
+        }
+
+        /* =====================================================================
+           10. PASSWORD VAULT & HIDDEN ADMIN BENEFIT VAULT (3-TAP LOGO)
+           ===================================================================== */
+        function renderVaultList() {
+          document.getElementById('vault-list').innerHTML = state.vault.length ? state.vault.map(v => `
+            <div class="surface-box card-pad flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-semibold text-sm truncate">${esc(v.title)}</div>
+                <div class="text-xs text-sec mono truncate">${esc(v.user)} &bull; ••••••</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" class="btn btn-xs" data-copy-v="${esc(v.pass)}">Copy</button>
+                <button type="button" class="btn btn-err btn-xs" data-del-v="${esc(v.id)}">Del</button>
+              </div>
+            </div>
+          `).join('') : '<div class="text-xs text-muted text-center" style="padding:0.8rem;">No credentials saved yet</div>';
+        }
+
+        let benPeriod = 'month';
+        function getBenefitRange() {
+          const t = getMuscatNow().iso;
+          const cf = document.getElementById('ben-from').value;
+          const ct = document.getElementById('ben-to').value;
+          if (cf && ct) return { from: cf, to: ct };
+          if (benPeriod === 'today') return { from: t, to: t };
+          if (benPeriod === 'week') return { from: shiftIso(6), to: t };
+          if (benPeriod === 'all') return { from: '2000-01-01', to: '2099-12-31' };
+          return { from: t.slice(0, 7) + '-01', to: t };
+        }
+
+        function renderBenefitVault() {
+          const rate = Number(state.settings.benefitRate) || 0.500;
+          document.getElementById('ben-rate-badge').textContent = `${fmtOMR(rate)} / Work`;
+          document.getElementById('ben-rate-input').value = rate.toFixed(3);
+          if (!document.getElementById('ben-ent-date').value) document.getElementById('ben-ent-date').value = getMuscatNow().iso;
+
+          const { from, to } = getBenefitRange();
+          const eligibleWorks = state.jobs.filter(j => (j.status === 'Completed' || j.status === 'Delivered') && j.date >= from && j.date <= to);
+          const entries = state.benefitPayouts.filter(p => p.date >= from && p.date <= to);
+
+          const autoEarned = eligibleWorks.length * rate;
+          const bonusEarned = entries.filter(p => p.type === 'BONUS').reduce((a, b) => a + (Number(b.amount) || 0), 0);
+          const received = entries.filter(p => p.type !== 'BONUS').reduce((a, b) => a + (Number(b.amount) || 0), 0);
+          const pending = autoEarned + bonusEarned - received;
+
+          document.getElementById('ben-kpis').innerHTML = `
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Completed Works</div><div class="font-bold mono text-lg">${eligibleWorks.length}</div></div>
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Total Earned</div><div class="font-bold mono text-lg text-accent">${fmtOMR(autoEarned + bonusEarned)}</div></div>
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Received</div><div class="font-bold mono text-lg text-ok">${fmtOMR(received)}</div></div>
+            <div class="surface-box card-pad"><div class="text-xs text-sec">Pending Balance</div><div class="font-bold mono text-lg ${pending > 0 ? 'text-warn' : 'text-ok'}">${fmtOMR(pending)}</div></div>
+          `;
+
+          const byDate = {};
+          const ensure = (d) => { if (!byDate[d]) byDate[d] = { works: 0, auto: 0, bonus: 0, recv: 0 }; return byDate[d]; };
+          eligibleWorks.forEach(j => { const r = ensure(j.date); r.works++; r.auto += rate; });
+          entries.forEach(p => { const r = ensure(p.date); if (p.type === 'BONUS') r.bonus += Number(p.amount) || 0; else r.recv += Number(p.amount) || 0; });
+
+          const dates = Object.keys(byDate).sort().reverse();
+          document.getElementById('ben-daily-tbody').innerHTML = dates.length ? dates.map(d => {
+            const r = byDate[d];
+            const net = r.auto + r.bonus - r.recv;
+            return `<tr>
+              <td class="mono">${esc(d)}</td>
+              <td class="mono text-right">${r.works}</td>
+              <td class="mono text-right">${fmtOMR(r.auto, false)}</td>
+              <td class="mono text-right text-accent">${fmtOMR(r.bonus, false)}</td>
+              <td class="mono text-right text-ok">${fmtOMR(r.recv, false)}</td>
+              <td class="mono text-right font-bold ${net > 0 ? 'text-warn' : 'text-ok'}">${fmtOMR(net, false)}</td>
+            </tr>`;
+          }).join('') : `<tr><td colspan="6" class="text-center text-muted" style="padding:1rem;">No benefit records in this period</td></tr>`;
+
+          document.getElementById('ben-payout-list').innerHTML = entries.length ? entries.map(p => `
+            <div class="surface-box card-pad flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-15"><span class="badge ${p.type === 'BONUS' ? 'badge-info' : 'badge-ok'}">${esc(p.type)}</span><span class="mono font-bold">${fmtOMR(p.amount)}</span><span class="text-xs text-muted mono">${esc(p.date)}</span></div>
+                ${p.note ? `<div class="text-xs text-sec truncate">${esc(p.note)}</div>` : ''}
+              </div>
+              <button type="button" class="btn btn-err btn-xs" data-del-ben="${esc(p.id)}">Del</button>
+            </div>
+          `).join('') : '<div class="text-xs text-muted">No manual or received entries yet</div>';
+
+          document.getElementById('ben-works-tbody').innerHTML = eligibleWorks.length ? eligibleWorks.map(j => `
+            <tr>
+              <td class="mono font-bold text-accent">${esc(j.id)}</td>
+              <td class="mono text-sec">${esc(j.date)}</td>
+              <td>${esc(j.model)}</td>
+              <td>${esc(j.complaint)}</td>
+              <td><span class="badge badge-ok">${esc(j.status)}</span></td>
+              <td class="mono text-right font-bold text-ok">${fmtOMR(rate, false)}</td>
+            </tr>
+          `).join('') : `<tr><td colspan="6" class="text-center text-muted" style="padding:1rem;">No completed/delivered works in this period</td></tr>`;
+        }
+
+        function openBenefitVault() {
+          if (!currentUser || currentUser.role !== 'Admin') return;
+          renderBenefitVault();
+          document.getElementById('modal-benefit').classList.remove('hidden');
+        }
+
+        /* =====================================================================
+           11. SETTINGS UI & INLINE DIALOG HELPER (ZERO ALERT / CONFIRM / PROMPT)
+           ===================================================================== */
         function renderSettingsUI() {
           const s = state.settings;
-          document.getElementById('theme-grid').innerHTML = THEMES.map(([id, name, col]) =>
-            `<button type="button" data-pick-theme="${id}" class="surface-box card-pad flex items-center justify-between text-xs font-semibold ${s.theme === id ? 'badge-info' : ''}" style="cursor:pointer;">
-              <span>${esc(name)}</span>
-              <span class="swatch-dot" style="background:${col};"></span>
-            </button>`
-          ).join('');
+          document.getElementById('theme-grid').innerHTML = THEMES.map(([id, name, col]) => `
+            <button type="button" data-pick-theme="${id}" class="action-tile" style="${s.theme === id ? 'border-color:var(--accent);background:var(--accent-soft);' : ''}">
+              <div class="flex items-center justify-between w-full">
+                <span class="font-semibold text-xs">${esc(name)}</span>
+                <span class="swatch-dot" style="background:${col};"></span>
+              </div>
+            </button>
+          `).join('');
           document.getElementById('set-accent').value = s.accent || '#6366F1';
           document.getElementById('set-font').value = s.font || 'space';
           document.getElementById('set-scale').value = s.scale || 'auto';
@@ -2107,205 +2762,78 @@
           document.getElementById('set-fb-url').value = s.fbUrl || '';
 
           document.getElementById('users-list').innerHTML = state.users.map(u => `
-            <div class="surface-box card-pad flex items-center justify-between text-xs">
+            <div class="surface-box card-pad flex items-center justify-between gap-2">
               <div>
-                <b>${esc(u.name)}</b>
-                <span class="badge ${u.role === 'Admin' ? 'badge-warn' : 'badge-info'}" style="margin-left:6px;">${esc(u.role)}</span>
-                <span class="mono text-sec" style="margin-left:8px;">PIN: ${esc(u.pin)}</span>
+                <div class="font-semibold text-sm">${esc(u.name)} <span class="badge ${u.role === 'Admin' ? 'badge-warn' : 'badge-info'}">${esc(u.role)}</span></div>
+                <div class="text-xs text-muted mono">PIN: ${'•'.repeat(String(u.pin || '').length)}</div>
               </div>
-              ${u.role !== 'Admin' ? `<button type="button" class="btn btn-err btn-xs" data-del-user="${esc(u.id)}">Remove</button>` : '<span class="text-muted">Primary</span>'}
+              ${u.id !== 'U1' ? `<button type="button" class="btn btn-err btn-xs" data-del-user="${esc(u.id)}">Remove</button>` : '<span class="text-xs text-muted">Primary</span>'}
             </div>
           `).join('');
         }
 
-        function renderVaultList() {
-          document.getElementById('vault-list').innerHTML = state.vault.length ? state.vault.map(v => `
-            <div class="surface-box card-pad flex items-center justify-between gap-2 text-xs">
-              <div class="min-w-0">
-                <div class="font-bold truncate">${esc(v.title)}</div>
-                <div class="mono text-sec truncate">${esc(v.user)} &bull; ${esc(v.pass)}</div>
-              </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" class="btn btn-xs" data-copy-v="${esc(v.pass)}">Copy</button>
-                <button type="button" class="btn btn-err btn-xs" data-del-v="${esc(v.id)}">Del</button>
-              </div>
-            </div>
-          `).join('') : '<div class="text-xs text-muted">Vault is empty</div>';
-        }
-
-        /* =====================================================================
-           9. HIDDEN ADMIN BENEFIT VAULT (3-TAP LOGO TRIGGER — ADMIN ONLY)
-           ===================================================================== */
-        let benPeriod = 'month';
-        function getBenefitRange() {
-          const t = getMuscatNow().iso;
-          const cf = document.getElementById('ben-from').value;
-          const ct = document.getElementById('ben-to').value;
-          if (cf && ct) return { from: cf, to: ct };
-          if (benPeriod === 'today') return { from: t, to: t };
-          if (benPeriod === 'week') return { from: shiftIso(6), to: t };
-          if (benPeriod === 'all') return { from: '2000-01-01', to: '2099-12-31' };
-          return { from: t.slice(0, 7) + '-01', to: t };
-        }
-
-        function renderBenefitVault() {
-          if (!currentUser || currentUser.role !== 'Admin') return;
-          const rate = Math.max(0.001, Number(state.settings.benefitRate) || 0.500);
-          document.getElementById('ben-rate-badge').textContent = `${fmtOMR(rate)} / Work`;
-          document.getElementById('ben-rate-input').value = rate.toFixed(3);
-
-          const completedAll = state.jobs.filter(j => j.status === 'Completed' || j.status === 'Delivered');
-          const autoAll = completedAll.length * rate;
-          const bonusAll = state.benefitPayouts.filter(p => p.type === 'BONUS').reduce((a, b) => a + (Number(b.amount) || 0), 0);
-          const recvAll = state.benefitPayouts.filter(p => p.type === 'RECEIVED').reduce((a, b) => a + (Number(b.amount) || 0), 0);
-          const pendAll = autoAll + bonusAll - recvAll;
-
-          document.getElementById('ben-kpis').innerHTML = `
-            <div class="surface-box card-pad"><div class="text-xs text-sec">Completed Works</div><div class="text-lg font-bold mono">${completedAll.length}</div></div>
-            <div class="surface-box card-pad"><div class="text-xs text-sec">Total Earned</div><div class="text-lg font-bold mono text-accent">${fmtOMR(autoAll + bonusAll)}</div></div>
-            <div class="surface-box card-pad"><div class="text-xs text-sec">Total Received</div><div class="text-lg font-bold mono text-ok">${fmtOMR(recvAll)}</div></div>
-            <div class="surface-box card-pad"><div class="text-xs text-sec">Pending Balance</div><div class="text-lg font-bold mono ${pendAll > 0 ? 'text-warn' : 'text-ok'}">${fmtOMR(pendAll)}</div></div>
-          `;
-
-          const { from, to } = getBenefitRange();
-          const dayMap = {};
-          const ensureDay = (d) => { if (!dayMap[d]) dayMap[d] = { works: 0, auto: 0, bonus: 0, recv: 0 }; return dayMap[d]; };
-
-          completedAll.filter(j => j.date >= from && j.date <= to).forEach(j => {
-            const row = ensureDay(j.date);
-            row.works += 1;
-            row.auto += rate;
-          });
-          state.benefitPayouts.filter(p => p.date >= from && p.date <= to).forEach(p => {
-            const row = ensureDay(p.date);
-            const amt = Number(p.amount) || 0;
-            if (p.type === 'BONUS') row.bonus += amt;
-            else row.recv += amt;
-          });
-
-          const dates = Object.keys(dayMap).sort((a, b) => b.localeCompare(a));
-          document.getElementById('ben-daily-tbody').innerHTML = dates.length ? dates.map(d => {
-            const r = dayMap[d];
-            const net = r.auto + r.bonus - r.recv;
-            return `<tr>
-              <td class="mono">${esc(d)}</td>
-              <td class="mono text-right">${r.works}</td>
-              <td class="mono text-right text-accent">${fmtOMR(r.auto, false)}</td>
-              <td class="mono text-right">${fmtOMR(r.bonus, false)}</td>
-              <td class="mono text-right text-ok">${fmtOMR(r.recv, false)}</td>
-              <td class="mono text-right font-bold ${net > 0 ? 'text-warn' : 'text-ok'}">${fmtOMR(net, false)}</td>
-            </tr>`;
-          }).join('') : `<tr><td colspan="6" class="text-center text-muted" style="padding:1rem;">No benefit activity in this range</td></tr>`;
-
-          const payouts = state.benefitPayouts.slice().sort((a, b) => b.date.localeCompare(a.date));
-          document.getElementById('ben-payout-list').innerHTML = payouts.length ? payouts.map(p => `
-            <div class="surface-box card-pad flex items-center justify-between gap-2 text-xs">
-              <div class="flex items-center gap-15 min-w-0">
-                <span class="mono text-sec">${esc(p.date)}</span>
-                <span class="badge ${p.type === 'BONUS' ? 'badge-info' : 'badge-ok'}">${p.type === 'BONUS' ? 'Bonus +' : 'Received'}</span>
-                <span class="truncate">${esc(p.note || 'Daily entry')}</span>
-              </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <b class="mono">${fmtOMR(p.amount)}</b>
-                <button type="button" class="btn btn-err btn-xs" data-del-ben="${esc(p.id)}">Del</button>
-              </div>
-            </div>
-          `).join('') : '<div class="text-xs text-muted">No manual entries logged yet</div>';
-
-          document.getElementById('ben-works-tbody').innerHTML = completedAll.length ? completedAll.slice().sort((a, b) => b.date.localeCompare(a.date)).map(j => `
-            <tr>
-              <td class="mono font-bold text-accent">${esc(j.id)}</td>
-              <td class="mono">${esc(j.date)}</td>
-              <td>${esc(j.model)}</td>
-              <td>${esc(j.complaint)}</td>
-              <td><span class="badge badge-ok">${esc(j.status)}</span></td>
-              <td class="mono text-right font-bold text-ok">+${fmtOMR(rate, false)}</td>
-            </tr>
-          `).join('') : `<tr><td colspan="6" class="text-center text-muted" style="padding:1rem;">No completed works yet</td></tr>`;
-        }
-
-        function openBenefitVault() {
-          if (!currentUser || currentUser.role !== 'Admin') return;
-          document.getElementById('ben-ent-date').value = getMuscatNow().iso;
-          renderBenefitVault();
-          document.getElementById('modal-benefit').classList.remove('hidden');
-        }
-
-        /* =====================================================================
-           10. PDF & LABEL STUDIO + LIGHTWEIGHT INLINE DIALOG (NO alert/confirm)
-           ===================================================================== */
-        function updateStudioPreviews() {
-          const jid = document.getElementById('stu-job-sel').value;
-          const sid = document.getElementById('stu-stk-sel').value;
-          const job = state.jobs.find(x => x.id === jid) || state.jobs[0];
-          const stk = state.stocks.find(x => x.id === sid) || state.stocks[0];
-          document.getElementById('stu-svc-preview').innerHTML = job ? buildServiceLabelHTML(job) : '<div class="text-xs">No jobs</div>';
-          document.getElementById('stu-stk-preview').innerHTML = stk ? buildSpareLabelHTML(stk) : '<div class="text-xs">No stock</div>';
-        }
-
-        function openStudioModal() {
-          document.getElementById('stu-job-sel').innerHTML = state.jobs.map(j => `<option value="${esc(j.id)}">${esc(j.id)} - ${esc(j.model)}</option>`).join('');
-          document.getElementById('stu-stk-sel').innerHTML = state.stocks.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${fmtOMR(s.sell, false)})</option>`).join('');
-          updateStudioPreviews();
-          document.getElementById('modal-studio').classList.remove('hidden');
-        }
-
-        function openInlineDialog({ title, fields = [], message = '', confirmText = 'Save', danger = false, onSubmit }) {
-          const wrap = document.createElement('div');
-          wrap.className = 'modal-backdrop';
-          wrap.style.zIndex = '350';
-          const fieldsHTML = fields.map(f => {
+        function openInlineDialog({ title = 'Confirm', message = '', fields = [], confirmText = 'Confirm', danger = false, onSubmit = () => {} }) {
+          let modal = document.getElementById('modal-inline-dialog');
+          if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'modal-inline-dialog';
+            modal.className = 'modal-backdrop hidden';
+            document.body.appendChild(modal);
+          }
+          const fieldsHtml = fields.map(f => {
             if (f.type === 'select') {
               return `<div><label class="field-label">${esc(f.label)}</label><select name="${esc(f.name)}" class="select">${(f.options || []).map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select></div>`;
             }
-            return `<div><label class="field-label">${esc(f.label)}</label><input name="${esc(f.name)}" type="${esc(f.type || 'text')}" step="${esc(f.step || 'any')}" value="${esc(f.value ?? '')}" placeholder="${esc(f.placeholder || '')}" class="input" ${f.required ? 'required' : ''} /></div>`;
+            return `<div><label class="field-label">${esc(f.label)}</label><input name="${esc(f.name)}" type="${esc(f.type || 'text')}" ${f.step ? `step="${esc(f.step)}"` : ''} value="${esc(f.value || '')}" placeholder="${esc(f.placeholder || '')}" class="input" ${f.required ? 'required' : ''} /></div>`;
           }).join('');
-          wrap.innerHTML = `<form class="modal-box" style="width:min(92vw,420px);">
-            <div class="modal-hdr"><span class="font-bold font-disp text-base">${esc(title)}</span><button type="button" class="btn btn-icon dlg-x">&times;</button></div>
-            <div class="modal-body space-y-2">${message ? `<div class="text-sm text-sec">${esc(message)}</div>` : ''}${fieldsHTML}</div>
-            <div class="modal-ftr"><button type="button" class="btn btn-xs dlg-x">Cancel</button><button type="submit" class="btn ${danger ? 'btn-err' : 'btn-primary'} btn-xs">${esc(confirmText)}</button></div>
+
+          modal.innerHTML = `<form id="form-inline-dialog" class="modal-box" style="width:min(94vw,430px);">
+            <div class="modal-hdr"><span class="font-bold font-disp text-base">${esc(title)}</span><button type="button" class="close-modal btn btn-icon">&times;</button></div>
+            <div class="modal-body space-y-2">
+              ${message ? `<div class="text-sm text-sec">${esc(message)}</div>` : ''}
+              ${fieldsHtml}
+            </div>
+            <div class="modal-ftr">
+              <button type="button" class="close-modal btn btn-xs">Cancel</button>
+              <button type="submit" class="btn ${danger ? 'btn-err' : 'btn-primary'} btn-xs">${esc(confirmText)}</button>
+            </div>
           </form>`;
-          const close = () => wrap.remove();
-          wrap.addEventListener('click', (e) => { if (e.target === wrap || e.target.closest('.dlg-x')) close(); });
-          wrap.querySelector('form').addEventListener('submit', (e) => {
+          modal.classList.remove('hidden');
+
+          const form = modal.querySelector('#form-inline-dialog');
+          form.addEventListener('submit', (e) => {
             e.preventDefault();
-            const fd = new FormData(e.target);
-            const vals = {};
-            fields.forEach(f => { vals[f.name] = fd.get(f.name); });
-            if (onSubmit) onSubmit(vals);
-            close();
+            const data = {};
+            fields.forEach(f => { const el = form.elements[f.name]; if (el) data[f.name] = el.value; });
+            modal.classList.add('hidden');
+            onSubmit(data);
           });
-          document.body.appendChild(wrap);
-          const first = wrap.querySelector('input,select');
-          if (first) first.focus();
+          const firstInp = form.querySelector('input,select');
+          if (firstInp) setTimeout(() => firstInp.focus(), 40);
         }
 
         /* =====================================================================
-           11. MASTER RENDER, NAVIGATION & MULTI-USER AUTH
+           12. NAVIGATION, MASTER RENDER & MULTI-USER SESSION MANAGEMENT
            ===================================================================== */
-        let currentTab = 'home';
-        function switchTab(tabId) {
-          currentTab = tabId;
-          document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tabId}`));
-          document.querySelectorAll('.nav-btn, .dock-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-          if (tabId === 'home') { renderHomeClock(); renderHomePulse(); }
-          else if (tabId === 'service') renderServiceTable();
-          else if (tabId === 'spares') { renderStockFolders(); if (activeFolder) renderStockDetail(); renderUsageLog(); }
-          else if (tabId === 'dealers') { renderDealersDirectory(); if (activeDealerId) openDealerPassbook(activeDealerId); renderDealerRegister(); }
-          else if (tabId === 'reports') { renderReportsHub(); if (activeReportBox) openReportBox(activeReportBox); }
-          else if (tabId === 'settings') renderSettingsUI();
+        function switchTab(tab) {
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tab}`));
+          document.querySelectorAll('.nav-btn, .dock-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+          if (tab === 'service') renderServiceTable();
+          else if (tab === 'spares') { renderStockFolders(); if (activeFolder) renderStockDetail(); renderUsageLog(); }
+          else if (tab === 'dealers') { renderDealersDirectory(); renderDealerRegister(); }
+          else if (tab === 'reports') { renderReportsHub(); if (activeReportBox) openReportBox(activeReportBox); }
+          else if (tab === 'settings') renderSettingsUI();
         }
 
         function renderAll() {
           applySettings();
-          renderHomeClock();
           renderHomePulse();
           renderServiceTable();
           renderStockFolders();
           if (activeFolder) renderStockDetail();
           renderUsageLog();
           renderDealersDirectory();
-          if (activeDealerId) openDealerPassbook(activeDealerId);
+          if (activeDealerId && state.dealers.some(d => d.id === activeDealerId)) openDealerPassbook(activeDealerId);
           renderDealerRegister();
           renderReportsHub();
           if (activeReportBox) openReportBox(activeReportBox);
@@ -2315,34 +2843,37 @@
         function enterApp(user) {
           currentUser = user;
           try { sessionStorage.setItem(SESSION_KEY, user.id); } catch (e) {}
+          const roleEl = document.getElementById('sb-user-role');
+          if (roleEl) roleEl.textContent = `${user.name} • ${user.role}`;
+          const usersTabBtn = document.querySelector('[data-setsub="users"]');
+          if (usersTabBtn) usersTabBtn.classList.toggle('hidden', user.role !== 'Admin');
           document.getElementById('login-screen').classList.add('hidden');
           document.getElementById('app-shell').classList.remove('hidden');
-          document.getElementById('sb-user-role').textContent = `${user.name} • ${user.role}`;
-          const isAdmin = user.role === 'Admin';
-          const usersSubBtn = document.querySelector('#settings-subtabs [data-setsub="users"]');
-          if (usersSubBtn) usersSubBtn.classList.toggle('hidden', !isAdmin);
-          if (!isAdmin) document.getElementById('set-pane-users').classList.add('hidden');
           renderAll();
           switchTab('home');
+          if (state.jobs.length === 0 && state.stocks.length === 0 && state.dealers.length === 0 && state.settings.gsUrl && !state.settings.offlineSim) {
+            pullOldDataFromCloud(true);
+          }
         }
 
         function lockApp() {
           currentUser = null;
           try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
-          document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.add('hidden'));
-          document.getElementById('theme-popover').classList.add('hidden');
           document.getElementById('app-shell').classList.add('hidden');
           document.getElementById('login-screen').classList.remove('hidden');
           document.getElementById('login-pin').value = '';
           document.getElementById('login-error').classList.add('hidden');
-          document.getElementById('login-pin').focus();
+          setTimeout(() => document.getElementById('login-pin').focus(), 40);
         }
 
-        /* =====================================================================
-           12. EVENT LISTENERS & INTERACTIONS
-           ===================================================================== */
-
-        // Login Form & Eye Visibility Toggle
+        // Login Form & PIN Eye Toggle
+        document.getElementById('toggle-pin-eye').addEventListener('click', () => {
+          const inp = document.getElementById('login-pin');
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          const ico = document.querySelector('#toggle-pin-eye [data-ico]');
+          if (ico) { ico.dataset.ico = show ? 'eyeOff' : 'eye'; ico.innerHTML = ICONS[ico.dataset.ico]; }
+        });
         document.getElementById('login-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const pin = (document.getElementById('login-pin').value || '').trim();
@@ -2356,24 +2887,17 @@
           enterApp(user);
         });
 
-        document.getElementById('toggle-pin-eye').addEventListener('click', () => {
-          const inp = document.getElementById('login-pin');
-          const show = inp.type === 'password';
-          inp.type = show ? 'text' : 'password';
-          document.querySelector('#toggle-pin-eye .ico').innerHTML = show ? ICONS.eyeOff : ICONS.eye;
-        });
-
-        // 3-Tap Secret Admin Benefit Vault Trigger (Sidebar Logo & Mobile Logo)
-        let logoTapCount = 0, logoTapTimer = null;
+        // 3-Tap Secret Logo Trigger (Admin Only — Silent for Staff)
+        let secretTapCount = 0, secretTapTimer = null;
         function handleSecretLogoTap() {
           if (!currentUser || currentUser.role !== 'Admin') return;
-          logoTapCount++;
-          clearTimeout(logoTapTimer);
-          if (logoTapCount >= 3) {
-            logoTapCount = 0;
+          secretTapCount++;
+          clearTimeout(secretTapTimer);
+          if (secretTapCount >= 3) {
+            secretTapCount = 0;
             openBenefitVault();
           } else {
-            logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 900);
+            secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1200);
           }
         }
         document.getElementById('secret-logo-trigger').addEventListener('click', handleSecretLogoTap);
@@ -2406,8 +2930,162 @@
 
         document.getElementById('pill-sync').addEventListener('click', () => {
           document.getElementById('sync-sim-offline').checked = !!state.settings.offlineSim;
+          document.getElementById('sync-gs-quick').value = state.settings.gsUrl || '';
           updateSyncPill();
+          renderBulkTable();
           document.getElementById('modal-sync').classList.remove('hidden');
+        });
+        document.getElementById('btn-mob-search').addEventListener('click', () => {
+          document.getElementById('mob-scan-input').value = '';
+          document.getElementById('modal-mob-search').classList.remove('hidden');
+          setTimeout(() => document.getElementById('mob-scan-input').focus(), 40);
+        });
+        document.getElementById('form-mob-search').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const raw = (document.getElementById('mob-scan-input').value || '').trim();
+          if (!raw) return;
+          const decoded = decryptCode(raw) || raw;
+          document.getElementById('svc-search').value = decoded;
+          document.getElementById('modal-mob-search').classList.add('hidden');
+          switchTab('service');
+          renderServiceTable();
+          toast(`Lookup: ${decoded}`);
+        });
+
+        // Old Data Sync & Import Center Sub-Tabs, Cloud Pull, Bulk Entry & Paste/CSV Import
+        document.getElementById('sync-subtabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-synsub]'); if (!btn) return;
+          document.querySelectorAll('#sync-subtabs .subtab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          ['cloud', 'bulk', 'paste'].forEach(k => document.getElementById(`syn-pane-${k}`).classList.toggle('hidden', btn.dataset.synsub !== k));
+          if (btn.dataset.synsub === 'bulk') renderBulkTable();
+        });
+        document.getElementById('btn-pull-cloud').addEventListener('click', () => {
+          state.settings.gsUrl = (document.getElementById('sync-gs-quick').value || '').trim();
+          saveState('gs-url');
+          pullOldDataFromCloud(false);
+        });
+
+        function renderBulkTable() {
+          const tgt = document.getElementById('bulk-target').value;
+          const tbl = document.getElementById('bulk-table');
+          if (tgt === 'jobs') {
+            tbl.innerHTML = `<thead><tr><th>Date</th><th>Job No</th><th>Customer</th><th>Phone</th><th>Model</th><th>Complaint</th><th>Amount</th><th>Status</th></tr></thead><tbody id="bulk-tbody"></tbody>`;
+          } else if (tgt === 'stocks') {
+            tbl.innerHTML = `<thead><tr><th>Folder</th><th>Item Name</th><th>Qty</th><th>Cost</th><th>Sell</th></tr></thead><tbody id="bulk-tbody"></tbody>`;
+          } else {
+            tbl.innerHTML = `<thead><tr><th>Dealer Name</th><th>Area</th><th>Phone</th><th>Opening Balance (OMR)</th></tr></thead><tbody id="bulk-tbody"></tbody>`;
+          }
+          addBulkRow(); addBulkRow(); addBulkRow();
+        }
+        function addBulkRow() {
+          const tgt = document.getElementById('bulk-target').value;
+          const tb = document.getElementById('bulk-tbody'); if (!tb) return;
+          const tr = document.createElement('tr');
+          const today = getMuscatNow().iso;
+          if (tgt === 'jobs') {
+            const seq = state.nextJobSeq + tb.children.length;
+            tr.innerHTML = `<td><input class="input mono" type="date" value="${today}" style="min-width:118px;"/></td><td><input class="input mono" value="JOB-${String(seq).padStart(3, '0')}" style="min-width:86px;"/></td><td><input class="input" placeholder="Customer"/></td><td><input class="input mono" placeholder="9XXX"/></td><td><input class="input" placeholder="Model"/></td><td><input class="input" placeholder="Complaint"/></td><td><input class="input mono" type="number" step="0.001" placeholder="0.000" style="min-width:76px;"/></td><td><select class="select"><option>Delivered</option><option>Completed</option><option>Ready</option><option>In Progress</option><option>Checking</option></select></td>`;
+          } else if (tgt === 'stocks') {
+            tr.innerHTML = `<td><select class="select">${state.folders.map(f => `<option>${esc(f)}</option>`).join('')}</select></td><td><input class="input" placeholder="Item Name"/></td><td><input class="input mono" type="number" value="1" style="width:68px;"/></td><td><input class="input mono" type="number" step="0.001" placeholder="0.000"/></td><td><input class="input mono" type="number" step="0.001" placeholder="0.000"/></td>`;
+          } else {
+            tr.innerHTML = `<td><input class="input" placeholder="Dealer Name"/></td><td><input class="input" placeholder="Ruwi / Muscat"/></td><td><input class="input mono" placeholder="9XXX"/></td><td><input class="input mono" type="number" step="0.001" placeholder="0.000"/></td>`;
+          }
+          tb.appendChild(tr);
+        }
+        document.getElementById('bulk-target').addEventListener('change', renderBulkTable);
+        document.getElementById('btn-bulk-addrow').addEventListener('click', addBulkRow);
+        document.getElementById('btn-bulk-save').addEventListener('click', () => {
+          const tgt = document.getElementById('bulk-target').value;
+          const rows = Array.from(document.querySelectorAll('#bulk-tbody tr'));
+          let count = 0;
+          rows.forEach((tr, idx) => {
+            const cells = Array.from(tr.querySelectorAll('input,select')).map(el => el.value.trim());
+            if (tgt === 'jobs') {
+              if (!cells[2] && !cells[4]) return;
+              const est = parseFloat(cells[6]) || 0, st = cells[7] || 'Delivered';
+              state.jobs.unshift({
+                id: cells[1] || ('JOB-' + String(state.nextJobSeq++).padStart(3, '0')),
+                date: cells[0] || getMuscatNow().iso, customer: cells[2] || 'Walk-in', phone: cells[3],
+                model: cells[4] || 'Mobile', imei: '', complaint: cells[5] || 'Service',
+                conditions: ['Normal Condition'], accessories: [], linkedStock: '',
+                estimated: est, advance: st === 'Delivered' ? est : 0, balance: st === 'Delivered' ? 0 : est,
+                spareCost: 0, warranty: 30, tech: state.settings.techs[0], status: st, remarks: 'Bulk Old Data'
+              });
+              const m = cells[1].match(/(\d+)$/); if (m) state.nextJobSeq = Math.max(state.nextJobSeq, parseInt(m[1], 10) + 1);
+              count++;
+            } else if (tgt === 'stocks') {
+              if (!cells[1]) return;
+              state.stocks.unshift({ id: 'STK-' + Date.now() + '-' + idx, folder: cells[0], sku: 'SKU-' + (1000 + state.stocks.length), name: cells[1], qty: parseInt(cells[2], 10) || 1, min: 2, cost: parseFloat(cells[3]) || 0, sell: parseFloat(cells[4]) || 0 });
+              count++;
+            } else {
+              if (!cells[0]) return;
+              state.dealers.push({ id: 'DLR-' + Date.now() + '-' + idx, name: cells[0], area: cells[1] || 'Muscat', phone: cells[2], opening: parseFloat(cells[3]) || 0 });
+              count++;
+            }
+          });
+          if (count > 0) { saveState('bulk-old'); renderAll(); renderBulkTable(); toast(`Saved ${count} old records`); }
+          else toast('Fill at least 1 row');
+        });
+
+        function parseDelimitedText(txt) {
+          const lines = String(txt || '').trim().split(/\r?\n/).filter(l => l.trim());
+          if (!lines.length) return [];
+          const sep = lines[0].includes('\t') ? '\t' : ',';
+          return lines.map(l => l.split(sep).map(c => c.replace(/^"|"$/g, '').trim()));
+        }
+        function updatePastePreview() {
+          const raw = document.getElementById('paste-box').value.trim();
+          const wrap = document.getElementById('paste-preview-wrap');
+          const cnt = document.getElementById('paste-count');
+          if (!raw) { wrap.classList.add('hidden'); cnt.textContent = '0 rows detected'; return; }
+          if (document.getElementById('paste-target').value === 'json' || raw.startsWith('{')) {
+            wrap.classList.add('hidden'); cnt.textContent = 'JSON payload detected'; return;
+          }
+          const rows = parseDelimitedText(raw);
+          cnt.textContent = `${rows.length} rows detected`;
+          wrap.classList.remove('hidden');
+          document.getElementById('paste-preview-tbl').innerHTML = `<tbody>${rows.slice(0, 6).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+        }
+        document.getElementById('paste-box').addEventListener('input', updatePastePreview);
+        document.getElementById('paste-target').addEventListener('change', updatePastePreview);
+        document.getElementById('inp-import-any').addEventListener('change', (e) => {
+          const f = e.target.files[0]; if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            document.getElementById('paste-box').value = r.result;
+            if (f.name.endsWith('.json')) document.getElementById('paste-target').value = 'json';
+            updatePastePreview();
+          };
+          r.readAsText(f);
+        });
+        document.getElementById('btn-paste-import').addEventListener('click', () => {
+          const raw = document.getElementById('paste-box').value.trim();
+          const tgt = document.getElementById('paste-target').value;
+          if (!raw) { toast('Paste data or upload a file first'); return; }
+          if (tgt === 'json' || raw.startsWith('{')) {
+            try {
+              const obj = JSON.parse(raw);
+              const added = mergeLegacyPayload(obj);
+              if (added === 0 && obj.jobs) { state = sanitizeAndRepairData(obj); saveState('json-import'); renderAll(); toast('Full JSON Backup restored'); }
+              else toast(`Imported ${added} records`);
+              document.getElementById('paste-box').value = ''; updatePastePreview();
+            } catch (err) { toast('Invalid JSON format'); }
+            return;
+          }
+          const rows = parseDelimitedText(raw);
+          if (!rows.length) return;
+          const firstRow = rows[0].join(' ').toLowerCase();
+          const hasHeader = firstRow.includes('date') || firstRow.includes('model') || firstRow.includes('customer') || firstRow.includes('dealer') || firstRow.includes('item');
+          const dataRows = hasHeader ? rows.slice(1) : rows;
+          const objs = dataRows.map(cols => {
+            if (tgt === 'jobs') return { Date: cols[0], JobNo: cols[1], Customer: cols[2], Phone: cols[3], Model: cols[4], Complaint: cols[5], Amount: cols[6], Status: cols[7] || 'Delivered' };
+            if (tgt === 'stocks') return { Folder: cols[0], Name: cols[1], Qty: cols[2], Cost: cols[3], Sell: cols[4] };
+            return { Name: cols[0], Area: cols[1], Phone: cols[2], Opening: cols[3] };
+          });
+          const payload = tgt === 'jobs' ? { jobs: objs } : (tgt === 'stocks' ? { stocks: objs } : { dealers: objs });
+          const added = mergeLegacyPayload(payload);
+          document.getElementById('paste-box').value = ''; updatePastePreview();
+          toast(`Imported ${added} rows into WorkBook`);
         });
         document.getElementById('sync-sim-offline').addEventListener('change', (e) => {
           state.settings.offlineSim = e.target.checked;
@@ -2466,8 +3144,12 @@
             const p = pulse.dataset.pulse;
             if (p === 'active') { svcFilterSt = 'In Progress'; switchTab('service'); }
             else if (p === 'ready') { svcFilterSt = 'Ready'; switchTab('service'); }
-            else if (p === 'low') { switchTab('spares'); }
-            else if (p === 'payable') { switchTab('dealers'); }
+            else if (p === 'olddata') {
+              document.getElementById('sync-sim-offline').checked = !!state.settings.offlineSim;
+              document.getElementById('sync-gs-quick').value = state.settings.gsUrl || '';
+              updateSyncPill(); renderBulkTable();
+              document.getElementById('modal-sync').classList.remove('hidden');
+            }
           }
         });
 
@@ -3145,7 +3827,7 @@
            ===================================================================== */
         document.getElementById('login-logo-mount').innerHTML = getBrandLogoSVG(104, true);
         document.getElementById('sidebar-logo-mount').innerHTML = getBrandLogoSVG(36, false);
-        document.getElementById('mob-logo-mount').innerHTML = getBrandLogoSVG(30, false);
+        document.getElementById('mob-logo-mount').innerHTML = getBrandLogoSVG(34, false);
         hydrateIcons();
         applySettings();
         renderHomeClock();
